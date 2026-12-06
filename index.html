@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clays Mill Jetski Fund</title>
+<style>
+  :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #0b1b26; color: #f5fbfb; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { max-width: 72rem; margin: auto; padding: clamp(1.25rem, 5vw, 4rem); }
+  header { padding: 2rem 0; }
+  h1 { font-size: clamp(2.5rem, 8vw, 5rem); letter-spacing: -.065em; line-height: .98; margin: 0; }
+  h2 { font-size: 1.3rem; margin: 0 0 .6rem; }
+  p { line-height: 1.55; color: #c3d9df; margin: .5rem 0 0; }
+  .status { color: #a8f2db; }
+  .balance, .panel { padding: 1.5rem; border-radius: 1rem; border: 1px solid #376071; }
+  .balance { background: #123a44; margin-bottom: 1rem; }
+  .amount { color: #a8f2db; font-size: clamp(3rem, 8vw, 5rem); font-weight: 750; letter-spacing: -.055em; line-height: 1.1; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+  .panel { background: #122733; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Clays Mill<br>Jetski Fund</h1>
+    <p>Seven dads. One mission. One jetski.</p>
+    <p class="status">Static snapshot · Live player statistics are not connected.</p>
+  </header>
+  <section class="balance" aria-labelledby="balance">
+    <h2 id="balance">Reported fund balance</h2>
+    <p class="amount">$1,425</p>
+    <p>Previously reported balance. The current balance has not been verified.</p>
+  </section>
+  <div class="grid">
+    <section class="panel" aria-labelledby="picks">
+      <h2 id="picks">Parlay tracker</h2>
+      <p>Seven selections were reported. Pick details and results are pending.</p>
+    </section>
+    <section class="panel" aria-labelledby="ledger">
+      <h2 id="ledger">Transaction ledger</h2>
+      <p>Transaction records are pending.</p>
+    </section>
+  </div>
+</main>
+</body>
+</html>
