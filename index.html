@@ -413,8 +413,11 @@ progress{display:block;width:100%;margin-top:.4rem;accent-color:#8dc7ff}.muted{c
 
     const bets = document.getElementById('bets');
     bets.replaceChildren();
-    if (!data.parlays.length) add(bets, 'p', 'No parlays recorded.');
-    for (const bet of data.parlays) {
+    const settled = data.parlays.filter(bet => Number.isInteger(bet.actualPayoutCents) && bet.actualPayoutCents >= 0);
+    const active = data.parlays.filter(bet => !settled.includes(bet));
+    add(bets, 'h3', 'Active Parlays');
+    if (!active.length) add(bets, 'p', 'No active parlays.');
+    for (const bet of active) {
       const article = add(bets, 'article', '');
       add(article, 'h3', bet.title);
       add(article, 'p', [bet.date, bet.status].filter(Boolean).join(' · '));
@@ -445,6 +448,13 @@ progress{display:block;width:100%;margin-top:.4rem;accent-color:#8dc7ff}.muted{c
         if (complete && leg.completedAtGameClock) add(row, 'small', `Target reached: ${leg.completedAtGameClock}`).className = 'leg-time';
         if (leg.lastVerifiedAt) add(row, 'small', `Last verified: ${leg.lastVerifiedAt}`).className = 'leg-time';
       }
+    }
+    add(bets, 'h3', 'Settled');
+    if (!settled.length) add(bets, 'p', 'No settled parlays yet.');
+    for (const bet of settled) {
+      const row = add(bets, 'p', '');
+      add(row, 'span', `${bet.date} · ${bet.title} — `);
+      add(row, 'strong', bet.actualPayoutCents === 0 ? '$0' : money(bet.actualPayoutCents));
     }
   }
 
