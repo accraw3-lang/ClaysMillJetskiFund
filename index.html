@@ -38,7 +38,7 @@ progress{display:block;width:100%;margin-top:.4rem;accent-color:#8dc7ff}.muted{c
 </section>
 <section class="panel" aria-labelledby="parlays">
 <h2 id="parlays">Parlay tracker</h2>
-<p>Manually updated from screenshots. Live player statistics are not connected.</p>
+<p id="live-status" role="status">Showing published parlay stats while ESPN loads.</p>
 <div id="bets"></div>
 </section>
 <div class="toolbar">
@@ -150,6 +150,135 @@ progress{display:block;width:100%;margin-top:.4rem;accent-color:#8dc7ff}.muted{c
   let lastCheck = Date.now();
   let currentSnapshot = dataElement.textContent.trim();
 
+  const espnBase = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl';
+  const liveInterval = 60 * 1000;
+  const liveDate = '2026-12-06';
+  const liveStatus = document.getElementById('live-status');
+  const liveLegs = new Map([
+    ['Bucky Irving — Anytime touchdown', {game: '401873101', player: '4596448', team: 'TB'}],
+    ['Justin Herbert — 150+ passing yards', {game: '401873101', player: '4038941', team: 'LAC', passing: true}],
+    ['Jahmyr Gibbs — 2+ touchdowns (same-game parlay)', {game: '401873098', player: '4429795', team: 'DET'}],
+    ['Jared Goff — 175+ passing yards (same-game parlay)', {game: '401873098', player: '3046779', team: 'DET', passing: true}],
+    ['Christian McCaffrey — Anytime touchdown', {game: '401873095', player: '3117251', team: 'SF'}],
+    ['Chris Rodriguez Jr. — Anytime touchdown', {game: '401873100', player: '4362619', team: 'JAX'}],
+    ['Saquon Barkley — Anytime touchdown', {game: '401873104', player: '3929630', team: 'PHI'}],
+  ]);
+  const liveValues = new Map();
+  let liveCheckInProgress = false;
+  let lastLiveCheck = 0;
+  let liveTimer;
+
+  async function fetchEspn(path) {
+    const response = await fetch(espnBase + path, {
+      cache: 'no-store',
+      credentials: 'omit',
+      signal: AbortSignal.timeout(10000)
+    });
+    if (!response.ok) throw new Error('ESPN request failed');
+    return response.json();
+  }
+
+  function readLiveLeg(leg, config, event, summary, lastVerifiedAt) {
+    const status = event?.status;
+    const state = status?.type?.state;
+    const gameClock = status?.type?.detail;
+    if (!gameClock || !['pre', 'in', 'post'].includes(state)) return null;
+    if (state === 'pre') {
+      return {current: null, status: 'Pregame · ESPN', gameClock, lastVerifiedAt};
+    }
+
+    if (String(summary?.header?.id) !== config.game) return null;
+    const team = summary.boxscore?.players?.find(entry => entry.team?.abbreviation === config.team);
+    if (!team || !Array.isArray(team.statistics)) return null;
+
+    let current;
+    let completedAtGameClock;
+    if (config.passing) {
+      const passing = team.statistics.find(category => category.name === 'passing');
+      const index = passing?.keys?.indexOf('passingYards') ?? -1;
+      const athlete = passing?.athletes?.find(row => String(row.athlete?.id) === config.player);
+      const yards = athlete?.stats?.[index];
+      if (!/^-?\d+$/.test(String(yards))) return null;
+      current = Number(yards);
+    } else {
+      const rows = team.statistics.flatMap(category => category.athletes ?? []);
+      const athlete = rows.find(row => String(row.athlete?.id) === config.player)?.athlete;
+      const name = athlete?.displayName;
+      if (!name || !Array.isArray(summary.scoringPlays)) return null;
+      const touchdowns = summary.scoringPlays.filter(play =>
+        play.scoringType?.name === 'touchdown' &&
+        play.team?.abbreviation === config.team &&
+        play.text?.startsWith(name + ' ')
+      ).sort((a, b) => a.period?.number - b.period?.number || b.clock?.value - a.clock?.value);
+      current = touchdowns.length;
+      const reached = touchdowns[leg.target - 1];
+      if (reached?.period?.number && reached.clock?.displayValue) {
+        const period = reached.period.number;
+        completedAtGameClock = (period <= 4 ? 'Q' + period : 'OT ' + (period - 4)) +
+          ' — ' + reached.clock.displayValue;
+      }
+    }
+    return {
+      current, completedAtGameClock, gameClock, lastVerifiedAt,
+      status: state === 'post' ? 'Final · ESPN' : 'Live · ESPN'
+    };
+  }
+
+  async function checkLive() {
+    if (liveCheckInProgress || document.hidden) return;
+    liveCheckInProgress = true;
+    lastLiveCheck = Date.now();
+    try {
+      const snapshot = currentSnapshot;
+      const legs = JSON.parse(snapshot).parlays
+        .filter(bet => bet.date === liveDate)
+        .flatMap(bet => bet.legs)
+        .filter(leg => liveLegs.has(leg.selection));
+      if (!legs.length) {
+        liveStatus.textContent = 'Parlay stats are shown from the published snapshot.';
+        return;
+      }
+      const scoreboard = await fetchEspn('/scoreboard?dates=20261206');
+      const events = new Map(scoreboard.events.map(event => [String(event.id), event]));
+      const games = [...new Set(legs.map(leg => liveLegs.get(leg.selection).game))];
+      const summaries = new Map(await Promise.all(games.map(async game => {
+        if (!['in', 'post'].includes(events.get(game)?.status?.type?.state)) return [game, null];
+        try {
+          return [game, await fetchEspn('/summary?event=' + game)];
+        } catch {
+          return [game, null];
+        }
+      })));
+      if (snapshot !== currentSnapshot) return;
+
+      const verifiedAt = new Date().toISOString();
+      let updated = 0;
+      for (const leg of legs) {
+        const config = liveLegs.get(leg.selection);
+        const value = readLiveLeg(leg, config, events.get(config.game), summaries.get(config.game), verifiedAt);
+        if (value) {
+          liveValues.set(leg.selection, value);
+          updated++;
+        }
+      }
+      render(JSON.parse(snapshot));
+      const time = new Date(verifiedAt).toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'});
+      liveStatus.textContent = updated === legs.length
+        ? 'ESPN checked at ' + time + '.'
+        : updated
+          ? 'ESPN checked at ' + time + '. Some selections still show their previous values.'
+          : 'ESPN stats are unavailable. Showing the last available values.';
+      if (updated === legs.length && games.every(game => events.get(game)?.status?.type?.state === 'post')) {
+        clearInterval(liveTimer);
+        liveTimer = null;
+      }
+    } catch {
+      liveStatus.textContent = 'ESPN stats are unavailable. Showing the last available values.';
+    } finally {
+      liveCheckInProgress = false;
+    }
+  }
+
   function add(parent, tag, value) {
     const element = document.createElement(tag);
     element.textContent = value;
@@ -193,7 +322,9 @@ progress{display:block;width:100%;margin-top:.4rem;accent-color:#8dc7ff}.muted{c
       add(article, 'p', amounts.filter(([, cents]) => Number.isInteger(cents))
         .map(([label, cents]) => `${label} ${money(cents)}`).join(' · '));
       const list = add(article, 'ol', '');
-      for (const leg of bet.legs) {
+      for (const savedLeg of bet.legs) {
+        const live = bet.date === liveDate ? liveValues.get(savedLeg.selection) : null;
+        const leg = {...savedLeg, ...live};
         const row = add(list, 'li', '');
         add(row, 'strong', leg.selection ?? 'Selection pending');
         const complete = Number.isFinite(leg.current) && Number.isFinite(leg.target) && leg.target > 0 && leg.current >= leg.target;
@@ -225,8 +356,9 @@ progress{display:block;width:100%;margin-top:.4rem;accent-color:#8dc7ff}.muted{c
       const snapshot = page.getElementById('dashboard-data')?.textContent.trim();
       if (!snapshot) throw new Error('Dashboard data missing');
       if (snapshot !== currentSnapshot) {
-        render(JSON.parse(snapshot));
         currentSnapshot = snapshot;
+        liveValues.clear();
+        render(JSON.parse(snapshot));
         refreshStatus.textContent = 'Updated to the latest published snapshot.';
       } else {
         refreshStatus.textContent = 'You have the latest published snapshot.';
@@ -239,10 +371,17 @@ progress{display:block;width:100%;margin-top:.4rem;accent-color:#8dc7ff}.muted{c
   }
 
   render(JSON.parse(currentSnapshot));
-  refreshButton.addEventListener('click', checkUpdates);
+  refreshButton.addEventListener('click', async () => {
+    await checkUpdates();
+    await checkLive();
+  });
+  liveTimer = setInterval(checkLive, liveInterval);
+  checkLive();
   setInterval(checkUpdates, interval);
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && Date.now() - lastCheck >= interval) checkUpdates();
+    if (document.hidden) return;
+    if (Date.now() - lastCheck >= interval) checkUpdates();
+    if (liveTimer && Date.now() - lastLiveCheck >= liveInterval) checkLive();
   });
 </script>
 </body>
