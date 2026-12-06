@@ -1,0 +1,114 @@
+name: ESPN NFL diagnostic
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Inspect ESPN scoreboard and game summaries
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import sys
+          from urllib.error import HTTPError, URLError
+          from urllib.parse import urlencode
+          from urllib.request import Request, urlopen
+
+          BASE = "https://site.api.espn.com/apis/site/v2/sports/football/nfl"
+          DATE = "20261206"
+
+          def fetch(endpoint, **params):
+              url = f"{BASE}/{endpoint}?{urlencode(params)}"
+              print(f"GET {url}", flush=True)
+              report = {"url": url, "http_status": None}
+              try:
+                  request = Request(url, headers={"Accept": "application/json"})
+                  with urlopen(request, timeout=15) as response:
+                      report["http_status"] = response.status
+                      payload = json.load(response)
+                  if not isinstance(payload, dict):
+                      raise ValueError("Expected a JSON object")
+                  return report, payload
+              except HTTPError as error:
+                  report["http_status"] = error.code
+                  report["error"] = str(error)
+              except (URLError, OSError, ValueError) as error:
+                  report["error"] = str(error)
+              return report, {}
+
+          def clock(status):
+              return {
+                  "state": (status.get("type") or {}).get("state"),
+                  "detail": (status.get("type") or {}).get("detail"),
+                  "period": status.get("period"),
+                  "displayClock": status.get("displayClock"),
+                  "clock": status.get("clock"),
+              }
+
+          def player_schema(summary):
+              teams = (summary.get("boxscore") or {}).get("players")
+              return {
+                  "players_field_type": type(teams).__name__,
+                  "teams": [
+                      {
+                          "team": (team.get("team") or {}).get("abbreviation"),
+                          "categories": [
+                              {
+                                  "name": category.get("name"),
+                                  "keys": category.get("keys"),
+                                  "labels": category.get("labels"),
+                                  "descriptions": category.get("descriptions"),
+                                  "athlete_count": len(rows),
+                                  "sample_row_keys": sorted(rows[0]) if rows else [],
+                                  "sample_stats_types": [
+                                      type(value).__name__
+                                      for value in (rows[0].get("stats") or [])
+                                  ] if rows else [],
+                              }
+                              for category in team.get("statistics") or []
+                              for rows in [category.get("athletes") or []]
+                          ],
+                      }
+                      for team in teams or []
+                  ],
+              }
+
+          scoreboard, payload = fetch("scoreboard", dates=DATE)
+          events = payload.get("events")
+          if "error" not in scoreboard and not isinstance(events, list):
+              scoreboard["error"] = "Missing or invalid events array"
+          games = []
+          for event in events or []:
+              game_id = str(event.get("id", ""))
+              game = {
+                  "id": game_id,
+                  "name": event.get("shortName") or event.get("name"),
+                  "scoreboard_clock": clock(event.get("status") or {}),
+              }
+              games.append(game)
+              if not re.fullmatch(r"[0-9]+", game_id):
+                  game["summary"] = {"error": "Missing or invalid event ID"}
+                  continue
+              summary, data = fetch("summary", event=game_id)
+              game["summary"] = summary
+              if "error" not in summary:
+                  competitions = (data.get("header") or {}).get("competitions") or []
+                  summary["clock"] = clock((competitions[0].get("status") or {}) if competitions else {})
+                  summary["player_stat_schema"] = player_schema(data)
+
+          result = json.dumps({"date": DATE, "scoreboard": scoreboard, "games": games}, indent=2)
+          print(result)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as output:
+              output.write(f"## ESPN NFL diagnostic for {DATE}\n\n")
+              output.write(f"Events returned: {len(games)}\n\n")
+              output.write(f"```json\n{result}\n```\n")
+          sys.exit(int("error" in scoreboard or any("error" in game["summary"] for game in games)))
+          PY
