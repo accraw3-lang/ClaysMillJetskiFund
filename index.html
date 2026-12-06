@@ -260,10 +260,21 @@ progress{display:block;width:100%;margin-top:.4rem;accent-color:#8dc7ff}.muted{c
   const liveDate = '2026-12-06';
   const liveStatus = document.getElementById('live-status');
   const liveLegs = new Map([
+    ['Joe Milton III — 1+ passing touchdowns', {game: '401873104', player: '4360698', team: 'PHI', stat: 'passingTouchdowns'}],
+    ['Joe Milton III — 200+ passing yards', {game: '401873104', player: '4360698', team: 'PHI', stat: 'passingYards'}],
+    ['Jonah Coleman — 50+ rushing yards', {game: '401873103', player: '4702555', team: 'DEN', stat: 'rushingYards'}],
+    ['Bo Nix — 125+ passing yards', {game: '401873103', player: '4426338', team: 'DEN', stat: 'passingYards'}],
+    ['Kyle McCord — 100+ passing yards', {game: '401873103', player: '4433971', team: 'MIA', stat: 'passingYards'}],
+    ['Jonah Coleman — Anytime touchdown', {game: '401873103', player: '4702555', team: 'DEN'}],
+    ['C.J. Stroud — 150+ passing yards', {game: '401873107', player: '4432577', team: 'HOU', stat: 'passingYards'}],
+    ['Mason Rudolph — 125+ passing yards', {game: '401873107', player: '3116407', team: 'PIT', stat: 'passingYards'}],
+    ['Bryce Young — 150+ passing yards', {game: '401873106', player: '4685720', team: 'CAR', stat: 'passingYards'}],
+    ['Kirk Cousins — 175+ passing yards', {game: '401873106', player: '14880', team: 'MIN', stat: 'passingYards'}],
+    ['Josh Allen — 175+ passing yards', {game: '401873105', player: '3918298', team: 'BUF', stat: 'passingYards'}],
     ['Bucky Irving — Anytime touchdown', {game: '401873101', player: '4596448', team: 'TB'}],
-    ['Justin Herbert — 150+ passing yards', {game: '401873101', player: '4038941', team: 'LAC', passing: true}],
+    ['Justin Herbert — 150+ passing yards', {game: '401873101', player: '4038941', team: 'LAC', stat: 'passingYards'}],
     ['Jahmyr Gibbs — 2+ touchdowns (same-game parlay)', {game: '401873098', player: '4429795', team: 'DET'}],
-    ['Jared Goff — 175+ passing yards (same-game parlay)', {game: '401873098', player: '3046779', team: 'DET', passing: true}],
+    ['Jared Goff — 175+ passing yards (same-game parlay)', {game: '401873098', player: '3046779', team: 'DET', stat: 'passingYards'}],
     ['Christian McCaffrey — Anytime touchdown', {game: '401873095', player: '3117251', team: 'SF'}],
     ['Chris Rodriguez Jr. — Anytime touchdown', {game: '401873100', player: '4362619', team: 'JAX'}],
     ['Saquon Barkley — Anytime touchdown', {game: '401873104', player: '3929630', team: 'PHI'}],
@@ -298,13 +309,13 @@ progress{display:block;width:100%;margin-top:.4rem;accent-color:#8dc7ff}.muted{c
 
     let current;
     let completedAtGameClock;
-    if (config.passing) {
-      const passing = team.statistics.find(category => category.name === 'passing');
-      const index = passing?.keys?.indexOf('passingYards') ?? -1;
-      const athlete = passing?.athletes?.find(row => String(row.athlete?.id) === config.player);
-      const yards = athlete?.stats?.[index];
-      if (!/^-?\d+$/.test(String(yards))) return null;
-      current = Number(yards);
+    if (config.stat) {
+      const category = team.statistics.find(entry => entry.keys?.includes(config.stat));
+      const index = category?.keys.indexOf(config.stat) ?? -1;
+      const athlete = category?.athletes?.find(row => String(row.athlete?.id) === config.player);
+      const value = athlete?.stats?.[index];
+      if (!/^-?\d+$/.test(String(value))) return null;
+      current = Number(value);
     } else {
       const rows = team.statistics.flatMap(category => category.athletes ?? []);
       const athlete = rows.find(row => String(row.athlete?.id) === config.player)?.athlete;
@@ -431,7 +442,8 @@ progress{display:block;width:100%;margin-top:.4rem;accent-color:#8dc7ff}.muted{c
         .map(([label, cents]) => `${label} ${money(cents)}`).join(' · '));
       const list = add(article, 'ol', '');
       for (const savedLeg of bet.legs) {
-        const live = bet.date === liveDate ? liveValues.get(savedLeg.selection) : null;
+        const live = bet.date === liveDate && !Number.isInteger(bet.actualPayoutCents)
+          ? liveValues.get(savedLeg.selection) : null;
         const leg = {...savedLeg, ...live};
         const row = add(list, 'li', '');
         add(row, 'strong', leg.selection ?? 'Selection pending');
