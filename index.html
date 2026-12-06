@@ -17,7 +17,7 @@ button{font:inherit;background:#8dc7ff;color:#081426;border:0;border-radius:.5re
 button:focus-visible{outline:3px solid white;outline-offset:3px}
 table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:.65rem;border-bottom:1px solid #2b466b}td:last-child,th:last-child{text-align:right}
 .table-wrap{overflow-x:auto}ol{padding-inline-start:1.5rem}li{padding:.55rem .2rem;border-bottom:1px solid #2b466b}
-progress{display:block;width:100%;margin-top:.4rem;accent-color:#8dc7ff}.muted{color:#c1d2ea}
+progress{display:block;width:100%;margin-top:.4rem;accent-color:#8dc7ff}.muted{color:#c1d2ea}progress.leg-complete{accent-color:#22c55e}progress.leg-complete::-webkit-progress-value{background:#22c55e}progress.leg-complete::-moz-progress-bar{background:#22c55e}.leg-complete-label{color:#86efac;font-weight:700}.leg-time{display:block;color:#c1d2ea;font-size:.8rem;margin-top:.25rem}
 @media(min-width:48rem){header{grid-template-columns:1fr 1fr}}
 </style>
 </head>
@@ -180,14 +180,19 @@ progress{display:block;width:100%;margin-top:.4rem;accent-color:#8dc7ff}.muted{c
       for (const leg of bet.legs) {
         const row = add(list, 'li', '');
         add(row, 'strong', leg.selection ?? 'Selection pending');
-        add(row, 'span', ` · ${leg.status}`).className = 'muted';
+        const complete = Number.isFinite(leg.current) && Number.isFinite(leg.target) && leg.target > 0 && leg.current >= leg.target;
+        add(row, 'span', complete ? ' · ✓ COMPLETED' : ` · ${leg.status}`).className = complete ? 'leg-complete-label' : 'muted';
         if (Number.isFinite(leg.current) && Number.isFinite(leg.target) && leg.target > 0) {
           const progress = add(row, 'progress', '');
+          if (complete) progress.className = 'leg-complete';
           progress.max = leg.target;
           progress.value = leg.current;
           progress.setAttribute('aria-label', `${leg.current} of ${leg.target} reported`);
           add(row, 'small', `${leg.current} / ${leg.target} reported`);
         }
+        add(row, 'small', leg.gameClock ? `Game: ${leg.gameClock}` : 'Game clock: not verified').className = 'leg-time';
+        if (complete && leg.completedAtGameClock) add(row, 'small', `Target reached: ${leg.completedAtGameClock}`).className = 'leg-time';
+        if (leg.lastVerifiedAt) add(row, 'small', `Last verified: ${leg.lastVerifiedAt}`).className = 'leg-time';
       }
     }
   }
