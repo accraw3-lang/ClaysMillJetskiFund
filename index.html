@@ -49,25 +49,76 @@ progress{display:block;width:100%;margin-top:.4rem;accent-color:#8dc7ff}.muted{c
 <script type="application/json" id="dashboard-data">
 {
   "balanceCents": 142500,
-  "balanceNote": "Previously reported balance. Ledger history is pending.",
-  "snapshotDate": null,
-  "transactions": [],
+  "balanceNote": "Confirmed by fund administrator after wager and protection fee; do not deduct again.",
+  "snapshotDate": "2026-12-06",
+  "transactions": [
+    {
+      "date": "2026-12-06",
+      "description": "Calculated opening balance (assuming both charges from fund)",
+      "amountCents": 147650
+    },
+    {
+      "date": "2026-12-06",
+      "description": "FanDuel wager",
+      "amountCents": -5000
+    },
+    {
+      "date": "2026-12-06",
+      "description": "Bet Protect+ fee",
+      "amountCents": -150
+    }
+  ],
   "parlays": [
     {
-      "title": "Previously reported seven-leg parlay",
-      "date": null,
-      "status": "Results pending",
+      "title": "Sunday NFL parlay (seven visible selections)",
+      "date": "2026-12-06",
+      "status": "Results unverified",
       "wagerCents": 5000,
       "feeCents": 150,
       "potentialPayoutCents": 214832,
       "legs": [
-        {"selection": null, "status": "Pending"},
-        {"selection": null, "status": "Pending"},
-        {"selection": null, "status": "Pending"},
-        {"selection": null, "status": "Pending"},
-        {"selection": null, "status": "Pending"},
-        {"selection": null, "status": "Pending"},
-        {"selection": null, "status": "Pending"}
+        {
+          "selection": "Bucky Irving — Anytime touchdown",
+          "target": 1,
+          "current": null,
+          "status": "Pending verification"
+        },
+        {
+          "selection": "Justin Herbert — 150+ passing yards",
+          "target": 150,
+          "current": null,
+          "status": "Pending verification"
+        },
+        {
+          "selection": "Jahmyr Gibbs — 2+ touchdowns (same-game parlay)",
+          "target": 2,
+          "current": null,
+          "status": "Pending verification"
+        },
+        {
+          "selection": "Jared Goff — 175+ passing yards (same-game parlay)",
+          "target": 175,
+          "current": null,
+          "status": "Pending verification"
+        },
+        {
+          "selection": "Christian McCaffrey — Anytime touchdown",
+          "target": 1,
+          "current": null,
+          "status": "Pending verification"
+        },
+        {
+          "selection": "Chris Rodriguez Jr. — Anytime touchdown",
+          "target": 1,
+          "current": null,
+          "status": "Pending verification"
+        },
+        {
+          "selection": "Saquon Barkley — Anytime touchdown",
+          "target": 1,
+          "current": null,
+          "status": "Pending verification"
+        }
       ]
     }
   ]
