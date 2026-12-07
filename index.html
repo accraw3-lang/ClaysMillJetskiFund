@@ -29,6 +29,17 @@ progress{display:block;width:100%;margin-top:.4rem;accent-color:#8dc7ff}.muted{c
 .cdn-ticker{display:flex;align-items:center;overflow:hidden;border:1px solid #2b466b;border-radius:.5rem;background:#081426;margin:0 0 1rem;color:#fff;text-decoration:none;min-height:42px}.cdn-brand{background:#a51d27;padding:.8rem .6rem;font-size:.75rem;font-weight:800;white-space:nowrap;z-index:1}.cdn-window{overflow:hidden;flex:1;min-width:0}.cdn-track{display:flex;width:max-content;animation:cdn-scroll 65s linear infinite}.cdn-track span{white-space:nowrap;padding-right:2rem;font-size:.85rem}.cdn-ticker:hover .cdn-track,.cdn-ticker:focus .cdn-track{animation-play-state:paused}@keyframes cdn-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.cdn-track{animation:none}.cdn-window{overflow-x:auto}}#newsroom article{background:#f7f0df;color:#222;font-family:Georgia,serif;border:3px double #a88742;padding:clamp(1rem,4vw,2rem);margin-top:1rem;border-radius:.3rem}#newsroom article p{color:#222}#newsroom article h3{color:#614b25}
 
 .nav-button,.nav-button:visited{display:inline-block;padding:.75rem 1.1rem;border:1px solid #8dc7ff;border-radius:.65rem;background:#193b5d;color:#fff;font-weight:700;font-size:.9rem;line-height:1.3;text-decoration:none;margin:.5rem 0;text-align:center;box-sizing:border-box;max-width:100%}.nav-button:hover,.nav-button:focus-visible{background:#254d73;color:#fff;text-decoration:none}.nav-button:focus-visible{outline:2px solid #8dc7ff;outline-offset:3px}
+#tonights-game > summary,#tonights-game details > summary{cursor:pointer;font-weight:700}
+#tonights-game summary:focus-visible,#tonights-game .table-wrap:focus-visible{outline:2px solid #8dc7ff;outline-offset:3px}
+#tonights-game .mnf-title{font-size:1.25rem}
+#tonights-game .mnf-matchup{display:block;margin:.3rem 0 0 1.2rem;color:#c1d2ea;font-size:.9rem;font-weight:400}
+#tonights-game > details{border:1px solid #2b466b;border-radius:.65rem;padding:.75rem;margin-top:.7rem}
+#tonights-game .table-wrap{margin-top:.6rem}
+#tonights-game th,#tonights-game td{padding:.45rem}
+#tonights-game .mnf-sources{font-size:.85rem}
+#tonights-game a{color:#8dc7ff}
+#tonights-game .mnf-columns{display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem}
+@media(min-width:55rem){#tonights-game .mnf-columns{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -55,16 +66,161 @@ progress{display:block;width:100%;margin-top:.4rem;accent-color:#8dc7ff}.muted{c
 <p id="balance-note"></p>
 <a class="nav-button" href="#affordability">What Can We Currently Afford? ↓</a>
 </section>
-<section class="panel" id="tonights-game"><p class="muted" style="font-size:.8rem;letter-spacing:.08em">CLAYS MILL · PREGAME INTELLIGENCE REPORT · CDIA</p><h2>Tonight’s Game</h2><div style="display:flex;align-items:center;justify-content:space-around;text-align:center;gap:.5rem"><div><img width="76" height="76" alt="Dallas logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/dal.png"><h3>Dallas Cowboys</h3></div><div><strong>VS</strong><p>8:15 PM ET</p></div><div><img width="76" height="76" alt="Seattle logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/sea.png"><h3>Seattle Seahawks</h3></div></div><p style="text-align:center">Monday Night Football · December 7, 2026 · Lumen Field</p><p style="text-align:center"><strong>SEA −6.5 · Total 51.5</strong> · Reference lines</p><p class="muted">Pregame preview snapshot from the approved chat draft; statistics, injury reports and reference prices have not been independently reverified for publication. Missing values are not zero. Check current FanDuel prices and active rosters.</p>
-<details style="border:1px solid #2b466b;border-radius:.6rem;padding:.8rem;margin:.7rem 0"><summary style="cursor:pointer;font-weight:700">Team season statistics</summary><div style="overflow-x:auto"><table><thead><tr><th>Per game</th><th>Dallas</th><th>Seattle</th></tr></thead><tbody><tr><td>Points scored</td><td>31.3</td><td>21.8</td></tr><tr><td>Points allowed</td><td>29.3</td><td>17.7</td></tr><tr><td>Passing yards</td><td>270.4</td><td>211.8</td></tr><tr><td>Rushing yards</td><td>111.2</td><td>114.4</td></tr><tr><td>Passing yards allowed</td><td>243.2</td><td>155.5</td></tr><tr><td>Rushing yards allowed</td><td>144.6</td><td>88.0</td></tr></tbody></table></div></details>
-<details style="border:1px solid #2b466b;border-radius:.6rem;padding:.8rem;margin:.7rem 0"><summary style="cursor:pointer;font-weight:700">Quarterbacks</summary><h3>Dak Prescott · DAL</h3><p>3,340 passing yards · 278.3 YPG · 27 TD · 7 INT</p><h3>Sam Darnold · SEA</h3><p>211.1 passing YPG over last eight games</p><div style="overflow-x:auto"><table><thead><tr><th>Metric</th><th>Prescott</th><th>Darnold</th></tr></thead><tbody><tr><td>Last 8 passing YPG</td><td>284.4</td><td>211.1</td></tr><tr><td>Reference line</td><td>257.5</td><td>245.5</td></tr><tr><td>Over line, last 8</td><td>6/8</td><td>3/8</td></tr></tbody></table></div></details>
-<details style="border:1px solid #2b466b;border-radius:.6rem;padding:.8rem;margin:.7rem 0"><summary style="cursor:pointer;font-weight:700">Running backs</summary><h3>Javonte Williams · DAL</h3><p>860 rushing yards · 71.7 YPG · 12 TD</p><h3>Zach Charbonnet · SEA</h3><p>63.0 rushing YPG over last four games</p><div style="overflow-x:auto"><table><thead><tr><th>Metric</th><th>Williams</th><th>Charbonnet</th></tr></thead><tbody><tr><td>Recent rushing YPG</td><td>78.6</td><td>63.0</td></tr><tr><td>Reference line</td><td>57.5</td><td>79.5</td></tr><tr><td>Recent over line</td><td>5/8</td><td>1/4</td></tr><tr><td>Opponent rush defense rank</td><td>3rd</td><td>32nd</td></tr></tbody></table></div><p>Monitor Jadarian Price injury status and Emanuel Wilson workload.</p></details>
-<details style="border:1px solid #2b466b;border-radius:.6rem;padding:.8rem;margin:.7rem 0"><summary style="cursor:pointer;font-weight:700">Tight ends</summary><h3>Brevyn Spann-Ford · DAL</h3><p>19 receptions · 176 yards · 1 TD · 14.7 YPG</p><h3>AJ Barner · SEA</h3><p>Reference receiving line: 24.5 yards; season totals unverified.</p><p>Jake Ferguson reported out in preview; verify before kickoff.</p></details>
-<details style="border:1px solid #2b466b;border-radius:.6rem;padding:.8rem;margin:.7rem 0"><summary style="cursor:pointer;font-weight:700">Top receiving targets</summary><h3>CeeDee Lamb · DAL</h3><p>95 receptions · 1,242 yards · 9 TD · 103.5 YPG</p><h3>George Pickens · DAL</h3><p>62 receptions · 847 yards · 6 TD · 77.0 YPG</p><h3>Jaxon Smith-Njigba · SEA</h3><p>122 receiving YPG · 11 TD · approximately 11 targets/game</p><h3>Cooper Kupp · SEA</h3><p>3 TD and 13 targets over last four games; exact season target rank unverified.</p><div style="overflow-x:auto"><table><thead><tr><th>Receiver</th><th>Reference line</th><th>Recent over</th></tr></thead><tbody><tr><td>Lamb</td><td>82.5</td><td>3/8</td></tr><tr><td>Pickens</td><td>63.5</td><td>6/8</td></tr><tr><td>Smith-Njigba</td><td>113.5</td><td>5/8</td></tr><tr><td>Kupp</td><td>24.5</td><td>—</td></tr></tbody></table></div></details>
-<details style="border:1px solid #2b466b;border-radius:.6rem;padding:.8rem;margin:.7rem 0"><summary style="cursor:pointer;font-weight:700">Kickers & special teams</summary><h3>Brandon Aubrey · DAL</h3><p>Season long: 60 yards · 8/10 recent games with 8+ kicking points</p><h3>Jason Myers · SEA</h3><p>3/10 recent games with 2+ field goals · 1/10 with 9+ kicking points</p><div style="overflow-x:auto"><table><thead><tr><th>Selection</th><th>Reference odds</th><th>Recent hit rate</th></tr></thead><tbody><tr><td>Aubrey 2+ FG</td><td>−144</td><td>60%</td></tr><tr><td>Aubrey 8+ points</td><td>−105</td><td>80%</td></tr><tr><td>Myers 2+ FG</td><td>−182</td><td>30%</td></tr><tr><td>Myers 9+ points</td><td>−110</td><td>10%</td></tr></tbody></table></div></details>
-<details style="border:1px solid #2b466b;border-radius:.6rem;padding:.8rem;margin:.7rem 0"><summary style="cursor:pointer;font-weight:700">Prop research board</summary><div style="overflow-x:auto"><table><thead><tr><th>Selection</th><th>Reference odds</th><th>Implied probability</th></tr></thead><tbody><tr><td>Charbonnet 70+ rushing yards</td><td>−186</td><td>65.0%</td></tr><tr><td>Myers 2+ field goals</td><td>−182</td><td>64.5%</td></tr><tr><td>Smith-Njigba anytime TD</td><td>−180</td><td>64.3%</td></tr><tr><td>Smith-Njigba 100+ receiving yards</td><td>−178</td><td>64.0%</td></tr><tr><td>Charbonnet 2+ receptions</td><td>−168</td><td>62.7%</td></tr><tr><td>Aubrey 2+ field goals</td><td>−144</td><td>59.0%</td></tr><tr><td>Prescott 250+ passing yards</td><td>−128</td><td>56.1%</td></tr><tr><td>Smith-Njigba under 113.5 yards</td><td>−113</td><td>53.1%</td></tr><tr><td>Under 51.5 total points</td><td>−110</td><td>52.4%</td></tr><tr><td>Aubrey 8+ kicking points</td><td>−105</td><td>51.2%</td></tr><tr><td>Dallas +6.5</td><td>−105</td><td>51.2%</td></tr></tbody></table></div><p class="muted">Market-implied probabilities include bookmaker margin; historical hit rates are not forecasts. Prices are reference examples, not live FanDuel quotes.</p></details>
-<details style="border:1px solid #2b466b;border-radius:.6rem;padding:.8rem;margin:.7rem 0"><summary style="cursor:pointer;font-weight:700">Fund exposure calculator</summary><p>Current fund: <strong id="cdia-balance"></strong></p><label for="cdia-stake">Illustrative stake: <strong id="cdia-stake-label">$150</strong></label><input id="cdia-stake" type="range" min="25" max="250" step="25" value="150" style="width:100%"><p><label for="cdia-odds">American odds </label><select id="cdia-odds"><option value="-200">-200</option><option value="-175">-175</option><option value="-150" selected>-150</option><option value="-125">-125</option><option value="-110">-110</option><option value="100">+100</option><option value="150">+150</option><option value="200">+200</option></select></p><div id="cdia-result" aria-live="polite"></div><p class="muted">Illustrative calculation; excludes fees. Does not place a wager.</p></details>
-<p class="muted">Reference sources for further verification: <a href="https://www.nfl.com/stats/">NFL statistics</a> · <a href="https://www.fanduel.com/research/">FanDuel Research</a> · <a href="https://www.espn.com/nfl/">ESPN</a>. Last-five game logs and verified missing season totals pending.</p></section>
+<details class="panel" id="tonights-game">
+  <summary><span class="mnf-title">MNF Matchup Analytics</span><span class="mnf-matchup">Dallas Cowboys at Seattle Seahawks · Dec. 7 · 8:15 PM ET</span></summary>
+  <p>Week 13 · Monday, December 7, 2026 · Lumen Field</p>
+  <p class="mnf-sources">Pregame snapshot as of December 7, 2026. Stats cover the 2026 regular season through Week 12. Dallas last played November 26 and Seattle last played November 29.</p>
+  <details>
+    <summary>Team season comparison</summary>
+    <div class="table-wrap" role="region" aria-label="2026 team season comparison" tabindex="0">
+      <table aria-label="2026 team season comparison">
+        <thead><tr><th scope="col">Metric</th><th scope="col">Dallas</th><th scope="col">Seattle</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Record</th><td>5–7</td><td>6–5</td></tr>
+          <tr><th scope="row">Points scored per game</th><td>31.3</td><td>21.8</td></tr>
+          <tr><th scope="row">Points allowed per game</th><td>29.3</td><td>17.7</td></tr>
+          <tr><th scope="row">Total yards per game</th><td>381.6</td><td>326.2</td></tr>
+          <tr><th scope="row">Total yards allowed per game</th><td>387.8</td><td>243.5</td></tr>
+          <tr><th scope="row">Net passing yards per game</th><td>270.4</td><td>211.8</td></tr>
+          <tr><th scope="row">Rushing yards per game</th><td>111.2</td><td>114.4</td></tr>
+          <tr><th scope="row">Net passing yards allowed per game</th><td>243.2</td><td>155.5</td></tr>
+          <tr><th scope="row">Rushing yards allowed per game</th><td>144.6</td><td>88.0</td></tr>
+          <tr><th scope="row">Third-down conversion</th><td>46.4%</td><td>39.7%</td></tr>
+          <tr><th scope="row">Turnover margin</th><td>−2</td><td>−4</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mnf-sources">Sources · <a href="https://media.nfl.com/content/dam/communications/football-communications/2026/capsules/Week%2013%20Capsules.pdf#page=14">NFL Week 13 matchup capsule</a></p>
+  </details>
+  <details>
+    <summary>Quarterbacks</summary>
+    <div class="table-wrap" role="region" aria-label="Quarterback season statistics" tabindex="0">
+      <table aria-label="Quarterback season statistics">
+        <thead><tr><th scope="col">Metric</th><th scope="col">Dak Prescott · DAL</th><th scope="col">Sam Darnold · SEA</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Completions / attempts</th><td>295 / 448</td><td>146 / 238</td></tr>
+          <tr><th scope="row">Completion rate</th><td>65.8%</td><td>61.3%</td></tr>
+          <tr><th scope="row">Passing yards</th><td>3,340</td><td>1,689</td></tr>
+          <tr><th scope="row">Passing TD</th><td>27</td><td>12</td></tr>
+          <tr><th scope="row">Interceptions</th><td>7</td><td>11</td></tr>
+          <tr><th scope="row">Passer rating</th><td>101.6</td><td>80.3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mnf-sources">Sources · <a href="https://media.nfl.com/content/dam/communications/football-communications/2026/capsules/Week%2013%20Capsules.pdf#page=14">NFL Week 13 matchup capsule</a></p>
+  </details>
+  <details>
+    <summary>Primary running backs</summary>
+    <div class="table-wrap" role="region" aria-label="Running back season statistics" tabindex="0">
+      <table aria-label="Running back season statistics">
+        <thead><tr><th scope="col">Metric</th><th scope="col">Javonte Williams · DAL</th><th scope="col">Zach Charbonnet · SEA</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Carries</th><td>217</td><td>57</td></tr>
+          <tr><th scope="row">Rushing yards</th><td>860</td><td>252</td></tr>
+          <tr><th scope="row">Yards per carry</th><td>4.0</td><td>4.4</td></tr>
+          <tr><th scope="row">Rushing TD</th><td>12</td><td>0</td></tr>
+          <tr><th scope="row">Receptions</th><td>31</td><td>7</td></tr>
+          <tr><th scope="row">Receiving yards</th><td>177</td><td>27</td></tr>
+          <tr><th scope="row">Receiving TD</th><td>3</td><td>0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Seattle lists Charbonnet first on its depth chart. Emanuel Wilson leads the team in season carries (111) and rushing yards (403).</p>
+    <p class="mnf-sources">Sources · <a href="https://media.nfl.com/content/dam/communications/football-communications/2026/capsules/Week%2013%20Capsules.pdf#page=14">NFL Week 13 matchup capsule</a> · <a href="https://www.seahawks.com/team/stats/2026/REG">Seattle season stats</a> · <a href="https://www.seahawks.com/team/depth-chart/">Seattle depth chart</a></p>
+  </details>
+  <details>
+    <summary>Tight ends</summary>
+    <div class="table-wrap" role="region" aria-label="Tight end season statistics" tabindex="0">
+      <table aria-label="Tight end season statistics">
+        <thead><tr><th scope="col">Metric</th><th scope="col">Brevyn Spann-Ford · DAL</th><th scope="col">AJ Barner · SEA</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Receptions</th><td>19</td><td>30</td></tr>
+          <tr><th scope="row">Receiving yards</th><td>176</td><td>245</td></tr>
+          <tr><th scope="row">Receiving TD</th><td>1</td><td>1</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Dallas tight end Jake Ferguson was ruled out for Week 13.</p>
+    <p class="mnf-sources">Sources · <a href="https://www.dallascowboys.com/team/stats/">Dallas season stats</a> · <a href="https://www.seahawks.com/team/stats/2026/REG">Seattle season stats</a> · <a href="https://www.nfl.com/injuries/league/2026/REG13">NFL Week 13 injury report</a></p>
+  </details>
+  <details>
+    <summary>Top three targets</summary>
+    <p>Ranked by total season targets across all positions.</p>
+    <div class="mnf-columns">
+      <div><h3>Dallas</h3>
+    <div class="table-wrap" role="region" aria-label="Dallas season target leaders" tabindex="0">
+      <table aria-label="Dallas season target leaders">
+        <thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Targets</th><th scope="col">Rec.</th><th scope="col">Yards</th><th scope="col">TD</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1</th><td>CeeDee Lamb</td><td>143</td><td>95</td><td>1,242</td><td>9</td></tr>
+          <tr><th scope="row">2</th><td>George Pickens</td><td>99</td><td>62</td><td>847</td><td>6</td></tr>
+          <tr><th scope="row">3</th><td>Ryan Flournoy</td><td>55</td><td>39</td><td>477</td><td>3</td></tr>
+        </tbody>
+      </table>
+    </div>
+      </div>
+      <div><h3>Seattle</h3>
+    <div class="table-wrap" role="region" aria-label="Seattle season target leaders" tabindex="0">
+      <table aria-label="Seattle season target leaders">
+        <thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Targets</th><th scope="col">Rec.</th><th scope="col">Yards</th><th scope="col">TD</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1</th><td>Jaxon Smith-Njigba</td><td>117</td><td>86</td><td>1,345</td><td>11</td></tr>
+          <tr><th scope="row">2</th><td>AJ Barner</td><td>47</td><td>30</td><td>245</td><td>1</td></tr>
+          <tr><th scope="row">3</th><td>Cooper Kupp</td><td>40</td><td>27</td><td>310</td><td>4</td></tr>
+        </tbody>
+      </table>
+    </div>
+      </div>
+    </div>
+    <p class="mnf-sources">Sources · <a href="https://www.cbssports.com/nfl/teams/dal/dallas-cowboys/stats/">CBS Dallas targets</a> · <a href="https://www.cbssports.com/nfl/teams/SEA/seattle-seahawks/stats/">CBS Seattle targets</a> · <a href="https://www.statmuse.com/nfl/game/12-7-2026-sea-vs-dal-19247">StatMuse matchup stats</a></p>
+  </details>
+  <details>
+    <summary>Last five game trends</summary>
+    <div class="table-wrap" role="region" aria-label="Last five game averages" tabindex="0">
+      <table aria-label="Last five game averages">
+        <thead><tr><th scope="col">Metric</th><th scope="col">Dallas</th><th scope="col">Seattle</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Record</th><td>2–3</td><td>3–2</td></tr>
+          <tr><th scope="row">Points scored per game</th><td>37.2</td><td>18.4</td></tr>
+          <tr><th scope="row">Points allowed per game</th><td>34.2</td><td>14.6</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Most recent first. Scores list each team’s points first. Bye weeks are excluded.</p>
+    <div class="mnf-columns">
+      <div><h3>Dallas</h3>
+    <div class="table-wrap" role="region" aria-label="Dallas last five games" tabindex="0">
+      <table aria-label="Dallas last five games">
+        <thead><tr><th scope="col">Week</th><th scope="col">Date</th><th scope="col">Opponent</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">12</th><td>Nov. 26</td><td>vs. Eagles</td><td>L 38–39</td></tr>
+          <tr><th scope="row">11</th><td>Nov. 22</td><td>vs. Titans</td><td>W 51–30</td></tr>
+          <tr><th scope="row">10</th><td>Nov. 15</td><td>vs. 49ers</td><td>L 40–46</td></tr>
+          <tr><th scope="row">9</th><td>Nov. 8</td><td>at Colts</td><td>W 27–23</td></tr>
+          <tr><th scope="row">8</th><td>Nov. 1</td><td>vs. Cardinals</td><td>L 30–33 (OT)</td></tr>
+        </tbody>
+      </table>
+    </div>
+      </div>
+      <div><h3>Seattle</h3>
+    <div class="table-wrap" role="region" aria-label="Seattle last five games" tabindex="0">
+      <table aria-label="Seattle last five games">
+        <thead><tr><th scope="col">Week</th><th scope="col">Date</th><th scope="col">Opponent</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">12</th><td>Nov. 29</td><td>at 49ers</td><td>L 17–20</td></tr>
+          <tr><th scope="row">10</th><td>Nov. 15</td><td>at Raiders</td><td>W 21–13</td></tr>
+          <tr><th scope="row">9</th><td>Nov. 8</td><td>vs. Cardinals</td><td>W 17–3</td></tr>
+          <tr><th scope="row">8</th><td>Nov. 2</td><td>vs. Bears</td><td>L 17–34</td></tr>
+          <tr><th scope="row">7</th><td>Oct. 25</td><td>vs. Chiefs</td><td>W 20–3</td></tr>
+        </tbody>
+      </table>
+    </div>
+      </div>
+    </div>
+    <p class="mnf-sources">Sources · <a href="https://www.dallascowboys.com/schedule/2026/">Dallas results</a> · <a href="https://www.seahawks.com/schedule/2026/">Seattle results</a></p>
+  </details>
+  <details><summary>Fund exposure calculator</summary><p>Current fund: <strong id="cdia-balance"></strong></p><label for="cdia-stake">Illustrative stake: <strong id="cdia-stake-label">$150</strong></label><input id="cdia-stake" type="range" min="25" max="250" step="25" value="150" style="width:100%"><p><label for="cdia-odds">American odds </label><select id="cdia-odds"><option value="-200">-200</option><option value="-175">-175</option><option value="-150" selected>-150</option><option value="-125">-125</option><option value="-110">-110</option><option value="100">+100</option><option value="150">+150</option><option value="200">+200</option></select></p><div id="cdia-result" aria-live="polite"></div><p class="muted">Illustrative calculation; excludes fees. Does not place a wager.</p></details>
+</details>
 <script>(function(){const stake=document.getElementById('cdia-stake'),odds=document.getElementById('cdia-odds');function update(){const data=JSON.parse(document.getElementById('dashboard-data').textContent);const balance=data.balanceCents/100,s=Number(stake.value),o=Number(odds.value),p=s*(o<0?100/-o:o/100),money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});document.getElementById('cdia-balance').textContent=money(balance);document.getElementById('cdia-stake-label').textContent=money(s);document.getElementById('cdia-result').innerHTML='<p>Total payout: <strong>'+money(s+p)+'</strong></p><p>Net profit: '+money(p)+'</p><p>Implied probability: '+(100*s/(s+p)).toFixed(1)+'% · Capital at risk: '+(100*s/balance).toFixed(1)+'%</p><p style="color:#86efac">Fund if successful: '+money(balance+p)+'</p><p style="color:#fca5a5">Fund if unsuccessful: '+money(balance-s)+'</p>';}stake.addEventListener('input',update);odds.addEventListener('change',update);document.addEventListener('DOMContentLoaded',update);})();</script>
 <section class="panel" aria-labelledby="parlays">
 <h2 id="parlays">Parlay tracker</h2>
