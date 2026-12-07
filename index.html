@@ -898,10 +898,14 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
         if (leg.lastVerifiedAt) add(row, 'small', `Last verified: ${leg.lastVerifiedAt}`).className = 'leg-time';
       }
     }
-    add(bets, 'h3', 'Settled');
-    if (!settled.length) add(bets, 'p', 'No settled parlays yet.');
+    const settledDetails = add(bets, 'details', '');
+    settledDetails.style.marginTop = '1rem';
+    const settledSummary = add(settledDetails, 'summary', `Settled (${settled.length})`);
+    settledSummary.style.cssText = 'cursor:pointer;font-weight:700;font-size:1.1rem';
+    add(settledSummary, 'span', ' (tap to expand)').className = 'muted';
+    if (!settled.length) add(settledDetails, 'p', 'No settled parlays yet.');
     for (const bet of settled) {
-      const row = add(bets, 'p', '');
+      const row = add(settledDetails, 'p', '');
       add(row, 'span', `${bet.date} · ${bet.title} — `);
       add(row, 'strong', bet.actualPayoutCents === 0 ? '$0' : money(bet.actualPayoutCents));
     }
