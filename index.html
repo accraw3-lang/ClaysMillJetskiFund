@@ -37,6 +37,11 @@ progress{display:block;width:100%;margin-top:.4rem;accent-color:#8dc7ff}.muted{c
 <p id="live-status" role="status">Showing published parlay stats while ESPN loads.</p>
 <div id="bets"></div>
 </section>
+<section class="panel" aria-labelledby="win-loss">
+<h2 id="win-loss">$ Win/Loss</h2>
+<div id="win-loss-summary"></div>
+<p class="muted">Cumulative settled parlays only. Includes protection fees; excludes deposits and unsettled wagers.</p>
+</section>
 <section class="panel" aria-labelledby="ledger">
 <h2 id="ledger">Transaction ledger</h2>
 <div class="table-wrap" id="transactions"></div>
@@ -419,6 +424,26 @@ progress{display:block;width:100%;margin-top:.4rem;accent-color:#8dc7ff}.muted{c
   function render(data) {
     document.getElementById('balance').textContent = money(data.balanceCents);
     document.getElementById('balance-note').textContent = [data.snapshotDate, data.balanceNote].filter(Boolean).join(' · ');
+
+    const results = document.getElementById('win-loss-summary');
+    results.replaceChildren();
+    const closed = data.parlays.filter(bet => Number.isInteger(bet.actualPayoutCents) && bet.actualPayoutCents >= 0);
+    const netResults = closed.map(bet => bet.actualPayoutCents - bet.wagerCents - (bet.feeCents ?? 0));
+    const wins = netResults.reduce((sum, n) => sum + Math.max(0, n), 0);
+    const losses = netResults.reduce((sum, n) => sum + Math.max(0, -n), 0);
+    const net = wins - losses;
+    const table = add(results, 'table', '');
+    const body = table.createTBody();
+    for (const [label, amount] of [['Total winnings (net profit)', wins], ['Total losses', -losses], ['Net win/loss', net]]) {
+      const row = body.insertRow();
+      const heading = add(row, 'th', label);
+      heading.scope = 'row';
+      const cell = row.insertCell();
+      cell.textContent = (amount > 0 ? '+' : '') + money(amount);
+      if (amount !== 0) cell.style.color = amount > 0 ? '#86efac' : '#fca5a5';
+      if (label === 'Net win/loss') cell.style.fontWeight = 'bold';
+    }
+    add(results, 'p', closed.length + ' settled · ' + netResults.filter(n => n > 0).length + ' profitable · ' + netResults.filter(n => n < 0).length + ' losing · ' + netResults.filter(n => n === 0).length + ' break-even');
 
     const ledger = document.getElementById('transactions');
     ledger.replaceChildren();
