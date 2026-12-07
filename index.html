@@ -646,12 +646,12 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
     const weeks=Array.from({length:12},(_,i)=>({week:i+1,capital:Math.min(i+1,9)*7000,balance:i<9?0:i===9?40000:i===10?147650:data.balanceCents}));
     analyticsTable(fund,['Week','Cumulative capital','Balance','Lifetime ROI'],weeks.map(w=>[String(w.week),money(w.capital),money(w.balance),roi(w.balance-w.capital,w.capital)]));
     add(fund,'p','Weeks 1–9 assume $70 contributed and lost each week; week 10 estimated $400 balance; week 11 recorded opening balance for Dec 6. Week 12 reflects current balance, not a locked historical close. Later contributions and weekly closes require reconciliation.').className='muted';
-    const bets=subsection('Recorded wager ROI');
+    const wagerAnalytics=subsection('Recorded wager ROI');
     const c=sum(allRecorded,cost),p=sum(allRecorded,b=>b.actualPayoutCents)-c;
-    add(bets,'p',allRecorded.length+' documented wagers · Estimated cost '+money(c)+' · Net '+money(p)+' · ROI '+roi(p,c));
-    analyticsTable(bets,['Wager type','Bets','Cost','Net','ROI'],groupRows(grouped(b=>[b.kind])));
-    analyticsTable(bets,['Leg count','Bets','Cost','Net','ROI'],groupRows(grouped(b=>[b.partial?'8+ (cropped)':String(b.legs.length)])));
-    add(bets,'p','Historical cash-outs are approximate ($400 and $1,500); the $400 ticket was also supplied among losses and is provisionally retained as a cash-out pending clarification. $90 ticket fee estimated at 3%. Historical wagers are analytics-only, not added to the ledger or balance.').className='muted';
+    add(wagerAnalytics,'p',allRecorded.length+' documented wagers · Estimated cost '+money(c)+' · Net '+money(p)+' · ROI '+roi(p,c));
+    analyticsTable(wagerAnalytics,['Wager type','Bets','Cost','Net','ROI'],groupRows(grouped(b=>[b.kind])));
+    analyticsTable(wagerAnalytics,['Leg count','Bets','Cost','Net','ROI'],groupRows(grouped(b=>[b.partial?'8+ (cropped)':String(b.legs.length)])));
+    add(wagerAnalytics,'p','Historical cash-outs are approximate ($400 and $1,500); the $400 ticket was also supplied among losses and is provisionally retained as a cash-out pending clarification. $90 ticket fee estimated at 3%. Historical wagers are analytics-only, not added to the ledger or balance.').className='muted';
     const legs=subsection('Leg category analytics');
     analyticsTable(legs,['Parlays containing','Bets','Cost','Net','ROI'],groupRows(grouped(b=>b.legs.map(category))));
     add(legs,'p','Category ROI uses whole-parlay results, not independent leg payouts. Categories overlap; do not sum them. Historical leg outcomes are unknown.').className='muted';
