@@ -61,7 +61,7 @@ progress{display:block;width:100%;margin-top:.4rem;accent-color:#8dc7ff}.muted{c
 </section>
 <section class="panel" aria-labelledby="win-loss">
 <h2 id="win-loss">$ Win/Loss</h2>
-<div id="win-loss-summary"></div>
+<div id="win-loss-summary"></div><details style="margin-top:1rem"><summary style="cursor:pointer;font-weight:700">Financial charts <span class="muted" style="font-size:.8rem">(tap to expand)</span></summary><div id="financial-charts"></div></details>
 <p class="muted">Cumulative settled parlays only. Includes protection fees; excludes deposits and unsettled wagers.</p>
 </section>
 <details class="panel" aria-labelledby="ledger">
@@ -589,6 +589,34 @@ progress{display:block;width:100%;margin-top:.4rem;accent-color:#8dc7ff}.muted{c
       if (label === 'Net win/loss') cell.style.fontWeight = 'bold';
     }
     add(results, 'p', closed.length + ' settled · ' + netResults.filter(n => n > 0).length + ' profitable · ' + netResults.filter(n => n < 0).length + ' losing · ' + netResults.filter(n => n === 0).length + ' break-even');
+
+    const charts = document.getElementById('financial-charts');
+    charts.replaceChildren();
+    const ns = 'http://www.w3.org/2000/svg';
+    function chart(title, values, labels, kind) {
+      add(charts,'h3',title);
+      if (!values.length) { add(charts,'p','No recorded data yet.'); return; }
+      const svg = document.createElementNS(ns,'svg');
+      svg.setAttribute('viewBox','0 0 340 205');
+      svg.setAttribute('role','img');
+      svg.setAttribute('aria-label',title+': '+values.map((v,i)=>labels[i]+' '+money(v)).join(', '));
+      svg.style.cssText='width:100%;max-width:620px;display:block;margin:auto;background:#081426;border-radius:.6rem';
+      charts.append(svg);
+      function el(tag,attrs,label){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(label!==undefined)e.textContent=label;svg.append(e);return e;}
+      const lo=Math.min(0,...values),hi=Math.max(0,...values),range=hi-lo||1;
+      const y=v=>15+(hi-v)/range*145;
+      const x=i=>values.length===1?190:65+i*250/(values.length-1);
+      for(let i=0;i<=4;i++){const v=hi-range*i/4;const yy=y(v);el('line',{x1:59,x2:324,y1:yy,y2:yy,stroke:'#2b466b'});el('text',{x:54,y:yy+3,'text-anchor':'end',fill:'#c1d2ea','font-size':9},money(Math.round(v)));}
+      el('line',{x1:59,x2:324,y1:y(0),y2:y(0),stroke:'#8da2bb'});
+      if(kind==='line'){el('polyline',{points:values.map((v,i)=>x(i)+','+y(v)).join(' '),fill:'none',stroke:'#8dc7ff','stroke-width':2.5});}
+      values.forEach((v,i)=>{const xx=x(i),yy=y(v);const color=v<0?'#fca5a5':'#86efac';if(kind==='bar'){const w=Math.min(30,220/values.length);const bx=values.length===2?100+i*170:xx;el('rect',{x:bx-w/2,y:Math.min(yy,y(0)),width:w,height:Math.max(1,Math.abs(yy-y(0))),fill:color,rx:2});}else{el('circle',{cx:xx,cy:yy,r:3,fill:'#8dc7ff'});}
+      if(values.length<=7||i===0||i===values.length-1){const lx=kind==='bar'&&values.length===2?100+i*170:xx;el('text',{x:lx,y:180,'text-anchor':'middle',fill:'#c1d2ea','font-size':9},labels[i]);}});
+    }
+    chart('Total winnings vs. losses',[wins,-losses],['Winnings','Losses'],'bar');
+    let running=0;
+    chart('Cumulative net win/loss',[0,...netResults.map(v=>running+=v)],['Start',...netResults.map((_,i)=>'#'+(i+1))],'line');
+    chart('Net result per settled parlay',netResults,netResults.map((_,i)=>'#'+(i+1)),'bar');
+    add(charts,'p','Charts reflect recorded settled parlays only, starting December 6, 2026. Earlier approximate payouts are not included.').className='muted';
 
     const ledger = document.getElementById('transactions');
     ledger.replaceChildren();
