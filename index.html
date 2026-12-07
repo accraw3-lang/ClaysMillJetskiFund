@@ -66,7 +66,7 @@ progress{display:block;width:100%;margin-top:.4rem;accent-color:#8dc7ff}.muted{c
 </section>
 <section class="panel" aria-labelledby="win-loss">
 <h2 id="win-loss">$ Win/Loss</h2>
-<div id="win-loss-summary"></div><details style="margin-top:1rem"><summary style="cursor:pointer;font-weight:700">Financial charts <span class="muted" style="font-size:.8rem">(tap to expand)</span></summary><div id="financial-charts"></div></details>
+<div id="win-loss-summary"></div><details style="margin-top:1rem"><summary style="cursor:pointer;font-weight:700">Financial Analytics <span class="muted" style="font-size:.8rem">(tap to expand)</span></summary><div id="financial-charts"></div></details>
 <p class="muted">Cumulative settled parlays only. Includes protection fees; excludes deposits and unsettled wagers.</p>
 </section>
 <details class="panel" id="hall-of-shame"><summary style="cursor:pointer;font-weight:700;font-size:1.25rem">🏆 Bad Beat Hall of Shame <span class="muted" style="font-size:.8rem">(tap to expand)</span></summary><article style="background:#f7f0df;color:#222;font-family:Georgia,serif;border:3px double #a88742;padding:clamp(1rem,4vw,2rem);margin-top:1rem;border-radius:.3rem;text-align:center"><h2 style="color:#614b25">Bad Beat Hall of Shame</h2><p style="color:#222;font-style:italic">In solemn remembrance of the maritime opportunities that never materialized.</p><div style="border:2px solid #a88742;background:#fffaf0;padding:1rem;margin:1rem 0"><div aria-hidden="true" style="font-size:2rem">🏆</div><p style="color:#614b25;font-size:.8rem;letter-spacing:.08em">INAUGURAL INDUCTEE · DECEMBER 6, 2026</p><h3 style="color:#614b25">The Joe Milton III Incident</h3><p style="color:#222">A passing-yard selection failed to reach its required target, bringing the afternoon parlay to an unsuccessful conclusion.</p><p style="color:#222"><strong>Recorded net parlay loss: $77.25</strong></p><p style="color:#222;font-style:italic">We will not be discussing this at the next board meeting.</p></div><p style="color:#222;font-size:.85rem">This satirical archive commemorates the Board's own unsuccessful decisions, not the personal shortcomings of athletes. Inductions are subject to editorial review.</p></article><a class="nav-button" href="#fund">↑ Return to Balance</a></details>
@@ -628,6 +628,40 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
     chart('Cumulative net win/loss',[0,...netResults.map(v=>running+=v)],['Start',...netResults.map((_,i)=>'#'+(i+1))],'line');
     chart('Net result per settled parlay',netResults,netResults.map((_,i)=>'#'+(i+1)),'bar');
     add(charts,'p','Charts reflect recorded settled parlays only, starting December 6, 2026. Earlier approximate payouts are not included.').className='muted';
+
+
+    const historical = [{"week":10,"wagerCents":4000,"feeCents":120,"actualPayoutCents":40000,"approx":true,"kind":"Multi-game parlay","legs":[{"selection":"D'Andre Swift — Anytime touchdown"},{"selection":"Josh Allen — Anytime touchdown"},{"selection":"Emmett Johnson — Anytime touchdown"},{"selection":"Javonte Williams — Anytime touchdown"},{"selection":"Bhayshul Tuten — Anytime touchdown"},{"selection":"Christian McCaffrey — Anytime touchdown"},{"selection":"Ja'Marr Chase — Anytime touchdown"}]},{"week":11,"wagerCents":10000,"feeCents":300,"actualPayoutCents":150000,"approx":true,"kind":"Same-game parlay","legs":[{"selection":"Bryce Young — 175+ passing yards"},{"selection":"Bryce Young — 1+ passing touchdowns"},{"selection":"Emeka Egbuka — Over 37.5 receiving yards"},{"selection":"Chuba Hubbard — 40+ rushing yards"},{"selection":"Bucky Irving — 50+ rushing yards"},{"selection":"Chuba Hubbard — Anytime touchdown"},{"selection":"Bucky Irving — Anytime touchdown"},{"selection":"Carolina Panthers — +3.5 spread"}]},{"wagerCents":4000,"feeCents":120,"actualPayoutCents":0,"kind":"Multi-game parlay","legs":[{"selection":"Ja'Marr Chase — Anytime touchdown"},{"selection":"Joe Burrow — 2+ passing touchdowns"},{"selection":"Ja'Marr Chase — 50+ receiving yards"},{"selection":"Christian McCaffrey — Anytime touchdown"},{"selection":"Aaron Jones — Anytime touchdown"},{"selection":"T.J. Hockenson — 5+ receptions"},{"selection":"Justin Jefferson — Anytime touchdown"}]},{"wagerCents":3000,"feeCents":90,"actualPayoutCents":0,"kind":"Multi-game parlay","legs":[{"selection":"James Cook — Anytime touchdown"},{"selection":"Josh Allen — Anytime touchdown"},{"selection":"Bhayshul Tuten — Anytime touchdown"},{"selection":"Chuba Hubbard — Anytime touchdown"},{"selection":"Bijan Robinson — Anytime touchdown"},{"selection":"Ja'Marr Chase — Anytime touchdown"}]},{"wagerCents":9000,"feeCents":270,"actualPayoutCents":0,"partial":true,"approx":true,"kind":"Multi-game parlay","legs":[{"selection":"Trevor Lawrence — 225+ passing yards"},{"selection":"Chris Rodriguez Jr. — Anytime touchdown"},{"selection":"Bijan Robinson — Anytime touchdown"},{"selection":"Justin Jefferson — Anytime touchdown"},{"selection":"Christian McCaffrey — Anytime touchdown"},{"selection":"Jaxon Smith-Njigba — Anytime touchdown"},{"selection":"Jaxon Smith-Njigba — 90+ receiving yards"},{"selection":"Nico Collins — Anytime touchdown"}]}];
+    const allRecorded = [...historical,...closed.map(b=>({...b,kind:b.title.includes('Houston')?'Same-game parlay':'Multi-game parlay'}))];
+    const cost=b=>b.wagerCents+(b.feeCents||0);
+    const sum=(arr,fn)=>arr.reduce((s,b)=>s+fn(b),0);
+    const roi=(p,c)=>c?(p/c*100).toFixed(2)+'%':'—';
+    function subsection(title){const d=add(charts,'details','');d.style.cssText='margin:1rem 0;padding:.7rem;border:1px solid #2b466b;border-radius:.5rem';add(d,'summary',title).style.cssText='cursor:pointer;font-weight:700';return d;}
+    function analyticsTable(parent,headers,rows){const wrap=add(parent,'div','');wrap.style.overflowX='auto';const t=add(wrap,'table','');const h=t.createTHead().insertRow();headers.forEach(x=>add(h,'th',x));const body=t.createTBody();rows.forEach(r=>{const tr=body.insertRow();r.forEach(x=>{tr.insertCell().textContent=x;});});}
+    function category(l){const s=l.selection.toLowerCase();for(const k of ['passing yards','passing touchdowns','receiving yards','rushing yards','anytime touchdown','receptions','spread','total points'])if(s.includes(k))return k;return s.includes('touchdowns')?'multiple touchdowns':'other';}
+    function groupRows(groups){return [...groups.entries()].map(([k,bs])=>{const c=sum(bs,cost),p=sum(bs,b=>b.actualPayoutCents)-c;return [k,String(bs.length),money(c),money(p),roi(p,c)];});}
+    function grouped(key){const m=new Map();allRecorded.forEach(b=>{for(const k of new Set(key(b))){if(!m.has(k))m.set(k,[]);m.get(k).push(b);}});return m;}
+    const fund=subsection('Fund ROI & weekly performance');
+    const capital=63000;
+    add(fund,'p','Assumed contributed capital '+money(capital)+' · Current balance '+money(data.balanceCents)+' · Lifetime net '+money(data.balanceCents-capital)+' · ROI '+roi(data.balanceCents-capital,capital));
+    const weeks=Array.from({length:12},(_,i)=>({week:i+1,capital:Math.min(i+1,9)*7000,balance:i<9?0:i===9?40000:i===10?147650:data.balanceCents}));
+    analyticsTable(fund,['Week','Cumulative capital','Balance','Lifetime ROI'],weeks.map(w=>[String(w.week),money(w.capital),money(w.balance),roi(w.balance-w.capital,w.capital)]));
+    add(fund,'p','Weeks 1–9 assume $70 contributed and lost each week; week 10 estimated $400 balance; week 11 recorded opening balance for Dec 6. Week 12 reflects current balance, not a locked historical close. Later contributions and weekly closes require reconciliation.').className='muted';
+    const bets=subsection('Recorded wager ROI');
+    const c=sum(allRecorded,cost),p=sum(allRecorded,b=>b.actualPayoutCents)-c;
+    add(bets,'p',allRecorded.length+' documented wagers · Estimated cost '+money(c)+' · Net '+money(p)+' · ROI '+roi(p,c));
+    analyticsTable(bets,['Wager type','Bets','Cost','Net','ROI'],groupRows(grouped(b=>[b.kind])));
+    analyticsTable(bets,['Leg count','Bets','Cost','Net','ROI'],groupRows(grouped(b=>[b.partial?'8+ (cropped)':String(b.legs.length)])));
+    add(bets,'p','Historical cash-outs are approximate ($400 and $1,500); the $400 ticket was also supplied among losses and is provisionally retained as a cash-out pending clarification. $90 ticket fee estimated at 3%. Historical wagers are analytics-only, not added to the ledger or balance.').className='muted';
+    const legs=subsection('Leg category analytics');
+    analyticsTable(legs,['Parlays containing','Bets','Cost','Net','ROI'],groupRows(grouped(b=>b.legs.map(category))));
+    add(legs,'p','Category ROI uses whole-parlay results, not independent leg payouts. Categories overlap; do not sum them. Historical leg outcomes are unknown.').className='muted';
+    const counts=new Map(),players=new Map();
+    for(const b of allRecorded)for(const l of b.legs){const outcome=Number.isFinite(l.current)&&Number.isFinite(l.target)&&l.current>=l.target?0:/^Failed/i.test(l.status||'')?1:2;for(const [m,k] of [[counts,category(l)],[players,l.selection.split(' — ')[0]]]){if(!m.has(k))m.set(k,[0,0,0]);m.get(k)[outcome]++;}}
+    const countRows=m=>[...m.entries()].sort((a,b)=>b[1].reduce((x,y)=>x+y,0)-a[1].reduce((x,y)=>x+y,0)).map(([k,v])=>[k,String(v.reduce((x,y)=>x+y,0)),...v.map(String)]);
+    analyticsTable(legs,['Category','Legs','Completed','Failed','Unverified'],countRows(counts));
+    const player=subsection('Player / team selection history');
+    analyticsTable(player,['Player / team','Legs','Completed','Failed','Unverified'],countRows(players));
+    add(player,'p','Repeated selections count separately. Missing final statistics are not failures.').className='muted';
 
     const headlines = [
       'FINANCIAL DESK: Recorded net result '+money(net),
