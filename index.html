@@ -367,14 +367,14 @@ progress{display:block;width:100%;margin-top:.4rem;accent-color:#8dc7ff}.muted{c
     ['Chris Rodriguez Jr. — Anytime touchdown', {game: '401873100', player: '4362619', team: 'JAX'}],
     ['Saquon Barkley — Anytime touchdown', {game: '401873104', player: '3929630', team: 'PHI'}],
   ]);
-  liveLegs.set("David Montgomery — Anytime touchdown", {"game":"401873107","team":"HOU","name":"David Montgomery","stat":null});
+  liveLegs.set("David Montgomery — Anytime touchdown", {"game":"401873107","team":"HOU","player":"4035538","stat":"anytimeTD"});
   liveLegs.set("Mason Rudolph — 125+ passing yards", {"game":"401873107","team":"PIT","name":"Mason Rudolph","stat":"passingYards"});
   liveLegs.set("C.J. Stroud — 150+ passing yards", {"game":"401873107","team":"HOU","name":"C.J. Stroud","stat":"passingYards"});
   liveLegs.set("Mason Rudolph — 1+ passing touchdowns", {"game":"401873107","team":"PIT","name":"Mason Rudolph","stat":"passingTouchdowns"});
   liveLegs.set("C.J. Stroud — 1+ passing touchdowns", {"game":"401873107","team":"HOU","name":"C.J. Stroud","stat":"passingTouchdowns"});
   liveLegs.set("Houston–Pittsburgh — Over 36.5 total points", {"game":"401873107","team":null,"name":null,"stat":"totalPoints"});
   liveLegs.set("Dalton Schultz — 2+ receptions", {"game":"401873107","team":"HOU","name":"Dalton Schultz","stat":"receptions"});
-  liveLegs.set("Jaylen Warren — Anytime touchdown", {"game":"401873107","team":"PIT","name":"Jaylen Warren","stat":null});
+  liveLegs.set("Jaylen Warren — Anytime touchdown", {"game":"401873107","team":"PIT","player":"4569987","stat":"anytimeTD"});
   const liveValues = new Map();
   let liveCheckInProgress = false;
   let lastLiveCheck = 0;
@@ -411,11 +411,30 @@ progress{display:block;width:100%;margin-top:.4rem;accent-color:#8dc7ff}.muted{c
 
     let current;
     let completedAtGameClock;
-    if (config.stat) {
+    if (config.stat === 'anytimeTD') {
+      const fields = ['rushingTouchdowns','receivingTouchdowns','kickReturnTouchdowns','puntReturnTouchdowns','fumbleRecoveryTouchdowns','interceptionTouchdowns','defensiveTouchdowns'];
+      const values = [];
+      for (const category of team.statistics) {
+        const athlete = category.athletes?.find(matchesPlayer);
+        if (!athlete) continue;
+        for (const field of fields) {
+          const index = category.keys?.indexOf(field) ?? -1;
+          if (index < 0) continue;
+          const value = athlete.stats?.[index];
+          if (!/^\d+$/.test(String(value))) return null;
+          values.push(Number(value));
+        }
+      }
+      if (!values.length) return null;
+      current = values.reduce((sum, value) => sum + value, 0);
+    } else if (config.stat) {
       const category = team.statistics.find(entry => (config.stat !== 'receptions' || entry.name === 'receiving') && entry.keys?.includes(config.stat));
       const index = category?.keys.indexOf(config.stat) ?? -1;
       const athlete = category?.athletes?.find(matchesPlayer);
       const value = athlete?.stats?.[index];
+      if (!athlete && config.stat === 'receptions' && category && Array.isArray(category.athletes)) {
+        return {current: null, gameClock, lastVerifiedAt, status: 'No receiving entry yet · ESPN'};
+      }
       if (!/^-?\d+$/.test(String(value))) return null;
       current = Number(value);
     } else {
