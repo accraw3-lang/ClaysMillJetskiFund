@@ -33,6 +33,7 @@ progress{display:block;width:100%;margin-top:.4rem;accent-color:#8dc7ff}.muted{c
 <div style="margin:.75rem 0" aria-label="Jet ski savings goal"><div style="display:flex;justify-content:space-between;gap:1rem"><strong>Sea-Doo Senna 350 goal: $27,799</strong><strong id="jet-goal-percent"></strong></div><progress id="jet-goal-progress" max="2779900" value="0" style="width:100%;height:1.4rem;accent-color:#22c55e" aria-label="Progress toward $27,799 Sea-Doo Senna 350 goal"></progress><p id="jet-goal-remaining" class="muted"></p></div>
 <p style="margin:.35rem 0;font-size:1.15rem">7-way split: <strong id="member-share"></strong> per degenerate</p>
 <p id="balance-note"></p>
+<a href="#affordability" style="display:inline-block;padding:.7rem 1rem;border:1px solid currentColor;border-radius:.6rem;font-weight:bold;margin-top:.5rem">What Can We Currently Afford? ↓</a>
 </section>
 <section class="panel" aria-labelledby="parlays">
 <h2 id="parlays">Parlay tracker</h2>
@@ -52,6 +53,7 @@ progress{display:block;width:100%;margin-top:.4rem;accent-color:#8dc7ff}.muted{c
 <p id="refresh-status" role="status">Checks for published updates every 30 minutes while open.</p>
 <button id="refresh" type="button">Check for updates</button>
 </div>
+<section class="panel" id="affordability" aria-labelledby="affordability-title"><h2 id="affordability-title">What We Can Currently Afford</h2><p class="muted">The official Clays Mill maritime acquisition ladder. Illustrative price tiers, not actual listings.</p><article id="afford-tier-0" style="display:flex;gap:1rem;align-items:center;padding:1rem;margin:.65rem 0;border:1px solid #80808066;border-radius:.7rem"><span aria-hidden="true" style="font-size:2.5rem">🛟</span><div><strong>$0–$499 · Inflatable jet ski</strong><p style="margin:.3rem 0">Some assembly required.</p><strong id="afford-marker-0" style="color:#22c55e"></strong></div></article><article id="afford-tier-1" style="display:flex;gap:1rem;align-items:center;padding:1rem;margin:.65rem 0;border:1px solid #80808066;border-radius:.7rem"><span aria-hidden="true" style="font-size:2.5rem">🔧</span><div><strong>$500–$1,999 · Project jet ski</strong><p style="margin:.3rem 0">Significant mechanical and emotional baggage.</p><strong id="afford-marker-1" style="color:#22c55e"></strong></div></article><article id="afford-tier-2" style="display:flex;gap:1rem;align-items:center;padding:1rem;margin:.65rem 0;border:1px solid #80808066;border-radius:.7rem"><span aria-hidden="true" style="font-size:2.5rem">🌊</span><div><strong>$2,000–$4,999 · Vintage jet ski</strong><p style="margin:.3rem 0">Manufactured during the Clinton administration.</p><strong id="afford-marker-2" style="color:#22c55e"></strong></div></article><article id="afford-tier-3" style="display:flex;gap:1rem;align-items:center;padding:1rem;margin:.65rem 0;border:1px solid #80808066;border-radius:.7rem"><span aria-hidden="true" style="font-size:2.5rem">🏄</span><div><strong>$5,000–$27,798 · Used jet ski territory</strong><p style="margin:.3rem 0">Closer to the dream. Still not the Senna.</p><strong id="afford-marker-3" style="color:#22c55e"></strong></div></article><article id="afford-tier-4" style="display:flex;gap:1rem;align-items:center;padding:1rem;margin:.65rem 0;border:1px solid #80808066;border-radius:.7rem"><span aria-hidden="true" style="font-size:2.5rem">🏆</span><div><strong>$27,799+ · Sea-Doo Senna 350</strong><p style="margin:.3rem 0">Generational wealth achieved.</p><strong id="afford-marker-4" style="color:#22c55e"></strong></div></article><a href="#fund">↑ Back to fund balance</a></section>
 </main>
 <script type="application/json" id="dashboard-data">
 {
@@ -526,6 +528,8 @@ progress{display:block;width:100%;margin-top:.4rem;accent-color:#8dc7ff}.muted{c
 
   function render(data) {
     document.getElementById('balance').textContent = money(data.balanceCents);
+    const affordabilityTier = [50000,200000,500000,2779900].filter(limit => data.balanceCents >= limit).length;
+    for(let i=0;i<5;i++){ const active=i===affordabilityTier; document.getElementById('afford-tier-'+i).style.border=active?'2px solid #22c55e':'1px solid #80808066'; document.getElementById('afford-marker-'+i).textContent=active?'YOU ARE HERE':''; }
     const jetGoal = 2779900;
     document.getElementById('jet-goal-progress').value = Math.max(0, Math.min(jetGoal, data.balanceCents));
     document.getElementById('jet-goal-percent').textContent = (data.balanceCents / jetGoal * 100).toFixed(1) + '%';
