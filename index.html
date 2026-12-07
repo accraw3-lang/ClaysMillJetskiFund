@@ -53,8 +53,8 @@ progress{display:block;width:100%;margin-top:.4rem;accent-color:#8dc7ff}.muted{c
 </main>
 <script type="application/json" id="dashboard-data">
 {
-  "balanceCents": 134775,
-  "balanceNote": "Confirmed by fund administrator after second wager and protection fee.",
+  "balanceCents": 129625,
+  "balanceNote": "After third wager and protection fee; amounts based on displayed eight-leg slip.",
   "snapshotDate": "2026-12-06",
   "transactions": [
     {
@@ -81,6 +81,16 @@ progress{display:block;width:100%;margin-top:.4rem;accent-color:#8dc7ff}.muted{c
       "date": "2026-12-06",
       "description": "Bet Protect+ fee (second wager)",
       "amountCents": -225
+    },
+    {
+      "date": "2026-12-06",
+      "description": "FanDuel Sunday night wager",
+      "amountCents": -5000
+    },
+    {
+      "date": "2026-12-06",
+      "description": "Full Game Bet Protection fee (third wager)",
+      "amountCents": -150
     }
   ],
   "parlays": [
@@ -260,6 +270,64 @@ progress{display:block;width:100%;margin-top:.4rem;accent-color:#8dc7ff}.muted{c
         }
       ],
       "actualPayoutCents": 0
+    },
+    {
+      "title": "Sunday night Houston–Pittsburgh eight-leg parlay",
+      "date": "2026-12-06",
+      "status": "Results unverified",
+      "wagerCents": 5000,
+      "feeCents": 150,
+      "potentialPayoutCents": 118763,
+      "legs": [
+        {
+          "selection": "David Montgomery — Anytime touchdown",
+          "target": 1,
+          "current": null,
+          "status": "Pending verification"
+        },
+        {
+          "selection": "Mason Rudolph — 125+ passing yards",
+          "target": 125,
+          "current": null,
+          "status": "Pending verification"
+        },
+        {
+          "selection": "C.J. Stroud — 150+ passing yards",
+          "target": 150,
+          "current": null,
+          "status": "Pending verification"
+        },
+        {
+          "selection": "Mason Rudolph — 1+ passing touchdowns",
+          "target": 1,
+          "current": null,
+          "status": "Pending verification"
+        },
+        {
+          "selection": "C.J. Stroud — 1+ passing touchdowns",
+          "target": 1,
+          "current": null,
+          "status": "Pending verification"
+        },
+        {
+          "selection": "Houston–Pittsburgh — Over 36.5 total points",
+          "target": 37,
+          "current": null,
+          "status": "Pending verification"
+        },
+        {
+          "selection": "Dalton Schultz — 2+ receptions",
+          "target": 2,
+          "current": null,
+          "status": "Pending verification"
+        },
+        {
+          "selection": "Jaylen Warren — Anytime touchdown",
+          "target": 1,
+          "current": null,
+          "status": "Pending verification"
+        }
+      ]
     }
   ]
 }
@@ -298,6 +366,14 @@ progress{display:block;width:100%;margin-top:.4rem;accent-color:#8dc7ff}.muted{c
     ['Chris Rodriguez Jr. — Anytime touchdown', {game: '401873100', player: '4362619', team: 'JAX'}],
     ['Saquon Barkley — Anytime touchdown', {game: '401873104', player: '3929630', team: 'PHI'}],
   ]);
+  liveLegs.set("David Montgomery — Anytime touchdown", {"game":"401873107","team":"HOU","name":"David Montgomery","stat":null});
+  liveLegs.set("Mason Rudolph — 125+ passing yards", {"game":"401873107","team":"PIT","name":"Mason Rudolph","stat":"passingYards"});
+  liveLegs.set("C.J. Stroud — 150+ passing yards", {"game":"401873107","team":"HOU","name":"C.J. Stroud","stat":"passingYards"});
+  liveLegs.set("Mason Rudolph — 1+ passing touchdowns", {"game":"401873107","team":"PIT","name":"Mason Rudolph","stat":"passingTouchdowns"});
+  liveLegs.set("C.J. Stroud — 1+ passing touchdowns", {"game":"401873107","team":"HOU","name":"C.J. Stroud","stat":"passingTouchdowns"});
+  liveLegs.set("Houston–Pittsburgh — Over 36.5 total points", {"game":"401873107","team":null,"name":null,"stat":"totalPoints"});
+  liveLegs.set("Dalton Schultz — 2+ receptions", {"game":"401873107","team":"HOU","name":"Dalton Schultz","stat":"receptions"});
+  liveLegs.set("Jaylen Warren — Anytime touchdown", {"game":"401873107","team":"PIT","name":"Jaylen Warren","stat":null});
   const liveValues = new Map();
   let liveCheckInProgress = false;
   let lastLiveCheck = 0;
@@ -323,21 +399,27 @@ progress{display:block;width:100%;margin-top:.4rem;accent-color:#8dc7ff}.muted{c
     }
 
     if (String(summary?.header?.id) !== config.game) return null;
+    if (config.stat === 'totalPoints') {
+      const competitors = event?.competitions?.[0]?.competitors;
+      if (!Array.isArray(competitors) || competitors.length !== 2 || !competitors.every(c => /^\d+$/.test(String(c.score)))) return null;
+      return {current: competitors.reduce((n,c)=>n+Number(c.score),0), gameClock, lastVerifiedAt, status: state === 'post' ? 'Final · ESPN' : 'Live · ESPN'};
+    }
+    const matchesPlayer = row => config.name ? row.athlete?.displayName?.toLowerCase().replace(/[^a-z0-9]/g,'') === config.name.toLowerCase().replace(/[^a-z0-9]/g,'') : String(row.athlete?.id) === config.player;
     const team = summary.boxscore?.players?.find(entry => entry.team?.abbreviation === config.team);
     if (!team || !Array.isArray(team.statistics)) return null;
 
     let current;
     let completedAtGameClock;
     if (config.stat) {
-      const category = team.statistics.find(entry => entry.keys?.includes(config.stat));
+      const category = team.statistics.find(entry => (config.stat !== 'receptions' || entry.name === 'receiving') && entry.keys?.includes(config.stat));
       const index = category?.keys.indexOf(config.stat) ?? -1;
-      const athlete = category?.athletes?.find(row => String(row.athlete?.id) === config.player);
+      const athlete = category?.athletes?.find(matchesPlayer);
       const value = athlete?.stats?.[index];
       if (!/^-?\d+$/.test(String(value))) return null;
       current = Number(value);
     } else {
       const rows = team.statistics.flatMap(category => category.athletes ?? []);
-      const athlete = rows.find(row => String(row.athlete?.id) === config.player)?.athlete;
+      const athlete = rows.find(matchesPlayer)?.athlete;
       const name = athlete?.displayName;
       if (!name || !Array.isArray(summary.scoringPlays)) return null;
       const touchdowns = summary.scoringPlays.filter(play =>
