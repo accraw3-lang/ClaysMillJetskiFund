@@ -26,7 +26,16 @@ progress{display:block;width:100%;margin-top:.4rem;accent-color:#8dc7ff}.muted{c
 <header>
 <div><h1>Clays Mill<br>Degenerate Dad’S Jet-ski Fund</h1><p>Seven dads. One mission. One jetski.</p><a href="#board" style="display:inline-block;padding:.75rem 1.1rem;border:1px solid #8dc7ff;border-radius:.65rem;background:#193b5d;color:#fff;font-weight:700;text-decoration:none;margin:.5rem 0">Meet the Board of Degenerates ↓</a></div>
 <img alt="Smiling rider on the Clays Mill Jetski Fund jet ski" width="1248" height="1248" style="height:auto;max-width:680px;margin-inline:auto;display:block" src="60CC6FC6-95DE-4256-8DD5-EAA4E145809C.PNG">
+<div style="grid-column:1/-1;text-align:center;border:1px solid #80808066;border-radius:.7rem;padding:.8rem"><strong>Days since Adam drank a Svedka:</strong> <strong id="svedka-days" style="font-size:1.6rem;color:#86efac">37</strong></div>
 </header>
+<script>
+(function(){
+ const baseline=Date.parse('2026-12-06T00:00:00-05:00');
+ function updateSvedka(){document.getElementById('svedka-days').textContent=String(37+Math.max(0,Math.floor((Date.now()-baseline)/86400000)));}
+ updateSvedka();setInterval(updateSvedka,1000);
+ document.addEventListener('visibilitychange',updateSvedka);
+})();
+</script>
 <section class="panel" aria-labelledby="fund">
 <h2 id="fund">Fund balance</h2>
 <p id="balance" class="balance"></p>
