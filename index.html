@@ -259,8 +259,8 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 </main>
 <script type="application/json" id="dashboard-data">
 {
-  "balanceCents": 124475,
-  "balanceNote": "After Monday night parlay wager and 3% protection fee.",
+  "balanceCents": 119325,
+  "balanceNote": "After both Monday night wagers and protection fees.",
   "snapshotDate": "2026-12-07",
   "transactions": [
     {
@@ -306,6 +306,16 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
     {
       "date": "2026-12-07",
       "description": "Bet Protect+ fee (Monday night wager)",
+      "amountCents": -150
+    },
+    {
+      "date": "2026-12-07",
+      "description": "FanDuel Monday night second wager",
+      "amountCents": -5000
+    },
+    {
+      "date": "2026-12-07",
+      "description": "Bet Protect+ fee (Monday night second wager)",
       "amountCents": -150
     }
   ],
@@ -594,8 +604,10 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
         {
           "selection": "CeeDee Lamb — 50+ receiving yards",
           "target": 50,
-          "current": 0,
-          "status": "Awaiting verified statistics"
+          "current": 67,
+          "status": "Target reached · FanDuel screenshot",
+          "gameClock": "Q1 — 13:32",
+          "completedAtGameClock": "Q1 — 13:32 (verified by screenshot)"
         },
         {
           "selection": "Cooper Kupp — 25+ receiving yards",
@@ -635,6 +647,44 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
         }
       ],
       "feeCents": 150
+    },
+    {
+      "title": "Monday Night Football — second parlay (+751, 30% profit boost)",
+      "date": "2026-12-07",
+      "status": "Active · FanDuel screenshot Q1 — 13:32",
+      "wagerCents": 5000,
+      "feeCents": 150,
+      "potentialPayoutCents": 42552,
+      "legs": [
+        {
+          "selection": "Ryan Flournoy — 25+ receiving yards",
+          "target": 25,
+          "current": 0,
+          "status": "FanDuel screenshot",
+          "gameClock": "Q1 — 13:32"
+        },
+        {
+          "selection": "CeeDee Lamb — 70+ receiving yards",
+          "target": 70,
+          "current": 67,
+          "status": "FanDuel screenshot",
+          "gameClock": "Q1 — 13:32"
+        },
+        {
+          "selection": "Cooper Kupp — 25+ receiving yards",
+          "target": 25,
+          "current": 0,
+          "status": "FanDuel screenshot",
+          "gameClock": "Q1 — 13:32"
+        },
+        {
+          "selection": "Javonte Williams — 10+ receiving yards",
+          "target": 10,
+          "current": 5,
+          "status": "FanDuel screenshot",
+          "gameClock": "Q1 — 13:32"
+        }
+      ]
     }
   ]
 }
