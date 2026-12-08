@@ -259,8 +259,8 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 </main>
 <script type="application/json" id="dashboard-data">
 {
-  "balanceCents": 124625,
-  "balanceNote": "After Monday night parlay wager; protection fee not confirmed.",
+  "balanceCents": 124475,
+  "balanceNote": "After Monday night parlay wager and 3% protection fee.",
   "snapshotDate": "2026-12-07",
   "transactions": [
     {
@@ -302,6 +302,11 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
       "date": "2026-12-07",
       "description": "FanDuel Monday night wager",
       "amountCents": -5000
+    },
+    {
+      "date": "2026-12-07",
+      "description": "Bet Protect+ fee (Monday night wager)",
+      "amountCents": -150
     }
   ],
   "parlays": [
@@ -628,7 +633,8 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
           "current": 0,
           "status": "Awaiting verified statistics"
         }
-      ]
+      ],
+      "feeCents": 150
     }
   ]
 }
