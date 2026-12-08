@@ -259,9 +259,9 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 </main>
 <script type="application/json" id="dashboard-data">
 {
-  "balanceCents": 129625,
-  "balanceNote": "After third parlay settled with no payout.",
-  "snapshotDate": "2026-12-06",
+  "balanceCents": 124625,
+  "balanceNote": "After Monday night parlay wager; protection fee not confirmed.",
+  "snapshotDate": "2026-12-07",
   "transactions": [
     {
       "date": "2026-12-06",
@@ -297,6 +297,11 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
       "date": "2026-12-06",
       "description": "Full Game Bet Protection fee (third wager)",
       "amountCents": -150
+    },
+    {
+      "date": "2026-12-07",
+      "description": "FanDuel Monday night wager",
+      "amountCents": -5000
     }
   ],
   "parlays": [
@@ -549,6 +554,81 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
         }
       ],
       "actualPayoutCents": 0
+    },
+    {
+      "title": "Monday Night Football — Seattle vs Dallas (+1201)",
+      "date": "2026-12-07",
+      "status": "Active · Awaiting verified statistics",
+      "wagerCents": 5000,
+      "potentialPayoutCents": 65050,
+      "legs": [
+        {
+          "selection": "Zach Charbonnet — Anytime touchdown",
+          "target": 1,
+          "current": 0,
+          "status": "Awaiting verified statistics"
+        },
+        {
+          "selection": "Dak Prescott — 200+ passing yards",
+          "target": 200,
+          "current": 0,
+          "status": "Awaiting verified statistics"
+        },
+        {
+          "selection": "Sam Darnold — 175+ passing yards",
+          "target": 175,
+          "current": 0,
+          "status": "Awaiting verified statistics"
+        },
+        {
+          "selection": "Emanuel Wilson — 10+ rushing yards",
+          "target": 10,
+          "current": 0,
+          "status": "Awaiting verified statistics"
+        },
+        {
+          "selection": "CeeDee Lamb — 50+ receiving yards",
+          "target": 50,
+          "current": 0,
+          "status": "Awaiting verified statistics"
+        },
+        {
+          "selection": "Cooper Kupp — 25+ receiving yards",
+          "target": 25,
+          "current": 0,
+          "status": "Awaiting verified statistics"
+        },
+        {
+          "selection": "Jaxon Smith-Njigba — 6+ receptions",
+          "target": 6,
+          "current": 0,
+          "status": "Awaiting verified statistics"
+        },
+        {
+          "selection": "Dak Prescott — 1+ passing touchdowns",
+          "target": 1,
+          "current": 0,
+          "status": "Awaiting verified statistics"
+        },
+        {
+          "selection": "Sam Darnold — 1+ passing touchdowns",
+          "target": 1,
+          "current": 0,
+          "status": "Awaiting verified statistics"
+        },
+        {
+          "selection": "AJ Barner — 2+ receptions",
+          "target": 2,
+          "current": 0,
+          "status": "Awaiting verified statistics"
+        },
+        {
+          "selection": "George Pickens — 50+ receiving yards",
+          "target": 50,
+          "current": 0,
+          "status": "Awaiting verified statistics"
+        }
+      ]
     }
   ]
 }
@@ -565,7 +645,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 
   const espnBase = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl';
   const liveInterval = 60 * 1000;
-  const liveDate = '2026-12-06';
+  const liveDate = '2026-12-07';
   const liveStatus = document.getElementById('live-status');
   const liveLegs = new Map([
     ['Joe Milton III — 1+ passing touchdowns', {game: '401873104', player: '4360698', team: 'PHI', stat: 'passingTouchdowns'}],
