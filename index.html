@@ -731,6 +731,20 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
   liveLegs.set("Houston–Pittsburgh — Over 36.5 total points", {"game":"401873107","team":null,"name":null,"stat":"totalPoints"});
   liveLegs.set("Dalton Schultz — 2+ receptions", {"game":"401873107","team":"HOU","name":"Dalton Schultz","stat":"receptions"});
   liveLegs.set("Jaylen Warren — Anytime touchdown", {"game":"401873107","team":"PIT","player":"4569987","stat":"anytimeTD"});
+  liveLegs.set("Zach Charbonnet — Anytime touchdown", {"game":"SEA-DAL","name":"Zach Charbonnet","team":"SEA","stat":"anytimeTD"});
+  liveLegs.set("Dak Prescott — 200+ passing yards", {"game":"SEA-DAL","name":"Dak Prescott","team":"DAL","stat":"passingYards"});
+  liveLegs.set("Sam Darnold — 175+ passing yards", {"game":"SEA-DAL","name":"Sam Darnold","team":"SEA","stat":"passingYards"});
+  liveLegs.set("Emanuel Wilson — 10+ rushing yards", {"game":"SEA-DAL","name":"Emanuel Wilson","team":"SEA","stat":"rushingYards"});
+  liveLegs.set("CeeDee Lamb — 50+ receiving yards", {"game":"SEA-DAL","name":"CeeDee Lamb","team":"DAL","stat":"receivingYards"});
+  liveLegs.set("Cooper Kupp — 25+ receiving yards", {"game":"SEA-DAL","name":"Cooper Kupp","team":"SEA","stat":"receivingYards"});
+  liveLegs.set("Jaxon Smith-Njigba — 6+ receptions", {"game":"SEA-DAL","name":"Jaxon Smith-Njigba","team":"SEA","stat":"receptions"});
+  liveLegs.set("Dak Prescott — 1+ passing touchdowns", {"game":"SEA-DAL","name":"Dak Prescott","team":"DAL","stat":"passingTouchdowns"});
+  liveLegs.set("Sam Darnold — 1+ passing touchdowns", {"game":"SEA-DAL","name":"Sam Darnold","team":"SEA","stat":"passingTouchdowns"});
+  liveLegs.set("AJ Barner — 2+ receptions", {"game":"SEA-DAL","name":"AJ Barner","team":"SEA","stat":"receptions"});
+  liveLegs.set("George Pickens — 50+ receiving yards", {"game":"SEA-DAL","name":"George Pickens","team":"DAL","stat":"receivingYards"});
+  liveLegs.set("Ryan Flournoy — 25+ receiving yards", {"game":"SEA-DAL","name":"Ryan Flournoy","team":"DAL","stat":"receivingYards"});
+  liveLegs.set("CeeDee Lamb — 70+ receiving yards", {"game":"SEA-DAL","name":"CeeDee Lamb","team":"DAL","stat":"receivingYards"});
+  liveLegs.set("Javonte Williams — 10+ receiving yards", {"game":"SEA-DAL","name":"Javonte Williams","team":"DAL","stat":"receivingYards"});
   const liveValues = new Map();
   let liveCheckInProgress = false;
   let lastLiveCheck = 0;
@@ -831,8 +845,10 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
         liveStatus.textContent = 'Parlay stats are shown from the published snapshot.';
         return;
       }
-      const scoreboard = await fetchEspn('/scoreboard?dates=20261206');
+      const scoreboard = await fetchEspn('/scoreboard?dates=' + liveDate.replace(/-/g,''));
       const events = new Map(scoreboard.events.map(event => [String(event.id), event]));
+      const matchup = scoreboard.events.find(event => {const teams=event.competitions?.[0]?.competitors?.map(c=>c.team?.abbreviation)||[];return teams.includes('SEA')&&teams.includes('DAL');});
+      if (matchup) for (const config of liveLegs.values()) if (config.game === 'SEA-DAL') config.game=String(matchup.id);
       const games = [...new Set(legs.map(leg => liveLegs.get(leg.selection).game))];
       const summaries = new Map(await Promise.all(games.map(async game => {
         if (!['in', 'post'].includes(events.get(game)?.status?.type?.state)) return [game, null];
