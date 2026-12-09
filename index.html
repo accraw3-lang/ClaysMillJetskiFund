@@ -101,9 +101,9 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 </main>
 <script type="application/json" id="dashboard-data">
 {
-  "balanceCents": 119325,
-  "balanceNote": "After both Monday night parlays settled with no payout.",
-  "snapshotDate": "2026-12-07",
+  "balanceCents": 113825,
+  "balanceNote": "After two college basketball wagers; no protection fees shown.",
+  "snapshotDate": "2026-12-08",
   "transactions": [
     {
       "date": "2026-12-06",
@@ -159,6 +159,16 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
       "date": "2026-12-07",
       "description": "Bet Protect+ fee (Monday night second wager)",
       "amountCents": -150
+    },
+    {
+      "date": "2026-12-08",
+      "description": "FanDuel college basketball parlay 1",
+      "amountCents": -2500
+    },
+    {
+      "date": "2026-12-08",
+      "description": "FanDuel college basketball parlay 2",
+      "amountCents": -3000
     }
   ],
   "parlays": [
@@ -529,6 +539,182 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
         }
       ],
       "actualPayoutCents": 0
+    },
+    {
+      "title": "College basketball — parlay 1",
+      "date": "2026-12-08",
+      "status": "Open",
+      "wagerCents": 2500,
+      "feeCents": 0,
+      "potentialPayoutCents": 25183,
+      "legs": [
+        {
+          "selection": "Houston — Moneyline",
+          "target": null,
+          "current": null,
+          "status": "Live · FanDuel screenshot",
+          "gameClock": "1st — 7:38",
+          "basketball": {
+            "team": "Houston",
+            "opp": "Alabama",
+            "spread": 0
+          },
+          "scoreText": "Houston 27 – Alabama 24"
+        },
+        {
+          "selection": "Illinois — -11.5",
+          "target": null,
+          "current": null,
+          "status": "Scheduled",
+          "gameClock": "7:00 PM ET",
+          "basketball": {
+            "team": "Illinois",
+            "opp": "Minnesota",
+            "spread": -11.5
+          },
+          "scoreText": null
+        },
+        {
+          "selection": "Bryant — +23.5",
+          "target": null,
+          "current": null,
+          "status": "Scheduled",
+          "gameClock": "7:30 PM ET",
+          "basketball": {
+            "team": "Bryant",
+            "opp": "Kentucky",
+            "spread": 23.5
+          },
+          "scoreText": null
+        },
+        {
+          "selection": "Nebraska — -8.5",
+          "target": null,
+          "current": null,
+          "status": "Scheduled",
+          "gameClock": "8:00 PM ET",
+          "basketball": {
+            "team": "Nebraska",
+            "opp": "Penn State",
+            "spread": -8.5
+          },
+          "scoreText": null
+        },
+        {
+          "selection": "Duke — Moneyline",
+          "target": null,
+          "current": null,
+          "status": "Scheduled",
+          "gameClock": "9:00 PM ET",
+          "basketball": {
+            "team": "Duke",
+            "opp": "Georgia",
+            "spread": 0
+          },
+          "scoreText": null
+        }
+      ]
+    },
+    {
+      "title": "College basketball — parlay 2",
+      "date": "2026-12-08",
+      "status": "Open",
+      "wagerCents": 3000,
+      "feeCents": 0,
+      "potentialPayoutCents": 44733,
+      "legs": [
+        {
+          "selection": "Houston — Moneyline",
+          "target": null,
+          "current": null,
+          "status": "Live · FanDuel screenshot",
+          "gameClock": "1st — 7:38",
+          "basketball": {
+            "team": "Houston",
+            "opp": "Alabama",
+            "spread": 0
+          },
+          "scoreText": "Houston 27 – Alabama 24"
+        },
+        {
+          "selection": "Syracuse — -13.5",
+          "target": null,
+          "current": null,
+          "status": "Live · FanDuel screenshot",
+          "gameClock": "1st — 18:33",
+          "basketball": {
+            "team": "Syracuse",
+            "opp": "Colgate",
+            "spread": -13.5
+          },
+          "scoreText": "Syracuse 5 – Colgate 3"
+        },
+        {
+          "selection": "Illinois — -11.5",
+          "target": null,
+          "current": null,
+          "status": "Scheduled",
+          "gameClock": "7:00 PM ET",
+          "basketball": {
+            "team": "Illinois",
+            "opp": "Minnesota",
+            "spread": -11.5
+          },
+          "scoreText": null
+        },
+        {
+          "selection": "Kentucky — Moneyline",
+          "target": null,
+          "current": null,
+          "status": "Scheduled",
+          "gameClock": "7:30 PM ET",
+          "basketball": {
+            "team": "Kentucky",
+            "opp": "Bryant",
+            "spread": 0
+          },
+          "scoreText": null
+        },
+        {
+          "selection": "Nebraska — -8.5",
+          "target": null,
+          "current": null,
+          "status": "Scheduled",
+          "gameClock": "8:00 PM ET",
+          "basketball": {
+            "team": "Nebraska",
+            "opp": "Penn State",
+            "spread": -8.5
+          },
+          "scoreText": null
+        },
+        {
+          "selection": "Duke — Moneyline",
+          "target": null,
+          "current": null,
+          "status": "Scheduled",
+          "gameClock": "9:00 PM ET",
+          "basketball": {
+            "team": "Duke",
+            "opp": "Georgia",
+            "spread": 0
+          },
+          "scoreText": null
+        },
+        {
+          "selection": "USC — Moneyline",
+          "target": null,
+          "current": null,
+          "status": "Scheduled",
+          "gameClock": "9:30 PM ET",
+          "basketball": {
+            "team": "USC",
+            "opp": "San Diego",
+            "spread": 0
+          },
+          "scoreText": null
+        }
+      ]
     }
   ]
 }
@@ -545,7 +731,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 
   const espnBase = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl';
   const liveInterval = 60 * 1000;
-  const liveDate = '2026-12-07';
+  const liveDate = '2026-12-08';
   const liveStatus = document.getElementById('live-status');
   const liveLegs = new Map([
     ['Joe Milton III — 1+ passing touchdowns', {game: '401873104', player: '4360698', team: 'PHI', stat: 'passingTouchdowns'}],
@@ -681,6 +867,28 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
     lastLiveCheck = Date.now();
     try {
       const snapshot = currentSnapshot;
+      const basketballLegs = JSON.parse(snapshot).parlays.filter(b=>b.date===liveDate&&!Number.isInteger(b.actualPayoutCents)).flatMap(b=>b.legs).filter(l=>l.basketball);
+      if (basketballLegs.length) {
+        const response=await fetch('https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?groups=50&limit=300&dates='+liveDate.replace(/-/g,''),{cache:'no-store',signal:AbortSignal.timeout(10000)});
+        if(!response.ok) throw Error('ESPN basketball request failed');
+        const board=await response.json();
+        if(snapshot!==currentSnapshot)return;
+        const norm=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+        const match=(c,name)=>[c.team?.location,c.team?.shortDisplayName,c.team?.displayName,c.team?.abbreviation].some(v=>norm(v)===norm(name)) || (name==='USC'&&norm(c.team?.location)==='southerncalifornia');
+        let updated=0;
+        for(const l of basketballLegs){
+          const {team,opp,spread}=l.basketball;
+          const event=board.events?.find(e=>{const cs=e.competitions?.[0]?.competitors||[];return cs.some(c=>match(c,team))&&cs.some(c=>match(c,opp));});
+          if(!event)continue;
+          const cs=event.competitions[0].competitors, a=cs.find(c=>match(c,team)),b=cs.find(c=>match(c,opp));
+          const state=event.status?.type?.state, clock=event.status?.type?.detail;
+          if(state==='pre'){liveValues.set(l.selection,{status:'Pregame · ESPN',gameClock:clock,lastVerifiedAt:new Date().toISOString()});updated++;continue;}
+          if(!['in','post'].includes(state)||!/^\d+$/.test(String(a.score))||!/^\d+$/.test(String(b.score)))continue;
+          const margin=Number(a.score)-Number(b.score), covering=margin+spread>0;
+          liveValues.set(l.selection,{scoreText:team+' '+a.score+' – '+opp+' '+b.score+' · Margin '+(margin>0?'+':'')+margin,status:state==='post'?(covering?'Final · Won':'Final · Lost'):(covering?'Live · Covering':'Live · Not covering'),basketballWon:state==='post'&&covering,gameClock:clock,lastVerifiedAt:new Date().toISOString()});updated++;
+        }
+        render(JSON.parse(snapshot));liveStatus.textContent='ESPN basketball checked at '+new Date().toLocaleTimeString()+' · '+updated+'/'+basketballLegs.length+' selections matched.';return;
+      }
       const legs = JSON.parse(snapshot).parlays
         .filter(bet => bet.date === liveDate && !Number.isInteger(bet.actualPayoutCents))
         .flatMap(bet => bet.legs)
@@ -888,7 +1096,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
         const leg = {...savedLeg, ...live};
         const row = add(list, 'li', '');
         add(row, 'strong', leg.selection ?? 'Selection pending');
-        const complete = Number.isFinite(leg.current) && Number.isFinite(leg.target) && leg.target > 0 && leg.current >= leg.target;
+        const complete = leg.basketballWon === true || Number.isFinite(leg.current) && Number.isFinite(leg.target) && leg.target > 0 && leg.current >= leg.target;
         add(row, 'span', complete ? ' · ✓ COMPLETED' : ` · ${leg.status}`).className = complete ? 'leg-complete-label' : 'muted';
         if (Number.isFinite(leg.current) && Number.isFinite(leg.target) && leg.target > 0) {
           const progress = add(row, 'progress', '');
@@ -898,6 +1106,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
           progress.setAttribute('aria-label', `${leg.current} of ${leg.target} reported`);
           add(row, 'small', `${leg.current} / ${leg.target} reported`);
         }
+        if (leg.scoreText) add(row, 'small', leg.scoreText).className = 'leg-time';
         add(row, 'small', leg.gameClock ? `Game: ${leg.gameClock}` : 'Game clock: not verified').className = 'leg-time';
         if (complete && leg.completedAtGameClock) add(row, 'small', `Target reached: ${leg.completedAtGameClock}`).className = 'leg-time';
         if (leg.lastVerifiedAt) add(row, 'small', `Last verified: ${leg.lastVerifiedAt}`).className = 'leg-time';
