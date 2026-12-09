@@ -102,8 +102,8 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 </main>
 <script type="application/json" id="dashboard-data">
 {
-  "balanceCents": 113825,
-  "balanceNote": "After two college basketball wagers; first settled as a loss, second remains open.",
+  "balanceCents": 148922,
+  "balanceNote": "Both college basketball parlays settled; second cashed out for $350.97.",
   "snapshotDate": "2026-12-08",
   "transactions": [
     {
@@ -170,6 +170,11 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
       "date": "2026-12-08",
       "description": "FanDuel college basketball parlay 2",
       "amountCents": -3000
+    },
+    {
+      "date": "2026-12-08",
+      "description": "FanDuel college basketball parlay 2 cash-out",
+      "amountCents": 35097
     }
   ],
   "parlays": [
@@ -620,7 +625,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
     {
       "title": "College basketball — parlay 2",
       "date": "2026-12-08",
-      "status": "Open",
+      "status": "Settled · Cashed out (FanDuel confirmed)",
       "wagerCents": 3000,
       "feeCents": 0,
       "potentialPayoutCents": 44733,
@@ -668,40 +673,43 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
           "selection": "Kentucky — Moneyline",
           "target": null,
           "current": null,
-          "status": "Scheduled",
-          "gameClock": "7:30 PM ET",
+          "status": "Final · Won (FanDuel)",
+          "gameClock": "Final",
           "basketball": {
             "team": "Kentucky",
             "opp": "Bryant",
             "spread": 0
           },
-          "scoreText": null
+          "scoreText": "Kentucky 75 – Bryant 42",
+          "basketballWon": true
         },
         {
           "selection": "Nebraska — -8.5",
           "target": null,
           "current": null,
-          "status": "Scheduled",
-          "gameClock": "8:00 PM ET",
+          "status": "Final · Won (FanDuel)",
+          "gameClock": "Final",
           "basketball": {
             "team": "Nebraska",
             "opp": "Penn State",
             "spread": -8.5
           },
-          "scoreText": null
+          "scoreText": "Nebraska 98 – Penn State 69",
+          "basketballWon": true
         },
         {
           "selection": "Duke — Moneyline",
           "target": null,
           "current": null,
-          "status": "Scheduled",
-          "gameClock": "9:00 PM ET",
+          "status": "Final · Won (FanDuel)",
+          "gameClock": "Final",
           "basketball": {
             "team": "Duke",
             "opp": "Georgia",
             "spread": 0
           },
-          "scoreText": null
+          "scoreText": "Duke 74 – Georgia 63",
+          "basketballWon": true
         },
         {
           "selection": "USC — Moneyline",
@@ -716,7 +724,8 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
           },
           "scoreText": null
         }
-      ]
+      ],
+      "actualPayoutCents": 35097
     }
   ]
 }
