@@ -102,9 +102,9 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 </main>
 <script type="application/json" id="dashboard-data">
 {
-  "balanceCents": 148922,
-  "balanceNote": "Both college basketball parlays settled; second cashed out for $350.97.",
-  "snapshotDate": "2026-12-08",
+  "balanceCents": 146422,
+  "balanceNote": "After confirmed $25 college basketball wager; no protection fee shown.",
+  "snapshotDate": "2026-12-09",
   "transactions": [
     {
       "date": "2026-12-06",
@@ -175,6 +175,11 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
       "date": "2026-12-08",
       "description": "FanDuel college basketball parlay 2 cash-out",
       "amountCents": 35097
+    },
+    {
+      "date": "2026-12-09",
+      "description": "FanDuel seven-leg college basketball wager",
+      "amountCents": -2500
     }
   ],
   "parlays": [
@@ -726,6 +731,101 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
         }
       ],
       "actualPayoutCents": 35097
+    },
+    {
+      "title": "College basketball — seven-leg parlay (+1685)",
+      "date": "2026-12-09",
+      "status": "Open · administrator confirmed",
+      "wagerCents": 2500,
+      "feeCents": 0,
+      "potentialPayoutCents": 44644,
+      "legs": [
+        {
+          "selection": "Duquesne — Moneyline",
+          "target": null,
+          "current": null,
+          "status": "Scheduled · awaiting ESPN",
+          "gameClock": "8:30 PM ET",
+          "basketball": {
+            "team": "Duquesne",
+            "opp": "Robert Morris",
+            "spread": 0
+          }
+        },
+        {
+          "selection": "Michigan State–Maryland — Over 142.5",
+          "target": null,
+          "current": null,
+          "status": "Scheduled · awaiting ESPN",
+          "gameClock": "8:30 PM ET",
+          "basketball": {
+            "team": "Michigan State",
+            "opp": "Maryland",
+            "spread": 0,
+            "total": 142.5
+          }
+        },
+        {
+          "selection": "Utah — Moneyline",
+          "target": null,
+          "current": null,
+          "status": "Scheduled · awaiting ESPN",
+          "gameClock": "9:00 PM ET",
+          "basketball": {
+            "team": "Utah",
+            "opp": "California Baptist",
+            "spread": 0
+          }
+        },
+        {
+          "selection": "Gonzaga — -36.5",
+          "target": null,
+          "current": null,
+          "status": "Scheduled · awaiting ESPN",
+          "gameClock": "9:00 PM ET",
+          "basketball": {
+            "team": "Gonzaga",
+            "opp": "Incarnate Word",
+            "spread": -36.5
+          }
+        },
+        {
+          "selection": "Fresno State — -2.5",
+          "target": null,
+          "current": null,
+          "status": "Scheduled · awaiting ESPN",
+          "gameClock": "9:00 PM ET",
+          "basketball": {
+            "team": "Fresno State",
+            "opp": "CSU Northridge",
+            "spread": -2.5
+          }
+        },
+        {
+          "selection": "Pepperdine — -18.5",
+          "target": null,
+          "current": null,
+          "status": "Scheduled · awaiting ESPN",
+          "gameClock": "9:30 PM ET",
+          "basketball": {
+            "team": "Pepperdine",
+            "opp": "Prairie View A&M",
+            "spread": -18.5
+          }
+        },
+        {
+          "selection": "Saint Mary's — Moneyline",
+          "target": null,
+          "current": null,
+          "status": "Scheduled · awaiting ESPN",
+          "gameClock": "10:00 PM ET",
+          "basketball": {
+            "team": "Saint Mary's",
+            "opp": "New Mexico State",
+            "spread": 0
+          }
+        }
+      ]
     }
   ]
 }
@@ -742,7 +842,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 
   const espnBase = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl';
   const liveInterval = 60 * 1000;
-  const liveDate = '2026-12-08';
+  const liveDate = '2026-12-09';
   const liveStatus = document.getElementById('live-status');
   const liveLegs = new Map([
     ['Joe Milton III — 1+ passing touchdowns', {game: '401873104', player: '4360698', team: 'PHI', stat: 'passingTouchdowns'}],
@@ -885,18 +985,18 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
         const board=await response.json();
         if(snapshot!==currentSnapshot)return;
         const norm=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');
-        const match=(c,name)=>[c.team?.location,c.team?.shortDisplayName,c.team?.displayName,c.team?.abbreviation].some(v=>norm(v)===norm(name)) || (name==='USC'&&norm(c.team?.location)==='southerncalifornia');
+        const match=(c,name)=>[c.team?.location,c.team?.shortDisplayName,c.team?.displayName,c.team?.abbreviation].some(v=>norm(v)===norm(name)) || (name==='CSU Northridge'&&['calstatenorthridge','csun','northridge'].some(n=>[c.team?.location,c.team?.shortDisplayName,c.team?.abbreviation].some(v=>norm(v)===n))) || (name==='USC'&&norm(c.team?.location)==='southerncalifornia');
         let updated=0;
         for(const l of basketballLegs){
-          const {team,opp,spread}=l.basketball;
+          const {team,opp,spread,total}=l.basketball;
           const event=board.events?.find(e=>{const cs=e.competitions?.[0]?.competitors||[];return cs.some(c=>match(c,team))&&cs.some(c=>match(c,opp));});
           if(!event)continue;
           const cs=event.competitions[0].competitors, a=cs.find(c=>match(c,team)),b=cs.find(c=>match(c,opp));
           const state=event.status?.type?.state, clock=event.status?.type?.detail;
           if(state==='pre'){liveValues.set(l.selection,{status:'Pregame · ESPN',gameClock:clock,lastVerifiedAt:new Date().toISOString()});updated++;continue;}
           if(!['in','post'].includes(state)||!/^\d+$/.test(String(a.score))||!/^\d+$/.test(String(b.score)))continue;
-          const margin=Number(a.score)-Number(b.score), covering=margin+spread>0;
-          liveValues.set(l.selection,{scoreText:team+' '+a.score+' – '+opp+' '+b.score+' · Margin '+(margin>0?'+':'')+margin,status:state==='post'?(covering?'Final · Won':'Final · Lost'):(covering?'Live · Covering':'Live · Not covering'),basketballWon:state==='post'&&covering,gameClock:clock,lastVerifiedAt:new Date().toISOString()});updated++;
+          const margin=Number(a.score)-Number(b.score), combined=Number(a.score)+Number(b.score), covering=total!=null?combined>total:margin+spread>0;
+          liveValues.set(l.selection,{scoreText:team+' '+a.score+' – '+opp+' '+b.score+(total!=null?' · Total '+combined+' / '+total:' · Margin '+(margin>0?'+':'')+margin),status:state==='post'?(covering?'Final · Won':'Final · Lost'):(covering?'Live · Covering':'Live · Not covering'),basketballWon:state==='post'&&covering,gameClock:clock,lastVerifiedAt:new Date().toISOString()});updated++;
         }
         render(JSON.parse(snapshot));liveStatus.textContent='ESPN basketball checked at '+new Date().toLocaleTimeString()+' · '+updated+'/'+basketballLegs.length+' selections matched.';return;
       }
