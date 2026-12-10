@@ -102,8 +102,8 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 </main>
 <script type="application/json" id="dashboard-data">
 {
-  "balanceCents": 146422,
-  "balanceNote": "After confirmed $25 college basketball wager; no protection fee shown.",
+  "balanceCents": 141422,
+  "balanceNote": "After both confirmed college basketball wagers; no protection fees shown.",
   "snapshotDate": "2026-12-09",
   "transactions": [
     {
@@ -180,6 +180,11 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
       "date": "2026-12-09",
       "description": "FanDuel seven-leg college basketball wager",
       "amountCents": -2500
+    },
+    {
+      "date": "2026-12-09",
+      "description": "FanDuel five-leg college basketball wager (25% profit boost)",
+      "amountCents": -5000
     }
   ],
   "parlays": [
@@ -826,6 +831,76 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
           }
         }
       ]
+    },
+    {
+      "title": "College basketball — five-leg parlay (+1258, 25% profit boost)",
+      "date": "2026-12-09",
+      "status": "Open · administrator confirmed",
+      "wagerCents": 5000,
+      "feeCents": 0,
+      "potentialPayoutCents": 67942,
+      "legs": [
+        {
+          "selection": "Arkansas-Pine Bluff — +45.5",
+          "target": null,
+          "current": null,
+          "status": "Scheduled · awaiting ESPN",
+          "gameClock": "8:00 PM ET",
+          "basketball": {
+            "team": "Arkansas-Pine Bluff",
+            "opp": "Murray State",
+            "spread": 45.5
+          }
+        },
+        {
+          "selection": "Michigan State — -3.5",
+          "target": null,
+          "current": null,
+          "status": "Scheduled · awaiting ESPN",
+          "gameClock": "8:30 PM ET",
+          "basketball": {
+            "team": "Michigan State",
+            "opp": "Maryland",
+            "spread": -3.5
+          }
+        },
+        {
+          "selection": "Fresno State — -2.5",
+          "target": null,
+          "current": null,
+          "status": "Scheduled · awaiting ESPN",
+          "gameClock": "9:00 PM ET",
+          "basketball": {
+            "team": "Fresno State",
+            "opp": "CSU Northridge",
+            "spread": -2.5
+          }
+        },
+        {
+          "selection": "Utah — Moneyline",
+          "target": null,
+          "current": null,
+          "status": "Scheduled · awaiting ESPN",
+          "gameClock": "9:00 PM ET",
+          "basketball": {
+            "team": "Utah",
+            "opp": "California Baptist",
+            "spread": 0
+          }
+        },
+        {
+          "selection": "BYU — Moneyline",
+          "target": null,
+          "current": null,
+          "status": "Scheduled · awaiting ESPN",
+          "gameClock": "10:00 PM ET",
+          "basketball": {
+            "team": "BYU",
+            "opp": "Utah State",
+            "spread": 0
+          }
+        }
+      ]
     }
   ]
 }
@@ -985,7 +1060,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
         const board=await response.json();
         if(snapshot!==currentSnapshot)return;
         const norm=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');
-        const match=(c,name)=>[c.team?.location,c.team?.shortDisplayName,c.team?.displayName,c.team?.abbreviation].some(v=>norm(v)===norm(name)) || (name==='CSU Northridge'&&['calstatenorthridge','csun','northridge'].some(n=>[c.team?.location,c.team?.shortDisplayName,c.team?.abbreviation].some(v=>norm(v)===n))) || (name==='USC'&&norm(c.team?.location)==='southerncalifornia');
+        const match=(c,name)=>[c.team?.location,c.team?.shortDisplayName,c.team?.displayName,c.team?.abbreviation].some(v=>norm(v)===norm(name)) || (name==='Arkansas-Pine Bluff'&&['arkansaspinebluff','uapb','arpb','pinebluff'].some(n=>[c.team?.location,c.team?.shortDisplayName,c.team?.abbreviation].some(v=>norm(v)===n))) || (name==='CSU Northridge'&&['calstatenorthridge','csun','northridge'].some(n=>[c.team?.location,c.team?.shortDisplayName,c.team?.abbreviation].some(v=>norm(v)===n))) || (name==='USC'&&norm(c.team?.location)==='southerncalifornia');
         let updated=0;
         for(const l of basketballLegs){
           const {team,opp,spread,total}=l.basketball;
