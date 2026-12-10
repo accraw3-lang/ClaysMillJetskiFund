@@ -103,7 +103,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 <script type="application/json" id="dashboard-data">
 {
   "balanceCents": 141422,
-  "balanceNote": "After both confirmed college basketball wagers; no protection fees shown.",
+  "balanceNote": "Both December 9 college basketball parlays settled as losses; no payouts.",
   "snapshotDate": "2026-12-09",
   "transactions": [
     {
@@ -740,7 +740,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
     {
       "title": "College basketball — seven-leg parlay (+1685)",
       "date": "2026-12-09",
-      "status": "Open · administrator confirmed",
+      "status": "Settled · Lost (administrator confirmed)",
       "wagerCents": 2500,
       "feeCents": 0,
       "potentialPayoutCents": 44644,
@@ -830,12 +830,13 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
             "spread": 0
           }
         }
-      ]
+      ],
+      "actualPayoutCents": 0
     },
     {
       "title": "College basketball — five-leg parlay (+1258, 25% profit boost)",
       "date": "2026-12-09",
-      "status": "Open · administrator confirmed",
+      "status": "Settled · Lost (administrator confirmed)",
       "wagerCents": 5000,
       "feeCents": 0,
       "potentialPayoutCents": 67942,
@@ -900,7 +901,8 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
             "spread": 0
           }
         }
-      ]
+      ],
+      "actualPayoutCents": 0
     }
   ]
 }
