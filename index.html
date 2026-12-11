@@ -102,9 +102,9 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 </main>
 <script type="application/json" id="dashboard-data">
 {
-  "balanceCents": 141422,
-  "balanceNote": "Both December 9 college basketball parlays settled as losses; no payouts.",
-  "snapshotDate": "2026-12-09",
+  "balanceCents": 131122,
+  "balanceNote": "After both TNF wagers and Bet Protect+ fees.",
+  "snapshotDate": "2026-12-10",
   "transactions": [
     {
       "date": "2026-12-06",
@@ -185,6 +185,26 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
       "date": "2026-12-09",
       "description": "FanDuel five-leg college basketball wager (25% profit boost)",
       "amountCents": -5000
+    },
+    {
+      "date": "2026-12-10",
+      "description": "FanDuel TNF parlay 1",
+      "amountCents": -5000
+    },
+    {
+      "date": "2026-12-10",
+      "description": "Bet Protect+ fee — TNF parlay 1",
+      "amountCents": -150
+    },
+    {
+      "date": "2026-12-10",
+      "description": "FanDuel TNF parlay 2",
+      "amountCents": -5000
+    },
+    {
+      "date": "2026-12-10",
+      "description": "Bet Protect+ fee — TNF parlay 2",
+      "amountCents": -150
     }
   ],
   "parlays": [
@@ -903,6 +923,118 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
         }
       ],
       "actualPayoutCents": 0
+    },
+    {
+      "title": "TNF — eight-leg parlay",
+      "date": "2026-12-10",
+      "status": "Open",
+      "wagerCents": 5000,
+      "feeCents": 150,
+      "potentialPayoutCents": 113224,
+      "legs": [
+        {
+          "selection": "Rhamondre Stevenson — Anytime touchdown",
+          "target": 1,
+          "current": null,
+          "status": "Awaiting ESPN",
+          "gameClock": "8:16 PM ET"
+        },
+        {
+          "selection": "Justin Jefferson — Anytime touchdown",
+          "target": 1,
+          "current": null,
+          "status": "Awaiting ESPN",
+          "gameClock": "8:16 PM ET"
+        },
+        {
+          "selection": "Aaron Jones — 25+ rushing yards",
+          "target": 25,
+          "current": null,
+          "status": "Awaiting ESPN",
+          "gameClock": "8:16 PM ET"
+        },
+        {
+          "selection": "Corey Kiner — 10+ rushing yards",
+          "target": 10,
+          "current": null,
+          "status": "Awaiting ESPN",
+          "gameClock": "8:16 PM ET"
+        },
+        {
+          "selection": "Over 39.5 total points",
+          "target": 40,
+          "current": null,
+          "status": "Awaiting ESPN",
+          "gameClock": "8:16 PM ET"
+        },
+        {
+          "selection": "Kirk Cousins — 200+ passing yards",
+          "target": 200,
+          "current": null,
+          "status": "Awaiting ESPN",
+          "gameClock": "8:16 PM ET"
+        },
+        {
+          "selection": "Kirk Cousins — 2+ passing touchdowns",
+          "target": 2,
+          "current": null,
+          "status": "Awaiting ESPN",
+          "gameClock": "8:16 PM ET"
+        },
+        {
+          "selection": "T.J. Hockenson — 30+ receiving yards",
+          "target": 30,
+          "current": null,
+          "status": "Awaiting ESPN",
+          "gameClock": "8:16 PM ET"
+        }
+      ]
+    },
+    {
+      "title": "TNF — five-leg parlay (+1054, 10% profit boost)",
+      "date": "2026-12-10",
+      "status": "Open",
+      "wagerCents": 5000,
+      "feeCents": 150,
+      "potentialPayoutCents": 57705,
+      "legs": [
+        {
+          "selection": "Over 39.5 total points",
+          "target": 40,
+          "current": null,
+          "status": "Awaiting ESPN",
+          "gameClock": "8:16 PM ET"
+        },
+        {
+          "selection": "Tommy DeVito — Under 172.5 passing yards",
+          "target": 172.5,
+          "current": null,
+          "status": "Awaiting ESPN",
+          "gameClock": "8:16 PM ET",
+          "under": true
+        },
+        {
+          "selection": "T.J. Hockenson — 40+ receiving yards",
+          "target": 40,
+          "current": null,
+          "status": "Awaiting ESPN",
+          "gameClock": "8:16 PM ET"
+        },
+        {
+          "selection": "Kirk Cousins — 200+ passing yards",
+          "target": 200,
+          "current": null,
+          "status": "Awaiting ESPN",
+          "gameClock": "8:16 PM ET"
+        },
+        {
+          "selection": "Kirk Cousins — 2+ passing touchdowns",
+          "target": 2,
+          "current": null,
+          "status": "Awaiting ESPN",
+          "gameClock": "8:16 PM ET"
+        }
+      ]
     }
   ]
 }
@@ -919,7 +1051,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 
   const espnBase = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl';
   const liveInterval = 60 * 1000;
-  const liveDate = '2026-12-09';
+  const liveDate = '2026-12-10';
   const liveStatus = document.getElementById('live-status');
   const liveLegs = new Map([
     ['Joe Milton III — 1+ passing touchdowns', {game: '401873104', player: '4360698', team: 'PHI', stat: 'passingTouchdowns'}],
@@ -963,6 +1095,16 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
   liveLegs.set("Ryan Flournoy — 25+ receiving yards", {"game":"SEA-DAL","name":"Ryan Flournoy","team":"DAL","stat":"receivingYards"});
   liveLegs.set("CeeDee Lamb — 70+ receiving yards", {"game":"SEA-DAL","name":"CeeDee Lamb","team":"DAL","stat":"receivingYards"});
   liveLegs.set("Javonte Williams — 10+ receiving yards", {"game":"SEA-DAL","name":"Javonte Williams","team":"DAL","stat":"receivingYards"});
+  liveLegs.set("Rhamondre Stevenson — Anytime touchdown", {"game":"MIN-NE","name":"Rhamondre Stevenson","team":"NE","stat":"anytimeTD"});
+  liveLegs.set("Justin Jefferson — Anytime touchdown", {"game":"MIN-NE","name":"Justin Jefferson","team":"MIN","stat":"anytimeTD"});
+  liveLegs.set("Aaron Jones — 25+ rushing yards", {"game":"MIN-NE","name":"Aaron Jones","team":"MIN","stat":"rushingYards"});
+  liveLegs.set("Corey Kiner — 10+ rushing yards", {"game":"MIN-NE","name":"Corey Kiner","team":"NE","stat":"rushingYards"});
+  liveLegs.set("Over 39.5 total points", {"game":"MIN-NE","name":"","team":"","stat":"totalPoints"});
+  liveLegs.set("Kirk Cousins — 200+ passing yards", {"game":"MIN-NE","name":"Kirk Cousins","team":"MIN","stat":"passingYards"});
+  liveLegs.set("Kirk Cousins — 2+ passing touchdowns", {"game":"MIN-NE","name":"Kirk Cousins","team":"MIN","stat":"passingTouchdowns"});
+  liveLegs.set("T.J. Hockenson — 30+ receiving yards", {"game":"MIN-NE","name":"T.J. Hockenson","team":"MIN","stat":"receivingYards"});
+  liveLegs.set("Tommy DeVito — Under 172.5 passing yards", {"game":"MIN-NE","name":"Tommy DeVito","team":"NE","stat":"passingYards"});
+  liveLegs.set("T.J. Hockenson — 40+ receiving yards", {"game":"MIN-NE","name":"T.J. Hockenson","team":"MIN","stat":"receivingYards"});
   const liveValues = new Map();
   let liveCheckInProgress = false;
   let lastLiveCheck = 0;
@@ -987,7 +1129,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
       return {current: null, status: 'Pregame · ESPN', gameClock, lastVerifiedAt};
     }
 
-    if (String(summary?.header?.id) !== config.game) return null;
+    if (config.stat !== 'totalPoints' && String(summary?.header?.id) !== config.game) return null;
     if (config.stat === 'totalPoints') {
       const competitors = event?.competitions?.[0]?.competitors;
       if (!Array.isArray(competitors) || competitors.length !== 2 || !competitors.every(c => /^\d+$/.test(String(c.score)))) return null;
@@ -1087,8 +1229,8 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
       }
       const scoreboard = await fetchEspn('/scoreboard?dates=' + liveDate.replace(/-/g,''));
       const events = new Map(scoreboard.events.map(event => [String(event.id), event]));
-      const matchup = scoreboard.events.find(event => {const teams=event.competitions?.[0]?.competitors?.map(c=>c.team?.abbreviation)||[];return teams.includes('SEA')&&teams.includes('DAL');});
-      if (matchup) for (const config of liveLegs.values()) if (config.game === 'SEA-DAL') config.game=String(matchup.id);
+      const matchup = scoreboard.events.find(event => {const teams=event.competitions?.[0]?.competitors?.map(c=>c.team?.abbreviation)||[];return teams.includes('MIN')&&teams.includes('NE');});
+      if (matchup) for (const config of liveLegs.values()) if (config.game === 'MIN-NE') config.game=String(matchup.id);
       const games = [...new Set(legs.map(leg => liveLegs.get(leg.selection).game))];
       const summaries = new Map(await Promise.all(games.map(async game => {
         if (!['in', 'post'].includes(events.get(game)?.status?.type?.state)) return [game, null];
@@ -1286,8 +1428,8 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
         const leg = {...savedLeg, ...live};
         const row = add(list, 'li', '');
         add(row, 'strong', leg.selection ?? 'Selection pending');
-        const complete = leg.basketballWon === true || Number.isFinite(leg.current) && Number.isFinite(leg.target) && leg.target > 0 && leg.current >= leg.target;
-        add(row, 'span', complete ? ' · ✓ COMPLETED' : ` · ${leg.status}`).className = complete ? 'leg-complete-label' : 'muted';
+        const complete = leg.basketballWon === true || (Number.isFinite(leg.current) && Number.isFinite(leg.target) && leg.target > 0 && (leg.under ? leg.status.startsWith('Final') && leg.current < leg.target : leg.current >= leg.target));
+        add(row, 'span', complete ? ' · ✓ COMPLETED' : ` · ${leg.under && Number.isFinite(leg.current) ? (leg.current >= leg.target ? 'Over limit' : 'Below limit')+' · ' : ''}${leg.status}`).className = complete ? 'leg-complete-label' : 'muted';
         if (Number.isFinite(leg.current) && Number.isFinite(leg.target) && leg.target > 0) {
           const progress = add(row, 'progress', '');
           if (complete) progress.className = 'leg-complete';
