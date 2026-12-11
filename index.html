@@ -109,8 +109,8 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 <script type="application/json" id="dashboard-data">
 {
   "balanceCents": 131122,
-  "balanceNote": "After both TNF wagers and Bet Protect+ fees.",
-  "snapshotDate": "2026-12-10",
+  "balanceNote": "Both December 10 TNF parlays settled as losses; wagers and fees previously deducted.",
+  "snapshotDate": "2026-12-11",
   "transactions": [
     {
       "date": "2026-12-06",
@@ -933,7 +933,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
     {
       "title": "TNF — eight-leg parlay",
       "date": "2026-12-10",
-      "status": "Open",
+      "status": "Settled · Lost (administrator confirmed)",
       "wagerCents": 5000,
       "feeCents": 150,
       "potentialPayoutCents": 113224,
@@ -994,12 +994,13 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
           "status": "Awaiting ESPN",
           "gameClock": "8:16 PM ET"
         }
-      ]
+      ],
+      "actualPayoutCents": 0
     },
     {
       "title": "TNF — five-leg parlay (+1054, 10% profit boost)",
       "date": "2026-12-10",
-      "status": "Open",
+      "status": "Settled · Lost (administrator confirmed)",
       "wagerCents": 5000,
       "feeCents": 150,
       "potentialPayoutCents": 57705,
@@ -1040,7 +1041,8 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
           "status": "Awaiting ESPN",
           "gameClock": "8:16 PM ET"
         }
-      ]
+      ],
+      "actualPayoutCents": 0
     }
   ]
 }
