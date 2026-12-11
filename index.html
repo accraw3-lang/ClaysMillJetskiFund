@@ -48,12 +48,17 @@ progress{display:block;width:100%;margin-top:.4rem;accent-color:#8dc7ff}.muted{c
 <div><h1>Clays Mill<br>Degenerate Dad’S Jet-ski Fund</h1><p>Seven dads. One mission. One jetski.</p><div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.5rem;text-align:center"><a class="nav-button" href="#board">Meet the Board of Degenerates ↓</a> <a class="nav-button" href="#prospectus" onclick="document.getElementById('prospectus').open=true">Official Investment Prospectus — 2026 ↓</a></div></div>
 <img alt="Smiling rider on the Clays Mill Jetski Fund jet ski" width="1248" height="1248" style="height:auto;max-width:680px;margin-inline:auto;display:block" src="60CC6FC6-95DE-4256-8DD5-EAA4E145809C.PNG">
 <div style="grid-column:1/-1;text-align:center;border:1px solid #80808066;border-radius:.7rem;padding:.8rem"><strong>Days since Adam drank a Svedka:</strong> <strong id="svedka-days" style="font-size:1.6rem;color:#86efac">37</strong></div>
+<div style="grid-column:1/-1;justify-self:center;width:50%;box-sizing:border-box;text-align:center;border:1px solid #80808066;border-radius:.35rem;padding:.4rem;font-size:.5em"><strong>Days since Adam has had a Chilly Milly:</strong> <strong id="chilly-milly-days" style="font-size:.8rem;color:#86efac">0</strong></div>
 </header>
 
 <script>
 (function(){
  const baseline=Date.parse('2026-12-06T00:00:00-05:00');
  function updateSvedka(){document.getElementById('svedka-days').textContent=String(37+Math.max(0,Math.floor((Date.now()-baseline)/86400000)));}
+ const chillyBaseline=Date.parse("2026-12-10T00:00:00-05:00");
+ function updateChilly(){document.getElementById("chilly-milly-days").textContent=String(Math.max(0,Math.floor((Date.now()-chillyBaseline)/86400000)));}
+ updateChilly();setInterval(updateChilly,1000);
+ document.addEventListener("visibilitychange",updateChilly);
  updateSvedka();setInterval(updateSvedka,1000);
  document.addEventListener('visibilitychange',updateSvedka);
 })();
