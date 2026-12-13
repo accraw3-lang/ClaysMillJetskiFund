@@ -106,8 +106,8 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 </main>
 <script type="application/json" id="dashboard-data">
 {
-  "balanceCents": 83422,
-  "balanceNote": "December 13 NFL wagers and protection fees deducted.",
+  "balanceCents": 87232,
+  "balanceNote": "December 13 five-leg NFL parlay cashed out for $38.10; four-leg parlay remains active.",
   "snapshotDate": "2026-12-13",
   "transactions": [
     {
@@ -239,6 +239,11 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
       "date": "2026-12-13",
       "description": "Bet Protect+ fee — Sunday NFL parlay 2",
       "amountCents": -300
+    },
+    {
+      "date": "2026-12-13",
+      "description": "FanDuel Sunday NFL five-leg parlay cash-out",
+      "amountCents": 3810
     }
   ],
   "parlays": [
@@ -1300,7 +1305,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
     {
       "title": "Sunday NFL five-leg parlay (+554, 30% profit boost)",
       "date": "2026-12-13",
-      "status": "Active · Bet Protect+",
+      "status": "Settled · Cashed out",
       "wagerCents": 10000,
       "feeCents": 300,
       "potentialPayoutCents": 65440,
@@ -1318,25 +1323,23 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
         {
           "selection": "Baker Mayfield — Under 204.5 passing yards",
           "target": 204.5,
-          "current": 146,
-          "status": "Live · Score Chronicle",
-          "under": true,
-          "gameClock": "Q3 — 13:27"
+          "current": 188,
+          "status": "At cash-out · FanDuel",
+          "under": true
         },
         {
           "selection": "Bucky Irving — 50+ rushing yards",
           "target": 50,
-          "current": 31,
-          "status": "Live · Score Chronicle",
-          "gameClock": "Q3 — 13:27"
+          "current": 44,
+          "status": "At cash-out · FanDuel"
         },
         {
           "selection": "Jared Goff — 200+ passing yards",
           "target": 200,
-          "current": 140,
-          "status": "Live · Score Chronicle",
+          "current": 226,
+          "status": "At cash-out · FanDuel",
           "odds": -911,
-          "gameClock": "Halftime"
+          "gameClock": "3rd — 03:17"
         },
         {
           "selection": "Zach Charbonnet — Anytime touchdown",
@@ -1347,7 +1350,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
           "gameClock": "4:25 PM ET"
         }
       ],
-      "actualPayoutCents": null
+      "actualPayoutCents": 3810
     }
   ]
 }
