@@ -106,8 +106,8 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 </main>
 <script type="application/json" id="dashboard-data">
 {
-  "balanceCents": 87232,
-  "balanceNote": "December 13 five-leg NFL parlay cashed out for $38.10; four-leg parlay remains active.",
+  "balanceCents": 83532,
+  "balanceNote": "December 13 live NFL spread wager deducted.",
   "snapshotDate": "2026-12-13",
   "transactions": [
     {
@@ -244,6 +244,11 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
       "date": "2026-12-13",
       "description": "FanDuel Sunday NFL five-leg parlay cash-out",
       "amountCents": 3810
+    },
+    {
+      "date": "2026-12-13",
+      "description": "FanDuel Sunday NFL live spread parlay",
+      "amountCents": -3700
     }
   ],
   "parlays": [
@@ -1351,6 +1356,73 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
         }
       ],
       "actualPayoutCents": 3810
+    },
+    {
+      "title": "Sunday NFL live four-leg spread parlay",
+      "date": "2026-12-13",
+      "status": "Active",
+      "wagerCents": 3700,
+      "feeCents": 0,
+      "potentialPayoutCents": 598322,
+      "actualPayoutCents": null,
+      "legs": [
+        {
+          "selection": "Detroit Lions — -14.5",
+          "target": null,
+          "current": null,
+          "odds": -106,
+          "status": "Live · Not covering · FanDuel",
+          "scoreText": "DET 31 – TEN 17",
+          "gameClock": "Q4 — 9:33",
+          "nflSpread": {
+            "team": "DET",
+            "opp": "TEN",
+            "spread": -14.5
+          }
+        },
+        {
+          "selection": "Carolina Panthers — -7.5",
+          "target": null,
+          "current": null,
+          "odds": 100,
+          "status": "Live · Not covering · FanDuel",
+          "scoreText": "CAR 42 – NO 35",
+          "gameClock": "Q4 — 10:48",
+          "nflSpread": {
+            "team": "CAR",
+            "opp": "NO",
+            "spread": -7.5
+          }
+        },
+        {
+          "selection": "Cleveland Browns — -20.5",
+          "target": null,
+          "current": null,
+          "odds": -114,
+          "status": "Live · Covering · FanDuel",
+          "scoreText": "CLE 27 – ATL 6",
+          "gameClock": "Q4 — 3:14",
+          "nflSpread": {
+            "team": "CLE",
+            "opp": "ATL",
+            "spread": -20.5
+          }
+        },
+        {
+          "selection": "Indianapolis Colts — -26.5",
+          "target": null,
+          "current": null,
+          "odds": -250,
+          "status": "Live · Covering · FanDuel",
+          "scoreText": "IND 27 – PHI 0",
+          "gameClock": "Q4 — 2:54",
+          "nflSpread": {
+            "team": "IND",
+            "opp": "PHI",
+            "spread": -26.5
+          }
+        }
+      ]
     }
   ]
 }
@@ -1543,6 +1615,21 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
           liveValues.set(l.selection,{scoreText:team+' '+a.score+' – '+opp+' '+b.score+(total!=null?' · Total '+combined+' / '+total:' · Margin '+(margin>0?'+':'')+margin),status:state==='post'?(covering?'Final · Won':'Final · Lost'):(covering?'Live · Covering':'Live · Not covering'),basketballWon:state==='post'&&covering,gameClock:clock,lastVerifiedAt:new Date().toISOString()});updated++;
         }
         render(JSON.parse(snapshot));liveStatus.textContent='ESPN basketball checked at '+new Date().toLocaleTimeString()+' · '+updated+'/'+basketballLegs.length+' selections matched.';return;
+      }
+      const spreadLegs = JSON.parse(snapshot).parlays.filter(b=>b.date===liveDate&&!Number.isInteger(b.actualPayoutCents)).flatMap(b=>b.legs).filter(l=>l.nflSpread);
+      if(spreadLegs.length){
+        const board=await fetchEspn('/scoreboard?dates='+liveDate.replace(/-/g,''));
+        if(snapshot!==currentSnapshot)return;
+        for(const l of spreadLegs){
+          const {team,opp,spread}=l.nflSpread;
+          const event=board.events?.find(e=>{const cs=e.competitions?.[0]?.competitors||[];return cs.some(x=>x.team?.abbreviation===team)&&cs.some(x=>x.team?.abbreviation===opp);});
+          if(!event)continue;
+          const cs=event.competitions[0].competitors,a=cs.find(x=>x.team?.abbreviation===team),b=cs.find(x=>x.team?.abbreviation===opp),state=event.status?.type?.state;
+          if(!['in','post'].includes(state)||!/^\d+$/.test(String(a.score))||!/^\d+$/.test(String(b.score)))continue;
+          const covering=Number(a.score)-Number(b.score)+spread>0;
+          liveValues.set(l.selection,{scoreText:team+' '+a.score+' – '+opp+' '+b.score,status:state==='post'?(covering?'Final · Won':'Final · Lost'):(covering?'Live · Covering':'Live · Not covering'),basketballWon:state==='post'&&covering,gameClock:event.status.type.detail,lastVerifiedAt:new Date().toISOString()});
+        }
+        render(JSON.parse(snapshot));
       }
       const legs = JSON.parse(snapshot).parlays
         .filter(bet => bet.date === liveDate && !Number.isInteger(bet.actualPayoutCents))
