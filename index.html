@@ -106,8 +106,8 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 </main>
 <script type="application/json" id="dashboard-data">
 {
-  "balanceCents": 124622,
-  "balanceNote": "Both December 12 basketball parlays settled as losses; wagers previously deducted.",
+  "balanceCents": 83422,
+  "balanceNote": "December 13 NFL wagers and protection fees deducted.",
   "snapshotDate": "2026-12-13",
   "transactions": [
     {
@@ -219,6 +219,26 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
       "date": "2026-12-12",
       "description": "FanDuel college basketball seven-leg parlay",
       "amountCents": -1500
+    },
+    {
+      "date": "2026-12-13",
+      "description": "FanDuel Sunday NFL parlay 1",
+      "amountCents": -30000
+    },
+    {
+      "date": "2026-12-13",
+      "description": "Bet Protect+ fee — Sunday NFL parlay 1",
+      "amountCents": -900
+    },
+    {
+      "date": "2026-12-13",
+      "description": "FanDuel Sunday NFL parlay 2",
+      "amountCents": -10000
+    },
+    {
+      "date": "2026-12-13",
+      "description": "Bet Protect+ fee — Sunday NFL parlay 2",
+      "amountCents": -300
     }
   ],
   "parlays": [
@@ -1229,6 +1249,93 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
         }
       ],
       "actualPayoutCents": 0
+    },
+    {
+      "title": "Sunday NFL four-leg parlay (+736)",
+      "date": "2026-12-13",
+      "status": "Active · Bet Protect+",
+      "wagerCents": 30000,
+      "feeCents": 900,
+      "potentialPayoutCents": 251018,
+      "odds": 736,
+      "legs": [
+        {
+          "selection": "Amon-Ra St. Brown — Anytime touchdown",
+          "target": 1,
+          "current": null,
+          "status": "Scheduled · awaiting ESPN",
+          "odds": -160
+        },
+        {
+          "selection": "Kyle Monangai — Anytime touchdown",
+          "target": 1,
+          "current": null,
+          "status": "Scheduled · awaiting ESPN",
+          "odds": -220
+        },
+        {
+          "selection": "Christian McCaffrey — Anytime touchdown",
+          "target": 1,
+          "current": null,
+          "status": "Scheduled · awaiting ESPN",
+          "odds": -195
+        },
+        {
+          "selection": "Jordan Love — Under 1.5 passing touchdowns",
+          "target": 1.5,
+          "current": null,
+          "status": "Scheduled · awaiting ESPN",
+          "under": true,
+          "odds": 134
+        }
+      ],
+      "actualPayoutCents": null
+    },
+    {
+      "title": "Sunday NFL five-leg parlay (+554, 30% profit boost)",
+      "date": "2026-12-13",
+      "status": "Active · Bet Protect+",
+      "wagerCents": 10000,
+      "feeCents": 300,
+      "potentialPayoutCents": 65440,
+      "odds": 554,
+      "legs": [
+        {
+          "selection": "Chuba Hubbard — Anytime touchdown",
+          "target": 1,
+          "current": null,
+          "status": "Scheduled · awaiting ESPN",
+          "odds": -185
+        },
+        {
+          "selection": "Baker Mayfield — Under 204.5 passing yards",
+          "target": 204.5,
+          "current": null,
+          "status": "Scheduled · awaiting ESPN",
+          "under": true
+        },
+        {
+          "selection": "Bucky Irving — 50+ rushing yards",
+          "target": 50,
+          "current": null,
+          "status": "Scheduled · awaiting ESPN"
+        },
+        {
+          "selection": "Jared Goff — 200+ passing yards",
+          "target": 200,
+          "current": null,
+          "status": "Scheduled · awaiting ESPN",
+          "odds": -911
+        },
+        {
+          "selection": "Zach Charbonnet — Anytime touchdown",
+          "target": 1,
+          "current": null,
+          "status": "Scheduled · awaiting ESPN",
+          "odds": -131
+        }
+      ],
+      "actualPayoutCents": null
     }
   ]
 }
@@ -1245,7 +1352,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 
   const espnBase = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl';
   const liveInterval = 60 * 1000;
-  const liveDate = '2026-12-12';
+  const liveDate = '2026-12-13';
   const liveStatus = document.getElementById('live-status');
   const liveLegs = new Map([
     ['Joe Milton III — 1+ passing touchdowns', {game: '401873104', player: '4360698', team: 'PHI', stat: 'passingTouchdowns'}],
@@ -1299,6 +1406,15 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
   liveLegs.set("T.J. Hockenson — 30+ receiving yards", {"game":"MIN-NE","name":"T.J. Hockenson","team":"MIN","stat":"receivingYards"});
   liveLegs.set("Tommy DeVito — Under 172.5 passing yards", {"game":"MIN-NE","name":"Tommy DeVito","team":"NE","stat":"passingYards"});
   liveLegs.set("T.J. Hockenson — 40+ receiving yards", {"game":"MIN-NE","name":"T.J. Hockenson","team":"MIN","stat":"receivingYards"});
+  liveLegs.set("Amon-Ra St. Brown — Anytime touchdown", {"game":"DET-TEN","name":"Amon-Ra St. Brown","team":"DET","opponent":"TEN"});
+  liveLegs.set("Kyle Monangai — Anytime touchdown", {"game":"CHI-MIA","name":"Kyle Monangai","team":"CHI","opponent":"MIA"});
+  liveLegs.set("Christian McCaffrey — Anytime touchdown", {"game":"SF-LAR","name":"Christian McCaffrey","team":"SF","opponent":"LAR"});
+  liveLegs.set("Jordan Love — Under 1.5 passing touchdowns", {"game":"GB-BUF","name":"Jordan Love","team":"GB","opponent":"BUF","stat":"passingTouchdowns"});
+  liveLegs.set("Chuba Hubbard — Anytime touchdown", {"game":"CAR-NO","name":"Chuba Hubbard","team":"CAR","opponent":"NO"});
+  liveLegs.set("Baker Mayfield — Under 204.5 passing yards", {"game":"TB-BAL","name":"Baker Mayfield","team":"TB","opponent":"BAL","stat":"passingYards"});
+  liveLegs.set("Bucky Irving — 50+ rushing yards", {"game":"TB-BAL","name":"Bucky Irving","team":"TB","opponent":"BAL","stat":"rushingYards"});
+  liveLegs.set("Jared Goff — 200+ passing yards", {"game":"DET-TEN","name":"Jared Goff","team":"DET","opponent":"TEN","stat":"passingYards"});
+  liveLegs.set("Zach Charbonnet — Anytime touchdown", {"game":"SEA-NYG","name":"Zach Charbonnet","team":"SEA","opponent":"NYG"});
   const liveValues = new Map();
   let liveCheckInProgress = false;
   let lastLiveCheck = 0;
@@ -1425,6 +1541,13 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
       const events = new Map(scoreboard.events.map(event => [String(event.id), event]));
       const matchup = scoreboard.events.find(event => {const teams=event.competitions?.[0]?.competitors?.map(c=>c.team?.abbreviation)||[];return teams.includes('MIN')&&teams.includes('NE');});
       if (matchup) for (const config of liveLegs.values()) if (config.game === 'MIN-NE') config.game=String(matchup.id);
+      for (const config of liveLegs.values()) if (config.opponent) {
+        const match = scoreboard.events.find(e => {
+          const teams = e.competitions?.[0]?.competitors?.map(x => x.team?.abbreviation === 'LAR' ? 'LA' : x.team?.abbreviation) || [];
+          return teams.includes(config.team) && teams.includes(config.opponent === 'LAR' ? 'LA' : config.opponent);
+        });
+        if (match) config.game = String(match.id);
+      }
       const games = [...new Set(legs.map(leg => liveLegs.get(leg.selection).game))];
       const summaries = new Map(await Promise.all(games.map(async game => {
         if (!['in', 'post'].includes(events.get(game)?.status?.type?.state)) return [game, null];
