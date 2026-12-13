@@ -1446,7 +1446,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
       return {current: competitors.reduce((n,c)=>n+Number(c.score),0), gameClock, lastVerifiedAt, status: state === 'post' ? 'Final · ESPN' : 'Live · ESPN'};
     }
     const matchesPlayer = row => config.name ? row.athlete?.displayName?.toLowerCase().replace(/[^a-z0-9]/g,'') === config.name.toLowerCase().replace(/[^a-z0-9]/g,'') : String(row.athlete?.id) === config.player;
-    const team = summary.boxscore?.players?.find(entry => entry.team?.abbreviation === config.team);
+    const team = summary?.boxscore?.players?.find(entry => entry.team?.abbreviation === config.team);
     if (!team || !Array.isArray(team.statistics)) return null;
 
     let current;
@@ -1563,7 +1563,13 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
       let updated = 0;
       for (const leg of legs) {
         const config = liveLegs.get(leg.selection);
-        const value = readLiveLeg(leg, config, events.get(config.game), summaries.get(config.game), verifiedAt);
+        const event = events.get(config.game);
+        let value = readLiveLeg(leg, config, event, summaries.get(config.game), verifiedAt);
+        if (!value && event && ['in','post'].includes(event.status?.type?.state)) {
+          value = {current: null, status: event.status.type.state === 'post' ? 'Final · ESPN · player stats unverified' : 'Live · ESPN · awaiting player stats', gameClock: event.status.type.detail, lastVerifiedAt: verifiedAt};
+          const previous = liveValues.get(leg.selection);
+          if (Number.isFinite(previous?.current)) value = {...previous, status: value.status + ' · last reported value', gameClock: value.gameClock};
+        }
         if (value) {
           liveValues.set(leg.selection, value);
           updated++;
