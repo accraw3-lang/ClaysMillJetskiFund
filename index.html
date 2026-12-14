@@ -106,8 +106,8 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 </main>
 <script type="application/json" id="dashboard-data">
 {
-  "balanceCents": 85957,
-  "balanceNote": "December 13 pregame SNF ten-leg parlay recorded ($25 wager plus $0.75 fee).",
+  "balanceCents": 83382,
+  "balanceNote": "December 13 SNF seven-leg ticket recorded.",
   "snapshotDate": "2026-12-13",
   "transactions": [
     {
@@ -258,6 +258,11 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
     {
       "date": "2026-12-13",
       "description": "FanDuel SNF ten-leg pregame parlay",
+      "amountCents": -2575
+    },
+    {
+      "date": "2026-12-13",
+      "description": "FanDuel SNF seven-leg parlay",
       "amountCents": -2575
     }
   ],
@@ -1450,62 +1455,139 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
         {
           "selection": "James Cook — Anytime touchdown",
           "target": 1,
-          "current": null,
-          "status": "Awaiting verified game statistics"
+          "current": 1,
+          "status": "Live · FOX Sports",
+          "gameClock": "Q1 — 9:23"
         },
         {
           "selection": "Josh Allen — Anytime touchdown",
           "target": 1,
-          "current": null,
-          "status": "Awaiting verified game statistics"
+          "current": 0,
+          "status": "Live · FOX Sports",
+          "gameClock": "Q1 — 9:23"
         },
         {
           "selection": "Christian Watson — Anytime touchdown",
           "target": 1,
-          "current": null,
-          "status": "Awaiting verified game statistics"
+          "current": 0,
+          "status": "Live · FOX Sports",
+          "gameClock": "Q1 — 9:23"
         },
         {
           "selection": "Josh Allen — 150+ passing yards",
           "target": 150,
-          "current": null,
-          "status": "Awaiting verified game statistics"
+          "current": 31,
+          "status": "Live · FOX Sports",
+          "gameClock": "Q1 — 9:23"
         },
         {
           "selection": "Jordan Love — 175+ passing yards",
           "target": 175,
-          "current": null,
-          "status": "Awaiting verified game statistics"
+          "current": 28,
+          "status": "Live · FOX Sports",
+          "gameClock": "Q1 — 9:23"
         },
         {
           "selection": "Josh Allen — 15+ rushing yards",
           "target": 15,
           "current": null,
-          "status": "Awaiting verified game statistics"
+          "status": "Live · Individual stat unverified",
+          "gameClock": "Q1 — 9:23"
         },
         {
           "selection": "James Cook — 60+ rushing yards",
           "target": 60,
-          "current": null,
-          "status": "Awaiting verified game statistics"
+          "current": 16,
+          "status": "Live · FOX Sports",
+          "gameClock": "Q1 — 9:23"
         },
         {
           "selection": "Josh Jacobs — 30+ rushing yards",
           "target": 30,
-          "current": null,
-          "status": "Awaiting verified game statistics"
+          "current": 11,
+          "status": "Live · FOX Sports",
+          "gameClock": "Q1 — 9:23"
         },
         {
           "selection": "Josh Allen — 1+ passing touchdowns",
           "target": 1,
-          "current": null,
-          "status": "Awaiting verified game statistics"
+          "current": 1,
+          "status": "Live · FOX Sports",
+          "gameClock": "Q1 — 9:23"
         },
         {
           "selection": "Jordan Love — 1+ passing touchdowns",
           "target": 1,
+          "current": 0,
+          "status": "Live · FOX Sports",
+          "gameClock": "Q1 — 9:23"
+        }
+      ],
+      "actualPayoutCents": null
+    },
+    {
+      "title": "Sunday Night NFL seven-leg same-game parlay",
+      "date": "2026-12-13",
+      "status": "Active · User reported ticket",
+      "wagerCents": 2500,
+      "feeCents": 75,
+      "potentialPayoutCents": 51207,
+      "odds": 1948,
+      "legs": [
+        {
+          "selection": "Christian Watson — Anytime touchdown",
+          "target": 1,
+          "current": 0,
+          "status": "Live · FOX Sports",
+          "gameClock": "Q1 — 9:23"
+        },
+        {
+          "selection": "Josh Allen — Anytime touchdown",
+          "target": 1,
+          "current": 0,
+          "status": "Live · FOX Sports",
+          "gameClock": "Q1 — 9:23"
+        },
+        {
+          "selection": "Matthew Golden — 70+ receiving yards",
+          "target": 70,
           "current": null,
-          "status": "Awaiting verified game statistics"
+          "status": "Live · Individual stat unverified",
+          "gameClock": "Q1 — 9:23"
+        },
+        {
+          "selection": "Khalil Shakir — 3+ receptions",
+          "target": 3,
+          "current": null,
+          "status": "Live · Individual stat unverified",
+          "gameClock": "Q1 — 9:23"
+        },
+        {
+          "selection": "James Cook — Anytime touchdown",
+          "target": 1,
+          "current": 1,
+          "status": "Live · FOX Sports",
+          "gameClock": "Q1 — 9:23"
+        },
+        {
+          "selection": "Buffalo Bills — Moneyline",
+          "target": 1,
+          "current": null,
+          "status": "Live · Leading",
+          "nflSpread": {
+            "team": "BUF",
+            "opp": "GB",
+            "spread": 0
+          },
+          "gameClock": "Q1 — 9:23",
+          "scoreText": "BUF 7 – GB 3"
+        },
+        {
+          "selection": "Josh Allen — 175+ passing yards",
+          "target": 175,
+          "current": 31,
+          "status": "Live · FOX Sports",
+          "gameClock": "Q1 — 9:23"
         }
       ],
       "actualPayoutCents": null
@@ -1598,6 +1680,9 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
   liveLegs.set("Josh Jacobs — 30+ rushing yards", {"game":"GB-BUF","name":"Josh Jacobs","team":"GB","opponent":"BUF","stat":"rushingYards"});
   liveLegs.set("Josh Allen — 1+ passing touchdowns", {"game":"GB-BUF","name":"Josh Allen","team":"BUF","opponent":"GB","stat":"passingTouchdowns"});
   liveLegs.set("Jordan Love — 1+ passing touchdowns", {"game":"GB-BUF","name":"Jordan Love","team":"GB","opponent":"BUF","stat":"passingTouchdowns"});
+  liveLegs.set("Matthew Golden — 70+ receiving yards", {"game":"GB-BUF","name":"Matthew Golden","team":"GB","opponent":"BUF","stat":"receivingYards"});
+  liveLegs.set("Khalil Shakir — 3+ receptions", {"game":"GB-BUF","name":"Khalil Shakir","team":"BUF","opponent":"GB","stat":"receptions"});
+  liveLegs.set("Josh Allen — 175+ passing yards", {"game":"GB-BUF","name":"Josh Allen","team":"BUF","opponent":"GB","stat":"passingYards"});
   const liveValues = new Map();
   let liveCheckInProgress = false;
   let lastLiveCheck = 0;
