@@ -1820,7 +1820,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
         liveStatus.textContent = 'Parlay stats are shown from the published snapshot.';
         return;
       }
-      const scoreboard = await fetchEspn('/scoreboard?dates=' + liveDate.replace(/-/g,''));
+      const scoreboard = await fetchEspn('/scoreboard?dates=' + liveDate.replace(/-/g,'') + '&limit=100');
       const events = new Map(scoreboard.events.map(event => [String(event.id), event]));
       const matchup = scoreboard.events.find(event => {const teams=event.competitions?.[0]?.competitors?.map(c=>c.team?.abbreviation)||[];return teams.includes('MIN')&&teams.includes('NE');});
       if (matchup) for (const config of liveLegs.values()) if (config.game === 'MIN-NE') config.game=String(matchup.id);
@@ -1850,7 +1850,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
         let value = readLiveLeg(leg, config, event, summaries.get(config.game), verifiedAt);
         if (!value && event && ['in','post'].includes(event.status?.type?.state)) {
           value = {current: null, status: event.status.type.state === 'post' ? 'Final · ESPN · player stats unverified' : 'Live · ESPN · awaiting player stats', gameClock: event.status.type.detail, lastVerifiedAt: verifiedAt};
-          const previous = liveValues.get(leg.selection);
+          const previous = liveValues.get(leg.selection) || leg;
           if (Number.isFinite(previous?.current)) value = {...previous, status: value.status + ' · last reported value', gameClock: value.gameClock};
         }
         if (value) {
@@ -2032,7 +2032,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
       for (const savedLeg of bet.legs) {
         const live = bet.date === liveDate && !Number.isInteger(bet.actualPayoutCents)
           ? liveValues.get(savedLeg.selection) : null;
-        const leg = {...savedLeg, ...live};
+        const leg = {...savedLeg, ...live}; if (live && !Number.isFinite(live.current) && Number.isFinite(savedLeg.current)) leg.current = savedLeg.current;
         const row = add(list, 'li', '');
         add(row, 'strong', leg.selection ?? 'Selection pending');
         const complete = leg.basketballWon === true || (Number.isFinite(leg.current) && Number.isFinite(leg.target) && leg.target > 0 && (leg.under ? leg.status.startsWith('Final') && leg.current < leg.target : leg.current >= leg.target));
@@ -2070,7 +2070,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
     lastCheck = Date.now();
     refreshStatus.textContent = 'Checking for published updates…';
     try {
-      const response = await fetch(location.href, {cache: 'no-store'});
+      const updateUrl = new URL(location.href); updateUrl.searchParams.set('v', String(Date.now())); updateUrl.hash = ''; const response = await fetch(updateUrl.href, {cache: 'no-store'});
       if (!response.ok) throw new Error('Update check failed');
       const page = new DOMParser().parseFromString(await response.text(), 'text/html');
       const snapshot = page.getElementById('dashboard-data')?.textContent.trim();
@@ -2101,7 +2101,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
   });
   liveTimer = setInterval(checkLive, liveInterval);
   checkLive();
-  setInterval(checkUpdates, interval);
+  setInterval(checkUpdates, 60 * 1000);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) return;
     if (Date.now() - lastCheck >= interval) checkUpdates();
