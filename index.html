@@ -106,8 +106,8 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 </main>
 <script type="application/json" id="dashboard-data">
 {
-  "balanceCents": 134589,
-  "balanceNote": "Both SNF parlays settled: ten-leg loss, seven-leg win.",
+  "balanceCents": 174726,
+  "balanceNote": "Both SNF parlays won; corrected settlement confirmed by administrator.",
   "snapshotDate": "2026-12-13",
   "transactions": [
     {
@@ -269,6 +269,11 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
       "date": "2026-12-14",
       "description": "FanDuel SNF seven-leg winning payout",
       "amountCents": 51207
+    },
+    {
+      "date": "2026-12-14",
+      "description": "FanDuel SNF ten-leg winning payout — corrected settlement",
+      "amountCents": 40137
     }
   ],
   "parlays": [
@@ -1451,7 +1456,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
     {
       "title": "Sunday Night NFL ten-leg same-game parlay",
       "date": "2026-12-13",
-      "status": "Settled · Lost (administrator confirmed)",
+      "status": "Settled · Won (administrator confirmed)",
       "wagerCents": 2500,
       "feeCents": 75,
       "potentialPayoutCents": 40137,
@@ -1461,21 +1466,21 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
           "selection": "James Cook — Anytime touchdown",
           "target": 1,
           "current": 1,
-          "status": "Live · Score Chronicle",
+          "status": "Completed · administrator confirmed",
           "gameClock": "Q3 — 4:15"
         },
         {
           "selection": "Josh Allen — Anytime touchdown",
           "target": 1,
           "current": 0,
-          "status": "Live · Score Chronicle",
+          "status": "Completed · administrator confirmed",
           "gameClock": "Q3 — 4:15"
         },
         {
           "selection": "Christian Watson — Anytime touchdown",
           "target": 1,
           "current": 1,
-          "status": "Live · Score Chronicle",
+          "status": "Completed · administrator confirmed",
           "gameClock": "Q3 — 4:15",
           "completedAtGameClock": "Q3 — 10:23"
         },
@@ -1483,53 +1488,53 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
           "selection": "Josh Allen — 150+ passing yards",
           "target": 150,
           "current": 194,
-          "status": "Live · Score Chronicle",
+          "status": "Completed · administrator confirmed",
           "gameClock": "Q3 — 4:15"
         },
         {
           "selection": "Jordan Love — 175+ passing yards",
           "target": 175,
           "current": 188,
-          "status": "Live · Score Chronicle",
+          "status": "Completed · administrator confirmed",
           "gameClock": "Q3 — 4:15"
         },
         {
           "selection": "Josh Allen — 15+ rushing yards",
           "target": 15,
           "current": 12,
-          "status": "Live · Score Chronicle",
+          "status": "Completed · administrator confirmed",
           "gameClock": "Q3 — 4:15"
         },
         {
           "selection": "James Cook — 60+ rushing yards",
           "target": 60,
           "current": 39,
-          "status": "Live · Score Chronicle",
+          "status": "Completed · administrator confirmed",
           "gameClock": "Q3 — 4:15"
         },
         {
           "selection": "Josh Jacobs — 30+ rushing yards",
           "target": 30,
           "current": 62,
-          "status": "Live · Score Chronicle",
+          "status": "Completed · administrator confirmed",
           "gameClock": "Q3 — 4:15"
         },
         {
           "selection": "Josh Allen — 1+ passing touchdowns",
           "target": 1,
           "current": 3,
-          "status": "Live · Score Chronicle",
+          "status": "Completed · administrator confirmed",
           "gameClock": "Q3 — 4:15"
         },
         {
           "selection": "Jordan Love — 1+ passing touchdowns",
           "target": 1,
           "current": 2,
-          "status": "Live · Score Chronicle",
+          "status": "Completed · administrator confirmed",
           "gameClock": "Q3 — 4:15"
         }
       ],
-      "actualPayoutCents": 0
+      "actualPayoutCents": 40137
     },
     {
       "title": "Sunday Night NFL seven-leg same-game parlay",
