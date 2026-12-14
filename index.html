@@ -106,8 +106,8 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 </main>
 <script type="application/json" id="dashboard-data">
 {
-  "balanceCents": 88532,
-  "balanceNote": "December 13 $300 four-leg parlay cashed out for $50.",
+  "balanceCents": 85957,
+  "balanceNote": "December 13 pregame SNF ten-leg parlay recorded ($25 wager plus $0.75 fee).",
   "snapshotDate": "2026-12-13",
   "transactions": [
     {
@@ -254,6 +254,11 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
       "date": "2026-12-13",
       "description": "FanDuel Sunday NFL four-leg parlay cash-out",
       "amountCents": 5000
+    },
+    {
+      "date": "2026-12-13",
+      "description": "FanDuel SNF ten-leg pregame parlay",
+      "amountCents": -2575
     }
   ],
   "parlays": [
@@ -1432,6 +1437,78 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
           "basketballWon": true
         }
       ]
+    },
+    {
+      "title": "Sunday Night NFL ten-leg same-game parlay",
+      "date": "2026-12-13",
+      "status": "Active · Placed pregame",
+      "wagerCents": 2500,
+      "feeCents": 75,
+      "potentialPayoutCents": 40137,
+      "odds": 1505,
+      "legs": [
+        {
+          "selection": "James Cook — Anytime touchdown",
+          "target": 1,
+          "current": null,
+          "status": "Awaiting verified game statistics"
+        },
+        {
+          "selection": "Josh Allen — Anytime touchdown",
+          "target": 1,
+          "current": null,
+          "status": "Awaiting verified game statistics"
+        },
+        {
+          "selection": "Christian Watson — Anytime touchdown",
+          "target": 1,
+          "current": null,
+          "status": "Awaiting verified game statistics"
+        },
+        {
+          "selection": "Josh Allen — 150+ passing yards",
+          "target": 150,
+          "current": null,
+          "status": "Awaiting verified game statistics"
+        },
+        {
+          "selection": "Jordan Love — 175+ passing yards",
+          "target": 175,
+          "current": null,
+          "status": "Awaiting verified game statistics"
+        },
+        {
+          "selection": "Josh Allen — 15+ rushing yards",
+          "target": 15,
+          "current": null,
+          "status": "Awaiting verified game statistics"
+        },
+        {
+          "selection": "James Cook — 60+ rushing yards",
+          "target": 60,
+          "current": null,
+          "status": "Awaiting verified game statistics"
+        },
+        {
+          "selection": "Josh Jacobs — 30+ rushing yards",
+          "target": 30,
+          "current": null,
+          "status": "Awaiting verified game statistics"
+        },
+        {
+          "selection": "Josh Allen — 1+ passing touchdowns",
+          "target": 1,
+          "current": null,
+          "status": "Awaiting verified game statistics"
+        },
+        {
+          "selection": "Jordan Love — 1+ passing touchdowns",
+          "target": 1,
+          "current": null,
+          "status": "Awaiting verified game statistics"
+        }
+      ],
+      "actualPayoutCents": null
     }
   ]
 }
@@ -1511,6 +1588,16 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
   liveLegs.set("Bucky Irving — 50+ rushing yards", {"game":"TB-BAL","name":"Bucky Irving","team":"TB","opponent":"BAL","stat":"rushingYards"});
   liveLegs.set("Jared Goff — 200+ passing yards", {"game":"DET-TEN","name":"Jared Goff","team":"DET","opponent":"TEN","stat":"passingYards"});
   liveLegs.set("Zach Charbonnet — Anytime touchdown", {"game":"SEA-NYG","name":"Zach Charbonnet","team":"SEA","opponent":"NYG"});
+  liveLegs.set("James Cook — Anytime touchdown", {"game":"GB-BUF","name":"James Cook","team":"BUF","opponent":"GB"});
+  liveLegs.set("Josh Allen — Anytime touchdown", {"game":"GB-BUF","name":"Josh Allen","team":"BUF","opponent":"GB"});
+  liveLegs.set("Christian Watson — Anytime touchdown", {"game":"GB-BUF","name":"Christian Watson","team":"GB","opponent":"BUF"});
+  liveLegs.set("Josh Allen — 150+ passing yards", {"game":"GB-BUF","name":"Josh Allen","team":"BUF","opponent":"GB","stat":"passingYards"});
+  liveLegs.set("Jordan Love — 175+ passing yards", {"game":"GB-BUF","name":"Jordan Love","team":"GB","opponent":"BUF","stat":"passingYards"});
+  liveLegs.set("Josh Allen — 15+ rushing yards", {"game":"GB-BUF","name":"Josh Allen","team":"BUF","opponent":"GB","stat":"rushingYards"});
+  liveLegs.set("James Cook — 60+ rushing yards", {"game":"GB-BUF","name":"James Cook","team":"BUF","opponent":"GB","stat":"rushingYards"});
+  liveLegs.set("Josh Jacobs — 30+ rushing yards", {"game":"GB-BUF","name":"Josh Jacobs","team":"GB","opponent":"BUF","stat":"rushingYards"});
+  liveLegs.set("Josh Allen — 1+ passing touchdowns", {"game":"GB-BUF","name":"Josh Allen","team":"BUF","opponent":"GB","stat":"passingTouchdowns"});
+  liveLegs.set("Jordan Love — 1+ passing touchdowns", {"game":"GB-BUF","name":"Jordan Love","team":"GB","opponent":"BUF","stat":"passingTouchdowns"});
   const liveValues = new Map();
   let liveCheckInProgress = false;
   let lastLiveCheck = 0;
