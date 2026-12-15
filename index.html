@@ -1709,7 +1709,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
   liveLegs.set("C.J. Stroud — 1+ passing touchdowns", {"game":"401873107","team":"HOU","name":"C.J. Stroud","stat":"passingTouchdowns"});
   liveLegs.set("Houston–Pittsburgh — Over 36.5 total points", {"game":"401873107","team":null,"name":null,"stat":"totalPoints"});
   liveLegs.set("Dalton Schultz — 2+ receptions", {"game":"401873107","team":"HOU","name":"Dalton Schultz","stat":"receptions"});
-  liveLegs.set("Jaylen Warren — Anytime touchdown", {"game":"401873107","team":"PIT","player":"4569987","stat":"anytimeTD"});
+  liveLegs.set("Jaylen Warren — Anytime touchdown", {game:"PIT-JAC",team:"PIT",opponent:"JAC",name:"Jaylen Warren",stat:"anytimeTD"});
   liveLegs.set("Zach Charbonnet — Anytime touchdown", {"game":"SEA-DAL","name":"Zach Charbonnet","team":"SEA","stat":"anytimeTD"});
   liveLegs.set("Dak Prescott — 200+ passing yards", {"game":"SEA-DAL","name":"Dak Prescott","team":"DAL","stat":"passingYards"});
   liveLegs.set("Sam Darnold — 175+ passing yards", {"game":"SEA-DAL","name":"Sam Darnold","team":"SEA","stat":"passingYards"});
@@ -1806,8 +1806,13 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
           values.push(Number(value));
         }
       }
-      if (!values.length) return null;
-      current = values.reduce((sum, value) => sum + value, 0);
+      const athlete = team.statistics.flatMap(category => category.athletes || []).find(matchesPlayer)?.athlete;
+      const name = athlete?.displayName || config.name;
+      const plays = Array.isArray(summary.scoringPlays) && name ? summary.scoringPlays.filter(play => play.scoringType?.name?.toLowerCase() === 'touchdown' && play.team?.abbreviation === team.team?.abbreviation && play.text?.toLowerCase().startsWith(name.toLowerCase() + ' ')) : null;
+      if (!values.length && !plays) return null;
+      current = Math.max(values.reduce((sum, value) => sum + value, 0), plays?.length || 0);
+      const reached = plays?.[leg.target - 1];
+      if (reached?.period?.number && reached.clock?.displayValue) completedAtGameClock = 'Q' + reached.period.number + ' — ' + reached.clock.displayValue;
     } else if (config.stat) {
       const category = team.statistics.find(entry => (config.stat !== 'receptions' || entry.name === 'receiving') && entry.keys?.includes(config.stat));
       const index = category?.keys.indexOf(config.stat) ?? -1;
