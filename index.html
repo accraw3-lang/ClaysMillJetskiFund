@@ -107,7 +107,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 <script type="application/json" id="dashboard-data">
 {
   "balanceCents": 162881,
-  "balanceNote": "Two NBA parlays placed; $66.95 total charged.",
+  "balanceNote": "December 15 five-leg NBA parlay settled as a loss; wager previously deducted. Four-leg threes parlay remains open.",
   "snapshotDate": "2026-12-15",
   "transactions": [
     {
@@ -367,12 +367,14 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
           "selection": "San Antonio Spurs -4.5",
           "target": null,
           "current": null,
-          "status": "Awaiting ESPN",
+          "status": "Final · Lost (administrator confirmed)",
           "nba": {
             "team": "SA",
             "opp": "CLE",
             "spread": -4.5
-          }
+          },
+          "basketballWon": false,
+          "gameClock": "Final"
         },
         {
           "selection": "Victor Wembanyama — 30+ points",
@@ -428,8 +430,8 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
         }
       ],
       "date": "2026-12-15",
-      "status": "Active",
-      "actualPayoutCents": null
+      "status": "Settled · Lost (administrator confirmed)",
+      "actualPayoutCents": 0
     },
     {
       "title": "Sunday NFL parlay (seven visible selections)",
