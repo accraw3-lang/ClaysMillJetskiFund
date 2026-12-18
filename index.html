@@ -106,10 +106,15 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 </main>
 <script type="application/json" id="dashboard-data">
 {
-  "balanceCents": 151851,
-  "balanceNote": "Two TNF wagers recorded; second includes $0.30 protection fee.",
-  "snapshotDate": "2026-12-17",
+  "balanceCents": 152881,
+  "balanceNote": "Both TNF tickets lost. Nine-leg $10.30 funded externally; prior fund deduction reversed. Fund loss $100.",
+  "snapshotDate": "2026-12-18",
   "transactions": [
+    {
+      "date": "2026-12-18",
+      "description": "Correction — December 17 nine-leg wager funded externally",
+      "amountCents": 1030
+    },
     {
       "date": "2026-12-17",
       "description": "TNF — nine-leg parlay (+2598) including protection fee",
@@ -305,7 +310,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
     {
       "title": "TNF — nine-leg parlay (+2598)",
       "date": "2026-12-17",
-      "status": "Active",
+      "status": "Settled · Lost (administrator confirmed)",
       "wagerCents": 1000,
       "feeCents": 30,
       "potentialPayoutCents": 26980,
@@ -375,12 +380,13 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
           "under": false
         }
       ],
-      "actualPayoutCents": null
+      "actualPayoutCents": 0,
+      "externallyFunded": true
     },
     {
       "title": "TNF — 49ers at Chargers six-leg parlay (+2331, 30% boost)",
       "date": "2026-12-17",
-      "status": "Active",
+      "status": "Settled · Lost (administrator confirmed)",
       "wagerCents": 10000,
       "feeCents": 0,
       "potentialPayoutCents": 243131,
@@ -434,7 +440,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
           "status": "Awaiting verified ESPN stats"
         }
       ],
-      "actualPayoutCents": null
+      "actualPayoutCents": 0
     },
     {
       "title": "NBA — four-leg threes parlay (+2143, 30% boost)",
