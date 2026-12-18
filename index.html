@@ -106,10 +106,15 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 </main>
 <script type="application/json" id="dashboard-data">
 {
-  "balanceCents": 162881,
-  "balanceNote": "Both December 15 NBA parlays settled as losses; $66.95 total previously deducted.",
-  "snapshotDate": "2026-12-15",
+  "balanceCents": 152881,
+  "balanceNote": "TNF $100 wager confirmed; no protection fee.",
+  "snapshotDate": "2026-12-17",
   "transactions": [
+    {
+      "date": "2026-12-17",
+      "description": "TNF — 49ers at Chargers six-leg parlay (+2331, 30% boost)",
+      "amountCents": -10000
+    },
     {
       "date": "2026-12-15",
       "description": "NBA — four-leg threes parlay (+2143, 30% boost) including protection fee",
@@ -292,6 +297,65 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
     }
   ],
   "parlays": [
+    {
+      "title": "TNF — 49ers at Chargers six-leg parlay (+2331, 30% boost)",
+      "date": "2026-12-17",
+      "status": "Active",
+      "wagerCents": 10000,
+      "feeCents": 0,
+      "potentialPayoutCents": 243131,
+      "odds": "+2331",
+      "legs": [
+        {
+          "selection": "Game total — Under 50.5 points",
+          "target": 50.5,
+          "under": true,
+          "current": null,
+          "status": "Awaiting verified ESPN stats"
+        },
+        {
+          "selection": "Los Angeles Chargers +9.5",
+          "target": null,
+          "under": false,
+          "current": null,
+          "status": "Awaiting verified ESPN stats",
+          "nflSpread": {
+            "team": "LAC",
+            "opp": "SF",
+            "spread": 9.5
+          }
+        },
+        {
+          "selection": "Brock Purdy — Under 259.5 passing yards",
+          "target": 259.5,
+          "under": true,
+          "current": null,
+          "status": "Awaiting verified ESPN stats"
+        },
+        {
+          "selection": "Justin Herbert — Under 220.5 passing yards",
+          "target": 220.5,
+          "under": true,
+          "current": null,
+          "status": "Awaiting verified ESPN stats"
+        },
+        {
+          "selection": "Christian McCaffrey — Anytime touchdown",
+          "target": 1,
+          "under": false,
+          "current": null,
+          "status": "Awaiting verified ESPN stats"
+        },
+        {
+          "selection": "Christian McCaffrey — 50+ rushing yards",
+          "target": 50,
+          "under": false,
+          "current": null,
+          "status": "Awaiting verified ESPN stats"
+        }
+      ],
+      "actualPayoutCents": null
+    },
     {
       "title": "NBA — four-leg threes parlay (+2143, 30% boost)",
       "wagerCents": 1500,
@@ -1825,7 +1889,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 
   const espnBase = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl';
   const liveInterval = 60 * 1000;
-  const liveDate = '2026-12-15';
+  const liveDate = '2026-12-17';
   const liveStatus = document.getElementById('live-status');
   const liveLegs = new Map([
     ["Game total — Under 37.5 points",{"game":"PIT-JAC","team":"PIT","opponent":"JAC","stat":"totalPoints"}],
@@ -1998,6 +2062,11 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
     };
   }
 
+  liveLegs.set("Game total — Under 50.5 points", {"game":"SF-LAC","team":"LAC","opponent":"SF","name":null,"stat":"totalPoints"});
+  liveLegs.set("Brock Purdy — Under 259.5 passing yards", {"game":"SF-LAC","team":"SF","opponent":"LAC","name":"Brock Purdy","stat":"passingYards"});
+  liveLegs.set("Justin Herbert — Under 220.5 passing yards", {"game":"SF-LAC","team":"LAC","opponent":"SF","name":"Justin Herbert","stat":"passingYards"});
+  liveLegs.set("Christian McCaffrey — Anytime touchdown", {"game":"SF-LAC","team":"SF","opponent":"LAC","name":"Christian McCaffrey","stat":"anytimeTD"});
+  liveLegs.set("Christian McCaffrey — 50+ rushing yards", {"game":"SF-LAC","team":"SF","opponent":"LAC","name":"Christian McCaffrey","stat":"rushingYards"});
   async function checkLive() {
     if (liveCheckInProgress || document.hidden) return;
     liveCheckInProgress = true;
