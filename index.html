@@ -106,10 +106,15 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 </main>
 <script type="application/json" id="dashboard-data">
 {
-  "balanceCents": 152881,
-  "balanceNote": "TNF $100 wager confirmed; no protection fee.",
+  "balanceCents": 151851,
+  "balanceNote": "Two TNF wagers recorded; second includes $0.30 protection fee.",
   "snapshotDate": "2026-12-17",
   "transactions": [
+    {
+      "date": "2026-12-17",
+      "description": "TNF — nine-leg parlay (+2598) including protection fee",
+      "amountCents": -1030
+    },
     {
       "date": "2026-12-17",
       "description": "TNF — 49ers at Chargers six-leg parlay (+2331, 30% boost)",
@@ -297,6 +302,81 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
     }
   ],
   "parlays": [
+    {
+      "title": "TNF — nine-leg parlay (+2598)",
+      "date": "2026-12-17",
+      "status": "Active",
+      "wagerCents": 1000,
+      "feeCents": 30,
+      "potentialPayoutCents": 26980,
+      "odds": "+2598",
+      "legs": [
+        {
+          "selection": "Christian McCaffrey — 40+ rushing yards",
+          "target": 40,
+          "current": null,
+          "status": "Awaiting verified ESPN stats",
+          "under": false
+        },
+        {
+          "selection": "Justin Herbert — 10+ rushing yards",
+          "target": 10,
+          "current": null,
+          "status": "Awaiting verified ESPN stats",
+          "under": false
+        },
+        {
+          "selection": "Mike Evans — 70+ receiving yards",
+          "target": 70,
+          "current": null,
+          "status": "Awaiting verified ESPN stats",
+          "under": false
+        },
+        {
+          "selection": "George Kittle — 40+ receiving yards",
+          "target": 40,
+          "current": null,
+          "status": "Awaiting verified ESPN stats",
+          "under": false
+        },
+        {
+          "selection": "Justin Herbert — 275+ passing yards",
+          "target": 275,
+          "current": null,
+          "status": "Awaiting verified ESPN stats",
+          "under": false
+        },
+        {
+          "selection": "Brock Purdy — 350+ passing yards",
+          "target": 350,
+          "current": null,
+          "status": "Awaiting verified ESPN stats",
+          "under": false
+        },
+        {
+          "selection": "Christian McCaffrey — 2+ touchdowns",
+          "target": 2,
+          "current": null,
+          "status": "Awaiting verified ESPN stats",
+          "under": false
+        },
+        {
+          "selection": "Ladd McConkey — 2+ receptions",
+          "target": 2,
+          "current": null,
+          "status": "Awaiting verified ESPN stats",
+          "under": false
+        },
+        {
+          "selection": "Game total — Over 61.5 points",
+          "target": 61.5,
+          "current": null,
+          "status": "Awaiting verified ESPN stats",
+          "under": false
+        }
+      ],
+      "actualPayoutCents": null
+    },
     {
       "title": "TNF — 49ers at Chargers six-leg parlay (+2331, 30% boost)",
       "date": "2026-12-17",
@@ -2067,6 +2147,15 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
   liveLegs.set("Justin Herbert — Under 220.5 passing yards", {"game":"SF-LAC","team":"LAC","opponent":"SF","name":"Justin Herbert","stat":"passingYards"});
   liveLegs.set("Christian McCaffrey — Anytime touchdown", {"game":"SF-LAC","team":"SF","opponent":"LAC","name":"Christian McCaffrey","stat":"anytimeTD"});
   liveLegs.set("Christian McCaffrey — 50+ rushing yards", {"game":"SF-LAC","team":"SF","opponent":"LAC","name":"Christian McCaffrey","stat":"rushingYards"});
+  liveLegs.set("Christian McCaffrey — 40+ rushing yards", {"game":"SF-LAC","team":"SF","opponent":"LAC","name":"Christian McCaffrey","stat":"rushingYards"});
+  liveLegs.set("Justin Herbert — 10+ rushing yards", {"game":"SF-LAC","team":"LAC","opponent":"SF","name":"Justin Herbert","stat":"rushingYards"});
+  liveLegs.set("Mike Evans — 70+ receiving yards", {"game":"SF-LAC","team":"SF","opponent":"LAC","name":"Mike Evans","stat":"receivingYards"});
+  liveLegs.set("George Kittle — 40+ receiving yards", {"game":"SF-LAC","team":"SF","opponent":"LAC","name":"George Kittle","stat":"receivingYards"});
+  liveLegs.set("Justin Herbert — 275+ passing yards", {"game":"SF-LAC","team":"LAC","opponent":"SF","name":"Justin Herbert","stat":"passingYards"});
+  liveLegs.set("Brock Purdy — 350+ passing yards", {"game":"SF-LAC","team":"SF","opponent":"LAC","name":"Brock Purdy","stat":"passingYards"});
+  liveLegs.set("Christian McCaffrey — 2+ touchdowns", {"game":"SF-LAC","team":"SF","opponent":"LAC","name":"Christian McCaffrey","stat":"anytimeTD"});
+  liveLegs.set("Ladd McConkey — 2+ receptions", {"game":"SF-LAC","team":"LAC","opponent":"SF","name":"Ladd McConkey","stat":"receptions"});
+  liveLegs.set("Game total — Over 61.5 points", {"game":"SF-LAC","team":"SF","opponent":"LAC","name":null,"stat":"totalPoints"});
   async function checkLive() {
     if (liveCheckInProgress || document.hidden) return;
     liveCheckInProgress = true;
