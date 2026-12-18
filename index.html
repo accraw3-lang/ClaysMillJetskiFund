@@ -106,10 +106,15 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 </main>
 <script type="application/json" id="dashboard-data">
 {
-  "balanceCents": 152881,
-  "balanceNote": "Both TNF tickets lost. Nine-leg $10.30 funded externally; prior fund deduction reversed. Fund loss $100.",
+  "balanceCents": 150381,
+  "balanceNote": "December 18 college basketball six-leg wager recorded from FanDuel screenshot.",
   "snapshotDate": "2026-12-18",
   "transactions": [
+    {
+      "date": "2026-12-18",
+      "description": "College basketball — December 18 six-leg spread parlay",
+      "amountCents": -2500
+    },
     {
       "date": "2026-12-18",
       "description": "Correction — December 17 nine-leg wager funded externally",
@@ -307,6 +312,101 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
     }
   ],
   "parlays": [
+    {
+      "title": "College basketball — December 18 six-leg spread parlay",
+      "date": "2026-12-18",
+      "status": "Active",
+      "wagerCents": 2500,
+      "feeCents": 0,
+      "potentialPayoutCents": 104611,
+      "legs": [
+        {
+          "selection": "Missouri — +12.5",
+          "target": null,
+          "current": null,
+          "odds": "-122",
+          "status": "Live · FanDuel screenshot · Covering",
+          "gameClock": "1st — 16:35",
+          "basketball": {
+            "team": "Missouri",
+            "opp": "Indiana",
+            "spread": 12.5
+          },
+          "scoreText": "Missouri 2 – Indiana 11"
+        },
+        {
+          "selection": "Florida — -11.5",
+          "target": null,
+          "current": null,
+          "odds": "-120",
+          "status": "Scheduled",
+          "gameClock": "6:00 PM ET",
+          "basketball": {
+            "team": "Florida",
+            "opp": "Grand Canyon",
+            "spread": -11.5
+          },
+          "scoreText": null
+        },
+        {
+          "selection": "Niagara — -2.5",
+          "target": null,
+          "current": null,
+          "odds": "-114",
+          "status": "Scheduled",
+          "gameClock": "6:30 PM ET",
+          "basketball": {
+            "team": "Niagara",
+            "opp": "Binghamton",
+            "spread": -2.5
+          },
+          "scoreText": null
+        },
+        {
+          "selection": "Eastern Kentucky — +3.5",
+          "target": null,
+          "current": null,
+          "odds": "-110",
+          "status": "Scheduled",
+          "gameClock": "7:00 PM ET",
+          "basketball": {
+            "team": "Eastern Kentucky",
+            "opp": "South Dakota State",
+            "spread": 3.5
+          },
+          "scoreText": null
+        },
+        {
+          "selection": "East Carolina — +1.5",
+          "target": null,
+          "current": null,
+          "odds": "-110",
+          "status": "Scheduled",
+          "gameClock": "7:00 PM ET",
+          "basketball": {
+            "team": "East Carolina",
+            "opp": "Campbell",
+            "spread": 1.5
+          },
+          "scoreText": null
+        },
+        {
+          "selection": "LSU — -7.5",
+          "target": null,
+          "current": null,
+          "odds": "-120",
+          "status": "Scheduled",
+          "gameClock": "8:00 PM ET",
+          "basketball": {
+            "team": "LSU",
+            "opp": "High Point",
+            "spread": -7.5
+          },
+          "scoreText": null
+        }
+      ],
+      "actualPayoutCents": null
+    },
     {
       "title": "TNF — nine-leg parlay (+2598)",
       "date": "2026-12-17",
@@ -1975,7 +2075,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 
   const espnBase = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl';
   const liveInterval = 60 * 1000;
-  const liveDate = '2026-12-17';
+  const liveDate = '2026-12-18';
   const liveStatus = document.getElementById('live-status');
   const liveLegs = new Map([
     ["Game total — Under 37.5 points",{"game":"PIT-JAC","team":"PIT","opponent":"JAC","stat":"totalPoints"}],
@@ -2201,7 +2301,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
         const board=await response.json();
         if(snapshot!==currentSnapshot)return;
         const norm=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');
-        const aliases={'Connecticut':['uconn','connecticut','uconnhuskies'],'UMKC':['umkc','kansascity','missourikansascity','kansascityroos'],'SE Missouri State':['semo','southeastmissouristate','semissouristate','southeastmissouristateredhawks'],'East Tennessee State':['etsu','easttennesseestate','easttennesseest'],'South Dakota State':['sdst','southdakotastate','southdakotast'],'Miami':['miami','miamifl','miamihurricanes']}; const match=(c,name)=>[c.team?.location,c.team?.shortDisplayName,c.team?.displayName,c.team?.abbreviation].some(v=>(aliases[name]||[]).includes(norm(v))) || [c.team?.location,c.team?.shortDisplayName,c.team?.displayName,c.team?.abbreviation].some(v=>norm(v)===norm(name)) || (name==='Arkansas-Pine Bluff'&&['arkansaspinebluff','uapb','arpb','pinebluff'].some(n=>[c.team?.location,c.team?.shortDisplayName,c.team?.abbreviation].some(v=>norm(v)===n))) || (name==='CSU Northridge'&&['calstatenorthridge','csun','northridge'].some(n=>[c.team?.location,c.team?.shortDisplayName,c.team?.abbreviation].some(v=>norm(v)===n))) || (name==='USC'&&norm(c.team?.location)==='southerncalifornia');
+        const aliases={'Eastern Kentucky':['eku','easternkentucky','easternkentuckycolonels'],'East Carolina':['ecu','eastcarolina','eastcarolinapirates'],'Grand Canyon':['gcu','grandcanyon','grandcanyonlopes'],'LSU':['lsu','louisianastate','lsutigers'],'Connecticut':['uconn','connecticut','uconnhuskies'],'UMKC':['umkc','kansascity','missourikansascity','kansascityroos'],'SE Missouri State':['semo','southeastmissouristate','semissouristate','southeastmissouristateredhawks'],'East Tennessee State':['etsu','easttennesseestate','easttennesseest'],'South Dakota State':['sdst','southdakotastate','southdakotast'],'Miami':['miami','miamifl','miamihurricanes']}; const match=(c,name)=>[c.team?.location,c.team?.shortDisplayName,c.team?.displayName,c.team?.abbreviation].some(v=>(aliases[name]||[]).includes(norm(v))) || [c.team?.location,c.team?.shortDisplayName,c.team?.displayName,c.team?.abbreviation].some(v=>norm(v)===norm(name)) || (name==='Arkansas-Pine Bluff'&&['arkansaspinebluff','uapb','arpb','pinebluff'].some(n=>[c.team?.location,c.team?.shortDisplayName,c.team?.abbreviation].some(v=>norm(v)===n))) || (name==='CSU Northridge'&&['calstatenorthridge','csun','northridge'].some(n=>[c.team?.location,c.team?.shortDisplayName,c.team?.abbreviation].some(v=>norm(v)===n))) || (name==='USC'&&norm(c.team?.location)==='southerncalifornia');
         let updated=0;
         for(const l of basketballLegs){
           const {team,opp,spread,total}=l.basketball;
