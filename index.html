@@ -122,10 +122,15 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 </main>
 <script type="application/json" id="dashboard-data">
 {
-  "balanceCents": 145231,
-  "balanceNote": "December 19 NFL eight-leg ticket recorded; $50 wager plus $1.50 Bet Protect+ fee deducted.",
+  "balanceCents": 140081,
+  "balanceNote": "December 19 — both Saturday NFL parlays recorded, each $50 wager plus $1.50 Bet Protect+ fee.",
   "snapshotDate": "2026-12-19",
   "transactions": [
+    {
+      "date": "2026-12-19",
+      "description": "Saturday NFL — two-leg touchdown parlay (+1649) including protection fee",
+      "amountCents": -5150
+    },
     {
       "date": "2026-12-19",
       "description": "Saturday NFL — eight-leg SGP+ (Seahawks–Eagles / Bears–Bills) including protection fee",
@@ -333,6 +338,34 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
     }
   ],
   "parlays": [
+    {
+      "title": "Saturday NFL — two-leg touchdown parlay (+1649)",
+      "date": "2026-12-19",
+      "status": "Active · Bet Protect+",
+      "wagerCents": 5000,
+      "feeCents": 150,
+      "potentialPayoutCents": 87450,
+      "odds": 1649,
+      "legs": [
+        {
+          "selection": "Jaxon Smith-Njigba — 2+ touchdowns",
+          "target": 2,
+          "current": null,
+          "status": "Awaiting ESPN",
+          "gameClock": "5:00 PM ET",
+          "odds": "+430"
+        },
+        {
+          "selection": "James Cook — 2+ touchdowns",
+          "target": 2,
+          "current": null,
+          "status": "Scheduled · awaiting ESPN",
+          "gameClock": "8:20 PM ET",
+          "odds": "+230"
+        }
+      ],
+      "actualPayoutCents": null
+    },
     {
       "title": "Saturday NFL — eight-leg SGP+ (Seahawks–Eagles / Bears–Bills)",
       "date": "2026-12-19",
@@ -2359,6 +2392,8 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
   liveLegs.set("James Cook — 60+ rushing yards", {"game":"CHI-BUF","team":"BUF","opponent":"CHI","name":"James Cook","stat":"rushingYards"});
   liveLegs.set("Josh Allen — 1+ passing touchdowns", {"game":"CHI-BUF","team":"BUF","opponent":"CHI","name":"Josh Allen","stat":"passingTouchdowns"});
   liveLegs.set("Caleb Williams — 1+ passing touchdowns", {"game":"CHI-BUF","team":"CHI","opponent":"BUF","name":"Caleb Williams","stat":"passingTouchdowns"});
+  liveLegs.set("Jaxon Smith-Njigba — 2+ touchdowns", {"game":"SEA-PHI","team":"SEA","opponent":"PHI","name":"Jaxon Smith-Njigba","stat":"anytimeTD"});
+  liveLegs.set("James Cook — 2+ touchdowns", {"game":"CHI-BUF","team":"BUF","opponent":"CHI","name":"James Cook","stat":"anytimeTD"});
   async function checkLive() {
     if (liveCheckInProgress || document.hidden) return;
     liveCheckInProgress = true;
