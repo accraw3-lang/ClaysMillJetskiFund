@@ -122,10 +122,15 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 </main>
 <script type="application/json" id="dashboard-data">
 {
-  "balanceCents": 150381,
-  "balanceNote": "December 18 college basketball six-leg parlay settled as a loss; wager already deducted.",
-  "snapshotDate": "2026-12-18",
+  "balanceCents": 145231,
+  "balanceNote": "December 19 NFL eight-leg ticket recorded; $50 wager plus $1.50 Bet Protect+ fee deducted.",
+  "snapshotDate": "2026-12-19",
   "transactions": [
+    {
+      "date": "2026-12-19",
+      "description": "Saturday NFL — eight-leg SGP+ (Seahawks–Eagles / Bears–Bills) including protection fee",
+      "amountCents": -5150
+    },
     {
       "date": "2026-12-18",
       "description": "College basketball — December 18 six-leg spread parlay",
@@ -328,6 +333,73 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
     }
   ],
   "parlays": [
+    {
+      "title": "Saturday NFL — eight-leg SGP+ (Seahawks–Eagles / Bears–Bills)",
+      "date": "2026-12-19",
+      "status": "Active · Bet Protect+",
+      "wagerCents": 5000,
+      "feeCents": 150,
+      "potentialPayoutCents": 43756,
+      "legs": [
+        {
+          "selection": "Jaxon Smith-Njigba — Anytime touchdown",
+          "target": 1,
+          "current": null,
+          "status": "Scheduled · awaiting ESPN",
+          "gameClock": "5:00 PM ET"
+        },
+        {
+          "selection": "Sam Darnold — 200+ passing yards",
+          "target": 200,
+          "current": null,
+          "status": "Scheduled · awaiting ESPN",
+          "gameClock": "5:00 PM ET"
+        },
+        {
+          "selection": "James Cook — Anytime touchdown",
+          "target": 1,
+          "current": null,
+          "status": "Scheduled · awaiting ESPN",
+          "gameClock": "8:20 PM ET"
+        },
+        {
+          "selection": "Josh Allen — 20+ rushing yards",
+          "target": 20,
+          "current": null,
+          "status": "Scheduled · awaiting ESPN",
+          "gameClock": "8:20 PM ET"
+        },
+        {
+          "selection": "Kyle Monangai — 25+ rushing yards",
+          "target": 25,
+          "current": null,
+          "status": "Scheduled · awaiting ESPN",
+          "gameClock": "8:20 PM ET"
+        },
+        {
+          "selection": "James Cook — 60+ rushing yards",
+          "target": 60,
+          "current": null,
+          "status": "Scheduled · awaiting ESPN",
+          "gameClock": "8:20 PM ET"
+        },
+        {
+          "selection": "Josh Allen — 1+ passing touchdowns",
+          "target": 1,
+          "current": null,
+          "status": "Scheduled · awaiting ESPN",
+          "gameClock": "8:20 PM ET"
+        },
+        {
+          "selection": "Caleb Williams — 1+ passing touchdowns",
+          "target": 1,
+          "current": null,
+          "status": "Scheduled · awaiting ESPN",
+          "gameClock": "8:20 PM ET"
+        }
+      ],
+      "actualPayoutCents": null
+    },
     {
       "title": "College basketball — December 18 six-leg spread parlay",
       "date": "2026-12-18",
@@ -2091,7 +2163,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 
   const espnBase = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl';
   const liveInterval = 60 * 1000;
-  const liveDate = '2026-12-18';
+  const liveDate = '2026-12-19';
   const liveStatus = document.getElementById('live-status');
   const liveLegs = new Map([
     ["Game total — Under 37.5 points",{"game":"PIT-JAC","team":"PIT","opponent":"JAC","stat":"totalPoints"}],
@@ -2203,7 +2275,8 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
       if (!Array.isArray(competitors) || competitors.length !== 2 || !competitors.every(c => /^\d+$/.test(String(c.score)))) return null;
       return {current: competitors.reduce((n,c)=>n+Number(c.score),0), gameClock, lastVerifiedAt, status: state === 'post' ? 'Final · ESPN' : 'Live · ESPN'};
     }
-    const matchesPlayer = row => config.name ? row.athlete?.displayName?.toLowerCase().replace(/[^a-z0-9]/g,'') === config.name.toLowerCase().replace(/[^a-z0-9]/g,'') : String(row.athlete?.id) === config.player;
+    const normalizePlayerName = value => String(value || '').toLowerCase().trim().replace(/\s+(?:jr\.?|sr\.?|ii|iii|iv)$/i,'').replace(/[^a-z0-9]/g,'');
+    const matchesPlayer = row => config.name ? normalizePlayerName(row.athlete?.displayName) === normalizePlayerName(config.name) : String(row.athlete?.id) === config.player;
     const team = summary?.boxscore?.players?.find(entry => (entry.team?.abbreviation === config.team || (config.team === 'JAX' && entry.team?.abbreviation === 'JAC')));
     if (!team || !Array.isArray(team.statistics)) return null;
 
@@ -2278,6 +2351,14 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
   liveLegs.set("Christian McCaffrey — 2+ touchdowns", {"game":"SF-LAC","team":"SF","opponent":"LAC","name":"Christian McCaffrey","stat":"anytimeTD"});
   liveLegs.set("Ladd McConkey — 2+ receptions", {"game":"SF-LAC","team":"LAC","opponent":"SF","name":"Ladd McConkey","stat":"receptions"});
   liveLegs.set("Game total — Over 61.5 points", {"game":"SF-LAC","team":"SF","opponent":"LAC","name":null,"stat":"totalPoints"});
+  liveLegs.set("Jaxon Smith-Njigba — Anytime touchdown", {"game":"SEA-PHI","team":"SEA","opponent":"PHI","name":"Jaxon Smith-Njigba","stat":"anytimeTD"});
+  liveLegs.set("Sam Darnold — 200+ passing yards", {"game":"SEA-PHI","team":"SEA","opponent":"PHI","name":"Sam Darnold","stat":"passingYards"});
+  liveLegs.set("James Cook — Anytime touchdown", {"game":"CHI-BUF","team":"BUF","opponent":"CHI","name":"James Cook","stat":"anytimeTD"});
+  liveLegs.set("Josh Allen — 20+ rushing yards", {"game":"CHI-BUF","team":"BUF","opponent":"CHI","name":"Josh Allen","stat":"rushingYards"});
+  liveLegs.set("Kyle Monangai — 25+ rushing yards", {"game":"CHI-BUF","team":"CHI","opponent":"BUF","name":"Kyle Monangai","stat":"rushingYards"});
+  liveLegs.set("James Cook — 60+ rushing yards", {"game":"CHI-BUF","team":"BUF","opponent":"CHI","name":"James Cook","stat":"rushingYards"});
+  liveLegs.set("Josh Allen — 1+ passing touchdowns", {"game":"CHI-BUF","team":"BUF","opponent":"CHI","name":"Josh Allen","stat":"passingTouchdowns"});
+  liveLegs.set("Caleb Williams — 1+ passing touchdowns", {"game":"CHI-BUF","team":"CHI","opponent":"BUF","name":"Caleb Williams","stat":"passingTouchdowns"});
   async function checkLive() {
     if (liveCheckInProgress || document.hidden) return;
     liveCheckInProgress = true;
