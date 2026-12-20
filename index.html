@@ -398,9 +398,9 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
         {
           "selection": "Josh Allen — 20+ rushing yards",
           "target": 20,
-          "current": null,
-          "status": "Scheduled · awaiting ESPN",
-          "gameClock": "8:20 PM ET"
+          "current": 0,
+          "status": "Live · Box score · no rushing attempts",
+          "gameClock": "2:10 — 1st Quarter"
         },
         {
           "selection": "Kyle Monangai — 25+ rushing yards",
@@ -2341,6 +2341,17 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
       const index = category?.keys.indexOf(config.stat) ?? -1;
       const athlete = category?.athletes?.find(matchesPlayer);
       const value = athlete?.stats?.[index];
+      // Players with no recorded rushes are often omitted from the rushing table.
+      // Only infer zero when the rushing table is populated and the player is
+      // present in another stat category. Never overwrite a reported nonzero value.
+      if (!athlete && config.stat === 'rushingYards' && category && index >= 0 && Array.isArray(category.athletes) && category.athletes.length > 0) {
+        const completeRushingRows = category.athletes.every(row => /^-?\d+$/.test(String(row.stats?.[index])));
+        const participant = team.statistics.some(entry => entry !== category && entry.athletes?.some(matchesPlayer));
+        const prior = liveValues.get(leg.selection)?.current ?? leg.current;
+        if (completeRushingRows && participant && (!Number.isFinite(prior) || prior === 0)) {
+          return {current: 0, gameClock, lastVerifiedAt, status: (state === 'post' ? 'Final' : 'Live') + ' · ESPN · no rushing attempts reported'};
+        }
+      }
       if (!athlete && config.stat === 'receptions' && category && Array.isArray(category.athletes)) {
         return {current: null, gameClock, lastVerifiedAt, status: 'No receiving entry yet · ESPN'};
       }
