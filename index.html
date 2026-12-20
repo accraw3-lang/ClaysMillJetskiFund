@@ -122,10 +122,15 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 </main>
 <script type="application/json" id="dashboard-data">
 {
-  "balanceCents": 140081,
-  "balanceNote": "December 19 — two-leg touchdown parlay closed as a loss. Both stakes and fees were already deducted.",
-  "snapshotDate": "2026-12-19",
+  "balanceCents": 134931,
+  "balanceNote": "December 20 — Saturday eight-leg ticket settled as a loss (stake previously deducted); Sunday six-leg SGP+ charged $51.50 including protection.",
+  "snapshotDate": "2026-12-20",
   "transactions": [
+    {
+      "date": "2026-12-20",
+      "description": "Sunday NFL — six-leg SGP+ (+2652) including protection fee",
+      "amountCents": -5150
+    },
     {
       "date": "2026-12-19",
       "description": "Saturday NFL — two-leg touchdown parlay (+1649) including protection fee",
@@ -339,6 +344,68 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
   ],
   "parlays": [
     {
+      "title": "Sunday NFL — six-leg SGP+ (+2652)",
+      "date": "2026-12-20",
+      "status": "Active · Bet Protect+",
+      "wagerCents": 5000,
+      "feeCents": 150,
+      "potentialPayoutCents": 137623,
+      "odds": 2652,
+      "legs": [
+        {
+          "selection": "Cincinnati Bengals — Moneyline",
+          "target": null,
+          "current": null,
+          "status": "Screenshot · Trailing",
+          "scoreText": "CIN 0 – CAR 7",
+          "gameClock": "Q1 — 8:22",
+          "nflSpread": {
+            "team": "CIN",
+            "opp": "CAR",
+            "spread": 0
+          }
+        },
+        {
+          "selection": "Jalen Coker — Anytime touchdown",
+          "target": 1,
+          "current": 0,
+          "status": "Screenshot · Live",
+          "gameClock": "Q1 — 8:22"
+        },
+        {
+          "selection": "Josh Jacobs — Anytime touchdown",
+          "target": 1,
+          "current": 0,
+          "status": "Screenshot · Live",
+          "gameClock": "Q1 — 6:27"
+        },
+        {
+          "selection": "Jordan Love — 2+ passing touchdowns",
+          "target": 2,
+          "current": 0,
+          "status": "Screenshot · Live",
+          "gameClock": "Q1 — 6:27"
+        },
+        {
+          "selection": "Bhayshul Tuten — Anytime touchdown",
+          "target": 1,
+          "current": 0,
+          "status": "Screenshot · Live",
+          "gameClock": "Q1 — 6:10",
+          "odds": "+130"
+        },
+        {
+          "selection": "Blake Corum — Anytime touchdown",
+          "target": 1,
+          "current": null,
+          "status": "Screenshot · Pregame",
+          "gameClock": "Scheduled 4:26 PM ET",
+          "odds": "-270"
+        }
+      ],
+      "actualPayoutCents": null
+    },
+    {
       "title": "Saturday NFL — two-leg touchdown parlay (+1649)",
       "date": "2026-12-19",
       "status": "Settled · Lost (Smith-Njigba finished with one TD)",
@@ -369,7 +436,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
     {
       "title": "Saturday NFL — eight-leg SGP+ (Seahawks–Eagles / Bears–Bills)",
       "date": "2026-12-19",
-      "status": "Active · Bet Protect+",
+      "status": "Settled · Lost (administrator confirmed; Cook anytime TD missed)",
       "wagerCents": 5000,
       "feeCents": 150,
       "potentialPayoutCents": 43756,
@@ -431,7 +498,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
           "gameClock": "Final"
         }
       ],
-      "actualPayoutCents": null
+      "actualPayoutCents": 0
     },
     {
       "title": "College basketball — December 18 six-leg spread parlay",
@@ -2196,7 +2263,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 
   const espnBase = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl';
   const liveInterval = 60 * 1000;
-  const liveDate = '2026-12-19';
+  const liveDate = '2026-12-20';
   const liveStatus = document.getElementById('live-status');
   const liveLegs = new Map([
     ["Game total — Under 37.5 points",{"game":"PIT-JAC","team":"PIT","opponent":"JAC","stat":"totalPoints"}],
@@ -2310,7 +2377,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
     }
     const normalizePlayerName = value => String(value || '').toLowerCase().trim().replace(/\s+(?:jr\.?|sr\.?|ii|iii|iv)$/i,'').replace(/[^a-z0-9]/g,'');
     const matchesPlayer = row => config.name ? normalizePlayerName(row.athlete?.displayName) === normalizePlayerName(config.name) : String(row.athlete?.id) === config.player;
-    const team = summary?.boxscore?.players?.find(entry => (entry.team?.abbreviation === config.team || (config.team === 'JAX' && entry.team?.abbreviation === 'JAC')));
+    const team = summary?.boxscore?.players?.find(entry => (entry.team?.abbreviation === config.team || (config.team === 'JAX' && entry.team?.abbreviation === 'JAC') || (config.team === 'LA' && entry.team?.abbreviation === 'LAR')));
     if (!team || !Array.isArray(team.statistics)) return null;
 
     let current;
@@ -2332,6 +2399,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
       const athlete = team.statistics.flatMap(category => category.athletes || []).find(matchesPlayer)?.athlete;
       const name = athlete?.displayName || config.name;
       const plays = Array.isArray(summary.scoringPlays) && name ? summary.scoringPlays.filter(play => play.scoringType?.name?.toLowerCase() === 'touchdown' && play.team?.abbreviation === team.team?.abbreviation && play.text?.toLowerCase().startsWith(name.toLowerCase() + ' ')) : null;
+      if (!values.length && !(plays?.length) && !athlete) return null;
       if (!values.length && !plays) return null;
       current = Math.max(values.reduce((sum, value) => sum + value, 0), plays?.length || 0);
       const reached = plays?.[leg.target - 1];
@@ -2405,6 +2473,11 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
   liveLegs.set("Caleb Williams — 1+ passing touchdowns", {"game":"CHI-BUF","team":"CHI","opponent":"BUF","name":"Caleb Williams","stat":"passingTouchdowns"});
   liveLegs.set("Jaxon Smith-Njigba — 2+ touchdowns", {"game":"SEA-PHI","team":"SEA","opponent":"PHI","name":"Jaxon Smith-Njigba","stat":"anytimeTD"});
   liveLegs.set("James Cook — 2+ touchdowns", {"game":"CHI-BUF","team":"BUF","opponent":"CHI","name":"James Cook","stat":"anytimeTD"});
+  liveLegs.set("Jalen Coker — Anytime touchdown", {"game":"CIN-CAR","team":"CAR","opponent":"CIN","name":"Jalen Coker","stat":"anytimeTD"});
+  liveLegs.set("Josh Jacobs — Anytime touchdown", {"game":"MIA-GB","team":"GB","opponent":"MIA","name":"Josh Jacobs","stat":"anytimeTD"});
+  liveLegs.set("Jordan Love — 2+ passing touchdowns", {"game":"MIA-GB","team":"GB","opponent":"MIA","name":"Jordan Love","stat":"passingTouchdowns"});
+  liveLegs.set("Bhayshul Tuten — Anytime touchdown", {"game":"JAC-HOU","team":"JAX","opponent":"HOU","name":"Bhayshul Tuten","stat":"anytimeTD"});
+  liveLegs.set("Blake Corum — Anytime touchdown", {"game":"DAL-LAR","team":"LA","opponent":"DAL","name":"Blake Corum","stat":"anytimeTD"});
   async function checkLive() {
     if (liveCheckInProgress || document.hidden) return;
     liveCheckInProgress = true;
@@ -2469,8 +2542,10 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
           if(!event)continue;
           const cs=event.competitions[0].competitors,a=cs.find(x=>x.team?.abbreviation===team),b=cs.find(x=>x.team?.abbreviation===opp),state=event.status?.type?.state;
           if(!['in','post'].includes(state)||!/^\d+$/.test(String(a.score))||!/^\d+$/.test(String(b.score)))continue;
-          const covering=Number(a.score)-Number(b.score)+spread>0;
-          liveValues.set(l.selection,{scoreText:team+' '+a.score+' – '+opp+' '+b.score,status:state==='post'?(covering?'Final · Won':'Final · Lost'):(covering?'Live · Covering':'Live · Not covering'),basketballWon:state==='post'&&covering,gameClock:event.status.type.detail,lastVerifiedAt:new Date().toISOString()});
+          const margin=Number(a.score)-Number(b.score), covering=margin+spread>0;
+          const moneyline=l.selection.endsWith('— Moneyline');
+          const label=moneyline?(state==='post'?(margin===0?'Final · Tied · Settlement pending':covering?'Final · Won':'Final · Lost'):(margin===0?'Live · Tied':covering?'Live · Leading':'Live · Trailing')):(state==='post'?(covering?'Final · Won':'Final · Lost'):(covering?'Live · Covering':'Live · Not covering'));
+          liveValues.set(l.selection,{scoreText:team+' '+a.score+' – '+opp+' '+b.score,status:label,basketballWon:state==='post'&&covering,gameClock:event.status.type.detail,lastVerifiedAt:new Date().toISOString()});
         }
         render(JSON.parse(snapshot));
       }
