@@ -123,7 +123,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 <script type="application/json" id="dashboard-data">
 {
   "balanceCents": 140081,
-  "balanceNote": "December 19 — both Saturday NFL parlays recorded, each $50 wager plus $1.50 Bet Protect+ fee.",
+  "balanceNote": "December 19 — two-leg touchdown parlay closed as a loss. Both stakes and fees were already deducted.",
   "snapshotDate": "2026-12-19",
   "transactions": [
     {
@@ -341,7 +341,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
     {
       "title": "Saturday NFL — two-leg touchdown parlay (+1649)",
       "date": "2026-12-19",
-      "status": "Active · Bet Protect+",
+      "status": "Settled · Lost (Smith-Njigba finished with one TD)",
       "wagerCents": 5000,
       "feeCents": 150,
       "potentialPayoutCents": 87450,
@@ -350,21 +350,21 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
         {
           "selection": "Jaxon Smith-Njigba — 2+ touchdowns",
           "target": 2,
-          "current": null,
-          "status": "Awaiting ESPN",
-          "gameClock": "5:00 PM ET",
+          "current": 1,
+          "status": "Final · Failed (verified box score)",
+          "gameClock": "Final",
           "odds": "+430"
         },
         {
           "selection": "James Cook — 2+ touchdowns",
           "target": 2,
           "current": null,
-          "status": "Scheduled · awaiting ESPN",
-          "gameClock": "8:20 PM ET",
+          "status": "Not evaluated — ticket already lost",
+          "gameClock": "Scheduled 8:20 PM ET",
           "odds": "+230"
         }
       ],
-      "actualPayoutCents": null
+      "actualPayoutCents": 0
     },
     {
       "title": "Saturday NFL — eight-leg SGP+ (Seahawks–Eagles / Bears–Bills)",
@@ -377,16 +377,16 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
         {
           "selection": "Jaxon Smith-Njigba — Anytime touchdown",
           "target": 1,
-          "current": null,
-          "status": "Scheduled · awaiting ESPN",
-          "gameClock": "5:00 PM ET"
+          "current": 1,
+          "status": "Final · Verified box score",
+          "gameClock": "Final"
         },
         {
           "selection": "Sam Darnold — 200+ passing yards",
           "target": 200,
-          "current": null,
-          "status": "Scheduled · awaiting ESPN",
-          "gameClock": "5:00 PM ET"
+          "current": 221,
+          "status": "Final · Verified box score",
+          "gameClock": "Final"
         },
         {
           "selection": "James Cook — Anytime touchdown",
