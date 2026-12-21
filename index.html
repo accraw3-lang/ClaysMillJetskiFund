@@ -122,10 +122,15 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 </main>
 <script type="application/json" id="dashboard-data">
 {
-  "balanceCents": 134931,
-  "balanceNote": "December 20 — Saturday eight-leg ticket settled as a loss (stake previously deducted); Sunday six-leg SGP+ charged $51.50 including protection.",
+  "balanceCents": 124631,
+  "balanceNote": "December 20 — Sunday six-leg ticket settled as a loss (stake previously deducted); Sunday night five-leg SGP charged $103.00 including protection.",
   "snapshotDate": "2026-12-20",
   "transactions": [
+    {
+      "date": "2026-12-20",
+      "description": "Sunday Night Football — five-leg SGP (+556 boosted) including protection fee",
+      "amountCents": -10300
+    },
     {
       "date": "2026-12-20",
       "description": "Sunday NFL — six-leg SGP+ (+2652) including protection fee",
@@ -344,9 +349,56 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
   ],
   "parlays": [
     {
+      "title": "Sunday Night Football — five-leg SGP (+556 boosted)",
+      "date": "2026-12-20",
+      "status": "Active · Bet Protect+ · 25% Profit Boost",
+      "wagerCents": 10000,
+      "feeCents": 300,
+      "potentialPayoutCents": 65672,
+      "odds": 556,
+      "legs": [
+        {
+          "selection": "Amon-Ra St. Brown — Anytime touchdown",
+          "target": 1,
+          "current": null,
+          "status": "Pregame",
+          "gameClock": "Scheduled 8:20 PM ET"
+        },
+        {
+          "selection": "Jared Goff — 1+ passing touchdowns",
+          "target": 1,
+          "current": null,
+          "status": "Pregame",
+          "gameClock": "Scheduled 8:20 PM ET"
+        },
+        {
+          "selection": "Kirk Cousins — 1+ passing touchdowns",
+          "target": 1,
+          "current": null,
+          "status": "Pregame",
+          "gameClock": "Scheduled 8:20 PM ET"
+        },
+        {
+          "selection": "Amon-Ra St. Brown — Over 75.5 receiving yards",
+          "target": 76,
+          "current": null,
+          "status": "Pregame",
+          "gameClock": "Scheduled 8:20 PM ET"
+        },
+        {
+          "selection": "Justin Jefferson — Over 88.5 receiving yards",
+          "target": 89,
+          "current": null,
+          "status": "Pregame",
+          "gameClock": "Scheduled 8:20 PM ET"
+        }
+      ],
+      "actualPayoutCents": null
+    },
+    {
       "title": "Sunday NFL — six-leg SGP+ (+2652)",
       "date": "2026-12-20",
-      "status": "Active · Bet Protect+",
+      "status": "Settled · Lost",
       "wagerCents": 5000,
       "feeCents": 150,
       "potentialPayoutCents": 137623,
@@ -403,7 +455,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
           "odds": "-270"
         }
       ],
-      "actualPayoutCents": null
+      "actualPayoutCents": 0
     },
     {
       "title": "Saturday NFL — two-leg touchdown parlay (+1649)",
@@ -2478,6 +2530,11 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
   liveLegs.set("Jordan Love — 2+ passing touchdowns", {"game":"MIA-GB","team":"GB","opponent":"MIA","name":"Jordan Love","stat":"passingTouchdowns"});
   liveLegs.set("Bhayshul Tuten — Anytime touchdown", {"game":"JAC-HOU","team":"JAX","opponent":"HOU","name":"Bhayshul Tuten","stat":"anytimeTD"});
   liveLegs.set("Blake Corum — Anytime touchdown", {"game":"DAL-LAR","team":"LA","opponent":"DAL","name":"Blake Corum","stat":"anytimeTD"});
+  liveLegs.set("Amon-Ra St. Brown — Anytime touchdown", {"game":"DET-MIN","name":"Amon-Ra St. Brown","team":"DET","opponent":"MIN","stat":"anytimeTD"});
+  liveLegs.set("Jared Goff — 1+ passing touchdowns", {"game":"DET-MIN","name":"Jared Goff","team":"DET","opponent":"MIN","stat":"passingTouchdowns"});
+  liveLegs.set("Kirk Cousins — 1+ passing touchdowns", {"game":"DET-MIN","name":"Kirk Cousins","team":"MIN","opponent":"DET","stat":"passingTouchdowns"});
+  liveLegs.set("Amon-Ra St. Brown — Over 75.5 receiving yards", {"game":"DET-MIN","name":"Amon-Ra St. Brown","team":"DET","opponent":"MIN","stat":"receivingYards"});
+  liveLegs.set("Justin Jefferson — Over 88.5 receiving yards", {"game":"DET-MIN","name":"Justin Jefferson","team":"MIN","opponent":"DET","stat":"receivingYards"});
   async function checkLive() {
     if (liveCheckInProgress || document.hidden) return;
     liveCheckInProgress = true;
