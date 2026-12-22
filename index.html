@@ -108,10 +108,15 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 </main>
 <script type="application/json" id="dashboard-data">
 {
-  "balanceCents": 124631,
-  "balanceNote": "December 21 — Sunday night ticket settled as a loss; stake previously deducted.",
+  "balanceCents": 114331,
+  "balanceNote": "December 21 — MNF five-leg ticket charged $103 including protection.",
   "snapshotDate": "2026-12-21",
   "transactions": [
+    {
+      "date": "2026-12-21",
+      "description": "Monday Night Football — five-leg SGP (+1217) including protection fee",
+      "amountCents": -10300
+    },
     {
       "date": "2026-12-20",
       "description": "Sunday Night Football — five-leg SGP (+556 boosted) including protection fee",
@@ -334,6 +339,59 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
     }
   ],
   "parlays": [
+    {
+      "title": "Monday Night Football — five-leg SGP (+1217)",
+      "date": "2026-12-21",
+      "status": "Active · Bet Protect+",
+      "wagerCents": 10000,
+      "feeCents": 300,
+      "potentialPayoutCents": 131755,
+      "odds": 1217,
+      "legs": [
+        {
+          "selection": "Travis Kelce — 40+ receiving yards",
+          "target": 40,
+          "current": 6,
+          "status": "Live · FanDuel screenshot",
+          "gameClock": "Q1 — 9:49"
+        },
+        {
+          "selection": "Rhamondre Stevenson — 50+ rushing yards",
+          "target": 50,
+          "current": 10,
+          "status": "Live · FanDuel screenshot",
+          "gameClock": "Q1 — 9:49"
+        },
+        {
+          "selection": "Kansas City Chiefs — Moneyline",
+          "target": null,
+          "current": null,
+          "status": "Live · Trailing",
+          "scoreText": "KC 0 – NE 7",
+          "gameClock": "Q1 — 9:49",
+          "nflSpread": {
+            "team": "KC",
+            "opp": "NE",
+            "spread": 0
+          }
+        },
+        {
+          "selection": "Kenneth Walker III — Anytime touchdown",
+          "target": 1,
+          "current": 0,
+          "status": "Live · FanDuel screenshot",
+          "gameClock": "Q1 — 9:49"
+        },
+        {
+          "selection": "Rhamondre Stevenson — Anytime touchdown",
+          "target": 1,
+          "current": 0,
+          "status": "Live · FanDuel screenshot",
+          "gameClock": "Q1 — 9:49"
+        }
+      ],
+      "actualPayoutCents": null
+    },
     {
       "title": "Sunday Night Football — five-leg SGP (+556 boosted)",
       "date": "2026-12-20",
@@ -2301,7 +2359,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 
   const espnBase = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl';
   const liveInterval = 60 * 1000;
-  const liveDate = '2026-12-20';
+  const liveDate = '2026-12-21';
   const liveStatus = document.getElementById('live-status');
   const liveLegs = new Map([
     ["Game total — Under 37.5 points",{"game":"PIT-JAC","team":"PIT","opponent":"JAC","stat":"totalPoints"}],
@@ -2521,6 +2579,10 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
   liveLegs.set("Kirk Cousins — 1+ passing touchdowns", {"game":"DET-MIN","name":"Kirk Cousins","team":"MIN","opponent":"DET","stat":"passingTouchdowns"});
   liveLegs.set("Amon-Ra St. Brown — Over 75.5 receiving yards", {"game":"DET-MIN","name":"Amon-Ra St. Brown","team":"DET","opponent":"MIN","stat":"receivingYards"});
   liveLegs.set("Justin Jefferson — Over 88.5 receiving yards", {"game":"DET-MIN","name":"Justin Jefferson","team":"MIN","opponent":"DET","stat":"receivingYards"});
+  liveLegs.set("Travis Kelce — 40+ receiving yards", {"game":"NE-KC","name":"Travis Kelce","team":"KC","opponent":"NE","stat":"receivingYards"});
+  liveLegs.set("Rhamondre Stevenson — 50+ rushing yards", {"game":"NE-KC","name":"Rhamondre Stevenson","team":"NE","opponent":"KC","stat":"rushingYards"});
+  liveLegs.set("Kenneth Walker III — Anytime touchdown", {"game":"NE-KC","name":"Kenneth Walker III","team":"KC","opponent":"NE","stat":"anytimeTD"});
+  liveLegs.set("Rhamondre Stevenson — Anytime touchdown", {"game":"NE-KC","name":"Rhamondre Stevenson","team":"NE","opponent":"KC","stat":"anytimeTD"});
   async function checkLive() {
     if (liveCheckInProgress || document.hidden) return;
     liveCheckInProgress = true;
