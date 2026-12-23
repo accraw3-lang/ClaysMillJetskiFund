@@ -48,8 +48,29 @@ progress{display:block;width:100%;margin-top:.4rem;accent-color:#8dc7ff}.muted{c
 <main>
 <header>
 <div><h1>Clays Mill<br>Degenerate Dad’S Jet-ski Fund</h1><p>Seven dads. One mission. One jetski.</p><div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.5rem;text-align:center"><a class="nav-button" href="#board">Meet the Board of Degenerates ↓</a> <a class="nav-button" href="#prospectus" onclick="document.getElementById('prospectus').open=true">Official Investment Prospectus — 2026 ↓</a></div></div>
-<img alt="Jamie riding an inflatable jet ski in a backyard pool" width="1248" height="1248" style="height:auto;max-width:680px;margin-inline:auto;display:block" src="jamieinflatable.PNG">
-<p style="grid-column:1/-1;text-align:center;font-style:italic;font-size:.85rem;margin:.25rem 0 .6rem">The Secretary of Maritime Affairs conducts sea trials on the Fund’s current operating budget.</p>
+<img id="jetski-header-photo" alt="Jamie riding an inflatable jet ski in a backyard pool" width="1248" height="1248" style="height:auto;max-width:680px;margin-inline:auto;display:block" src="jamieinflatable.PNG">
+<p id="jetski-header-caption" style="grid-column:1/-1;text-align:center;font-style:italic;font-size:.85rem;margin:.25rem 0 .6rem">The Secretary of Maritime Affairs conducts sea trials on the Fund’s current operating budget.</p>
+<!-- BEGIN TEMPORARY NOTRE DAME HEADER 20261223 -->
+<script>
+(function(){
+ const expiresAt=Date.parse('2026-12-26T17:27:27.000Z');
+ const photo=document.getElementById('jetski-header-photo');
+ const caption=document.getElementById('jetski-header-caption');
+ function refreshHeaderPhoto(){
+   const temporary=Date.now()<expiresAt;
+   const src=temporary?'notre-dame-72h-20261223.svg':'jamieinflatable.PNG';
+   if(photo.getAttribute('src')!==src)photo.setAttribute('src',src);
+   photo.alt=temporary?'Notre Dame football players in jeweled uniforms':'Jamie riding an inflatable jet ski in a backyard pool';
+   photo.width=temporary?1125:1248;
+   photo.height=temporary?860:1248;
+   caption.hidden=temporary;
+ }
+ refreshHeaderPhoto();
+ setTimeout(refreshHeaderPhoto,Math.max(0,expiresAt-Date.now()));
+ document.addEventListener('visibilitychange',refreshHeaderPhoto);
+})();
+</script>
+<!-- END TEMPORARY NOTRE DAME HEADER 20261223 -->
 <div style="grid-column:1/-1;text-align:center;border:1px solid #80808066;border-radius:.7rem;padding:.8rem"><strong>Days since Adam drank a Svedka:</strong> <strong id="svedka-days" style="font-size:1.6rem;color:#86efac">37</strong></div>
 <div style="grid-column:1/-1;justify-self:center;width:65%;min-width:min(100%,290px);max-width:100%;white-space:nowrap;box-sizing:border-box;text-align:center;border:1px solid #80808066;border-radius:.35rem;padding:.4rem;font-size:clamp(.65rem,2.6vw,.85rem)"><strong>Days since Adam has had a Chilly Milly:</strong> <strong id="chilly-milly-days" style="font-size:1rem;color:#86efac">0</strong></div>
 </header>
