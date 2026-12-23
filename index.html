@@ -134,10 +134,15 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 </main>
 <script type="application/json" id="dashboard-data">
 {
-  "balanceCents": 114331,
-  "balanceNote": "December 21 MNF five-leg ticket settled as a loss; $103 already deducted including protection.",
+  "balanceCents": 109331,
+  "balanceNote": "December 23 NCAA basketball four-leg ticket charged $50; no protection fee shown.",
   "snapshotDate": "2026-12-23",
   "transactions": [
+    {
+      "date": "2026-12-23",
+      "description": "College basketball — four-leg spread parlay (+1175)",
+      "amountCents": -5000
+    },
     {
       "date": "2026-12-21",
       "description": "Monday Night Football — five-leg SGP (+1217) including protection fee",
@@ -365,6 +370,74 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
     }
   ],
   "parlays": [
+    {
+      "title": "College basketball — four-leg spread parlay (+1175)",
+      "date": "2026-12-23",
+      "status": "Active",
+      "wagerCents": 5000,
+      "feeCents": 0,
+      "potentialPayoutCents": 63781,
+      "odds": 1175,
+      "legs": [
+        {
+          "selection": "Oregon State — -2.5",
+          "target": null,
+          "current": null,
+          "odds": "-120",
+          "status": "Scheduled · FanDuel ticket",
+          "gameClock": "6:00 PM ET",
+          "basketball": {
+            "team": "Oregon State",
+            "opp": "Santa Clara",
+            "spread": -2.5
+          },
+          "scoreText": null
+        },
+        {
+          "selection": "Marquette — -7.5",
+          "target": null,
+          "current": null,
+          "odds": "-110",
+          "status": "Scheduled · FanDuel ticket",
+          "gameClock": "6:00 PM ET",
+          "basketball": {
+            "team": "Marquette",
+            "opp": "Butler",
+            "spread": -7.5
+          },
+          "scoreText": null
+        },
+        {
+          "selection": "Dayton — -16.5",
+          "target": null,
+          "current": null,
+          "odds": "-110",
+          "status": "Scheduled · FanDuel ticket",
+          "gameClock": "7:00 PM ET",
+          "basketball": {
+            "team": "Dayton",
+            "opp": "Southeastern Louisiana",
+            "spread": -16.5
+          },
+          "scoreText": null
+        },
+        {
+          "selection": "St. John's — -7.5",
+          "target": null,
+          "current": null,
+          "odds": "-110",
+          "status": "Scheduled · FanDuel ticket",
+          "gameClock": "8:00 PM ET",
+          "basketball": {
+            "team": "St. John's",
+            "opp": "Seton Hall",
+            "spread": -7.5
+          },
+          "scoreText": null
+        }
+      ],
+      "actualPayoutCents": null
+    },
     {
       "title": "Monday Night Football — five-leg SGP (+1217)",
       "date": "2026-12-21",
@@ -2385,7 +2458,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 
   const espnBase = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl';
   const liveInterval = 60 * 1000;
-  const liveDate = '2026-12-21';
+  const liveDate = '2026-12-23';
   const liveStatus = document.getElementById('live-status');
   const liveLegs = new Map([
     ["Game total — Under 37.5 points",{"game":"PIT-JAC","team":"PIT","opponent":"JAC","stat":"totalPoints"}],
@@ -2648,7 +2721,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
         const board=await response.json();
         if(snapshot!==currentSnapshot)return;
         const norm=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');
-        const aliases={'Eastern Kentucky':['eku','easternkentucky','easternkentuckycolonels'],'East Carolina':['ecu','eastcarolina','eastcarolinapirates'],'Grand Canyon':['gcu','grandcanyon','grandcanyonlopes'],'LSU':['lsu','louisianastate','lsutigers'],'Connecticut':['uconn','connecticut','uconnhuskies'],'UMKC':['umkc','kansascity','missourikansascity','kansascityroos'],'SE Missouri State':['semo','southeastmissouristate','semissouristate','southeastmissouristateredhawks'],'East Tennessee State':['etsu','easttennesseestate','easttennesseest'],'South Dakota State':['sdst','southdakotastate','southdakotast'],'Miami':['miami','miamifl','miamihurricanes']}; const match=(c,name)=>[c.team?.location,c.team?.shortDisplayName,c.team?.displayName,c.team?.abbreviation].some(v=>(aliases[name]||[]).includes(norm(v))) || [c.team?.location,c.team?.shortDisplayName,c.team?.displayName,c.team?.abbreviation].some(v=>norm(v)===norm(name)) || (name==='Arkansas-Pine Bluff'&&['arkansaspinebluff','uapb','arpb','pinebluff'].some(n=>[c.team?.location,c.team?.shortDisplayName,c.team?.abbreviation].some(v=>norm(v)===n))) || (name==='CSU Northridge'&&['calstatenorthridge','csun','northridge'].some(n=>[c.team?.location,c.team?.shortDisplayName,c.team?.abbreviation].some(v=>norm(v)===n))) || (name==='USC'&&norm(c.team?.location)==='southerncalifornia');
+        const aliases={'Oregon State':['oregonstate','oregonst','orst','osu','oregonstatebeavers'],'Santa Clara':['santaclara','scu','santaclarabroncos'],'Marquette':['marquette','marq','marquettegoldeneagles'],'Butler':['butler','but','butlerbulldogs'],'Dayton':['dayton','day','daytonflyers'],'Southeastern Louisiana':['southeasternlouisiana','selouisiana','sela','slu','se louisiana','southeasternlouisianalions','selouisianalions'],"St. John's":['stjohns','stjohnsny','sju','stjohnsredstorm'],'Seton Hall':['setonhall','hall','setonhallpirates'],'Eastern Kentucky':['eku','easternkentucky','easternkentuckycolonels'],'East Carolina':['ecu','eastcarolina','eastcarolinapirates'],'Grand Canyon':['gcu','grandcanyon','grandcanyonlopes'],'LSU':['lsu','louisianastate','lsutigers'],'Connecticut':['uconn','connecticut','uconnhuskies'],'UMKC':['umkc','kansascity','missourikansascity','kansascityroos'],'SE Missouri State':['semo','southeastmissouristate','semissouristate','southeastmissouristateredhawks'],'East Tennessee State':['etsu','easttennesseestate','easttennesseest'],'South Dakota State':['sdst','southdakotastate','southdakotast'],'Miami':['miami','miamifl','miamihurricanes']}; const match=(c,name)=>[c.team?.location,c.team?.shortDisplayName,c.team?.displayName,c.team?.abbreviation].some(v=>(aliases[name]||[]).includes(norm(v))) || [c.team?.location,c.team?.shortDisplayName,c.team?.displayName,c.team?.abbreviation].some(v=>norm(v)===norm(name)) || (name==='Arkansas-Pine Bluff'&&['arkansaspinebluff','uapb','arpb','pinebluff'].some(n=>[c.team?.location,c.team?.shortDisplayName,c.team?.abbreviation].some(v=>norm(v)===n))) || (name==='CSU Northridge'&&['calstatenorthridge','csun','northridge'].some(n=>[c.team?.location,c.team?.shortDisplayName,c.team?.abbreviation].some(v=>norm(v)===n))) || (name==='USC'&&norm(c.team?.location)==='southerncalifornia');
         let updated=0;
         for(const l of basketballLegs){
           const {team,opp,spread,total}=l.basketball;
