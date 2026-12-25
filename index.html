@@ -134,10 +134,20 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 </main>
 <script type="application/json" id="dashboard-data">
 {
-  "balanceCents": 109331,
-  "balanceNote": "December 23 NCAA basketball four-leg ticket charged $50; no protection fee shown.",
-  "snapshotDate": "2026-12-23",
+  "balanceCents": 101091,
+  "balanceNote": "December 25 — two Christmas NFL tickets charged $82.40 including protection.",
+  "snapshotDate": "2026-12-25",
   "transactions": [
+    {
+      "date": "2026-12-25",
+      "description": "Christmas NFL — nine-leg SGP+ (approx. +1442), including protection",
+      "amountCents": -5150
+    },
+    {
+      "date": "2026-12-25",
+      "description": "Christmas NFL — four-leg touchdown SGP+ (+1450), including protection",
+      "amountCents": -3090
+    },
     {
       "date": "2026-12-23",
       "description": "College basketball — four-leg spread parlay (+1175)",
@@ -370,6 +380,141 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
     }
   ],
   "parlays": [
+    {
+      "title": "Christmas NFL — nine-leg SGP+ (approx. +1442)",
+      "date": "2026-12-25",
+      "status": "Active · Bet Protect+",
+      "wagerCents": 5000,
+      "feeCents": 150,
+      "potentialPayoutCents": 77091,
+      "odds": 1442,
+      "legs": [
+        {
+          "selection": "Chicago Bears — Moneyline",
+          "target": null,
+          "current": null,
+          "status": "Awaiting verified ESPN score",
+          "gameClock": "1:00 PM ET",
+          "nflSpread": {
+            "team": "CHI",
+            "opp": "GB",
+            "spread": 0
+          },
+          "scoreText": null
+        },
+        {
+          "selection": "Jordan Love — 1+ passing touchdowns",
+          "target": 1,
+          "current": null,
+          "status": "Awaiting verified ESPN statistics",
+          "gameClock": "1:00 PM ET"
+        },
+        {
+          "selection": "Caleb Williams — 1+ passing touchdowns",
+          "target": 1,
+          "current": null,
+          "status": "Awaiting verified ESPN statistics",
+          "gameClock": "1:00 PM ET"
+        },
+        {
+          "selection": "Buffalo Bills — Moneyline",
+          "target": null,
+          "current": null,
+          "status": "Awaiting verified ESPN score",
+          "gameClock": "4:30 PM ET",
+          "nflSpread": {
+            "team": "BUF",
+            "opp": "DEN",
+            "spread": 0
+          },
+          "scoreText": null
+        },
+        {
+          "selection": "Bo Nix — 1+ passing touchdowns",
+          "target": 1,
+          "current": null,
+          "status": "Awaiting verified ESPN statistics",
+          "gameClock": "4:30 PM ET"
+        },
+        {
+          "selection": "Josh Allen — 1+ passing touchdowns",
+          "target": 1,
+          "current": null,
+          "status": "Awaiting verified ESPN statistics",
+          "gameClock": "4:30 PM ET"
+        },
+        {
+          "selection": "Los Angeles Rams — Moneyline",
+          "target": null,
+          "current": null,
+          "status": "Awaiting verified ESPN score",
+          "gameClock": "8:15 PM ET",
+          "nflSpread": {
+            "team": "LA",
+            "opp": "SEA",
+            "spread": 0
+          },
+          "scoreText": null
+        },
+        {
+          "selection": "Sam Darnold — 1+ passing touchdowns",
+          "target": 1,
+          "current": null,
+          "status": "Awaiting verified ESPN statistics",
+          "gameClock": "8:15 PM ET"
+        },
+        {
+          "selection": "Matthew Stafford — 1+ passing touchdowns",
+          "target": 1,
+          "current": null,
+          "status": "Awaiting verified ESPN statistics",
+          "gameClock": "8:15 PM ET"
+        }
+      ],
+      "actualPayoutCents": null
+    },
+    {
+      "title": "Christmas NFL — four-leg touchdown SGP+ (+1450)",
+      "date": "2026-12-25",
+      "status": "Active · Bet Protect+",
+      "wagerCents": 3000,
+      "feeCents": 90,
+      "potentialPayoutCents": 46522,
+      "odds": 1450,
+      "legs": [
+        {
+          "selection": "Kyle Monangai — Anytime touchdown",
+          "target": 1,
+          "current": null,
+          "status": "Awaiting verified ESPN statistics",
+          "gameClock": "1:00 PM ET",
+          "odds": "+115"
+        },
+        {
+          "selection": "James Cook — Anytime touchdown",
+          "target": 1,
+          "current": null,
+          "status": "Awaiting verified ESPN statistics",
+          "gameClock": "4:30 PM ET",
+          "odds": "-170"
+        },
+        {
+          "selection": "Jaxon Smith-Njigba — Anytime touchdown",
+          "target": 1,
+          "current": null,
+          "status": "Awaiting verified ESPN statistics",
+          "gameClock": "8:15 PM ET"
+        },
+        {
+          "selection": "Blake Corum — Anytime touchdown",
+          "target": 1,
+          "current": null,
+          "status": "Awaiting verified ESPN statistics",
+          "gameClock": "8:15 PM ET"
+        }
+      ],
+      "actualPayoutCents": null
+    },
     {
       "title": "College basketball — four-leg spread parlay (+1175)",
       "date": "2026-12-23",
@@ -2458,7 +2603,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 
   const espnBase = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl';
   const liveInterval = 60 * 1000;
-  const liveDate = '2026-12-23';
+  const liveDate = '2026-12-25';
   const liveStatus = document.getElementById('live-status');
   const liveLegs = new Map([
     ["Game total — Under 37.5 points",{"game":"PIT-JAC","team":"PIT","opponent":"JAC","stat":"totalPoints"}],
@@ -2682,6 +2827,16 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
   liveLegs.set("Rhamondre Stevenson — 50+ rushing yards", {"game":"NE-KC","name":"Rhamondre Stevenson","team":"NE","opponent":"KC","stat":"rushingYards"});
   liveLegs.set("Kenneth Walker III — Anytime touchdown", {"game":"NE-KC","name":"Kenneth Walker III","team":"KC","opponent":"NE","stat":"anytimeTD"});
   liveLegs.set("Rhamondre Stevenson — Anytime touchdown", {"game":"NE-KC","name":"Rhamondre Stevenson","team":"NE","opponent":"KC","stat":"anytimeTD"});
+  liveLegs.set("Jordan Love — 1+ passing touchdowns", {"game":"GB-CHI","name":"Jordan Love","team":"GB","opponent":"CHI","stat":"passingTouchdowns"});
+  liveLegs.set("Caleb Williams — 1+ passing touchdowns", {"game":"CHI-GB","name":"Caleb Williams","team":"CHI","opponent":"GB","stat":"passingTouchdowns"});
+  liveLegs.set("Bo Nix — 1+ passing touchdowns", {"game":"DEN-BUF","name":"Bo Nix","team":"DEN","opponent":"BUF","stat":"passingTouchdowns"});
+  liveLegs.set("Josh Allen — 1+ passing touchdowns", {"game":"BUF-DEN","name":"Josh Allen","team":"BUF","opponent":"DEN","stat":"passingTouchdowns"});
+  liveLegs.set("Sam Darnold — 1+ passing touchdowns", {"game":"SEA-LA","name":"Sam Darnold","team":"SEA","opponent":"LA","stat":"passingTouchdowns"});
+  liveLegs.set("Matthew Stafford — 1+ passing touchdowns", {"game":"LA-SEA","name":"Matthew Stafford","team":"LA","opponent":"SEA","stat":"passingTouchdowns"});
+  liveLegs.set("Kyle Monangai — Anytime touchdown", {"game":"CHI-GB","name":"Kyle Monangai","team":"CHI","opponent":"GB","stat":"anytimeTD"});
+  liveLegs.set("James Cook — Anytime touchdown", {"game":"BUF-DEN","name":"James Cook","team":"BUF","opponent":"DEN","stat":"anytimeTD"});
+  liveLegs.set("Jaxon Smith-Njigba — Anytime touchdown", {"game":"SEA-LA","name":"Jaxon Smith-Njigba","team":"SEA","opponent":"LA","stat":"anytimeTD"});
+  liveLegs.set("Blake Corum — Anytime touchdown", {"game":"LA-SEA","name":"Blake Corum","team":"LA","opponent":"SEA","stat":"anytimeTD"});
   async function checkLive() {
     if (liveCheckInProgress || document.hidden) return;
     liveCheckInProgress = true;
@@ -2742,9 +2897,10 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
         if(snapshot!==currentSnapshot)return;
         for(const l of spreadLegs){
           const {team,opp,spread}=l.nflSpread;
-          const event=board.events?.find(e=>{const cs=e.competitions?.[0]?.competitors||[];return cs.some(x=>x.team?.abbreviation===team)&&cs.some(x=>x.team?.abbreviation===opp);});
+          const normalizeTeam=x=>x==='LAR'?'LA':x==='JAX'?'JAC':x;
+          const event=board.events?.find(e=>{const cs=e.competitions?.[0]?.competitors||[];return cs.some(x=>normalizeTeam(x.team?.abbreviation)===normalizeTeam(team))&&cs.some(x=>normalizeTeam(x.team?.abbreviation)===normalizeTeam(opp));});
           if(!event)continue;
-          const cs=event.competitions[0].competitors,a=cs.find(x=>x.team?.abbreviation===team),b=cs.find(x=>x.team?.abbreviation===opp),state=event.status?.type?.state;
+          const cs=event.competitions[0].competitors,a=cs.find(x=>normalizeTeam(x.team?.abbreviation)===normalizeTeam(team)),b=cs.find(x=>normalizeTeam(x.team?.abbreviation)===normalizeTeam(opp)),state=event.status?.type?.state;
           if(!['in','post'].includes(state)||!/^\d+$/.test(String(a.score))||!/^\d+$/.test(String(b.score)))continue;
           const margin=Number(a.score)-Number(b.score), covering=margin+spread>0;
           const moneyline=l.selection.endsWith('— Moneyline');
