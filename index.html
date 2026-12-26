@@ -114,10 +114,15 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 </main>
 <script type="application/json" id="dashboard-data">
 {
-  "balanceCents": 101091,
-  "balanceNote": "December 25 — both Christmas NFL parlays settled as losses; $82.40 including protection already deducted.",
+  "balanceCents": 90791,
+  "balanceNote": "December 26 — Saturday NFL eight-leg ticket charged $103 including protection.",
   "snapshotDate": "2026-12-25",
   "transactions": [
+    {
+      "date": "2026-12-26",
+      "description": "Saturday NFL — eight-leg SGP+ including protection fee",
+      "amountCents": -10300
+    },
     {
       "date": "2026-12-25",
       "description": "Christmas NFL — nine-leg SGP+ (approx. +1442), including protection",
@@ -360,6 +365,86 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
     }
   ],
   "parlays": [
+    {
+      "title": "Saturday NFL — eight-leg SGP+ (approx. +710)",
+      "date": "2026-12-26",
+      "status": "Active · Bet Protect+",
+      "wagerCents": 10000,
+      "feeCents": 300,
+      "potentialPayoutCents": 80995,
+      "odds": 710,
+      "legs": [
+        {
+          "selection": "Jonathan Taylor — Anytime touchdown",
+          "target": 1,
+          "current": null,
+          "status": "Pregame",
+          "gameClock": "Scheduled 4:30 PM ET"
+        },
+        {
+          "selection": "Tee Higgins — Anytime touchdown",
+          "target": 1,
+          "current": null,
+          "status": "Pregame",
+          "gameClock": "Scheduled 4:30 PM ET"
+        },
+        {
+          "selection": "Cincinnati Bengals — Moneyline",
+          "target": null,
+          "current": null,
+          "status": "Pregame",
+          "gameClock": "Scheduled 4:30 PM ET",
+          "nflSpread": {
+            "team": "CIN",
+            "opp": "IND",
+            "spread": 0
+          },
+          "scoreText": null
+        },
+        {
+          "selection": "Joe Burrow — 225+ passing yards",
+          "target": 225,
+          "current": null,
+          "status": "Pregame",
+          "gameClock": "Scheduled 4:30 PM ET"
+        },
+        {
+          "selection": "Joe Burrow — 2+ passing touchdowns",
+          "target": 2,
+          "current": null,
+          "status": "Pregame",
+          "gameClock": "Scheduled 4:30 PM ET"
+        },
+        {
+          "selection": "Minnesota Vikings — Moneyline",
+          "target": null,
+          "current": null,
+          "status": "Pregame",
+          "gameClock": "Scheduled 8:00 PM ET",
+          "nflSpread": {
+            "team": "MIN",
+            "opp": "WAS",
+            "spread": 0
+          },
+          "scoreText": null
+        },
+        {
+          "selection": "Kirk Cousins — 200+ passing yards",
+          "target": 200,
+          "current": null,
+          "status": "Pregame",
+          "gameClock": "Scheduled 8:00 PM ET"
+        },
+        {
+          "selection": "Justin Jefferson — 50+ receiving yards",
+          "target": 50,
+          "current": null,
+          "status": "Pregame",
+          "gameClock": "Scheduled 8:00 PM ET"
+        }
+      ],
+      "actualPayoutCents": null
+    },
     {
       "title": "Christmas NFL — nine-leg SGP+ (approx. +1442)",
       "date": "2026-12-25",
@@ -2587,7 +2672,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 
   const espnBase = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl';
   const liveInterval = 60 * 1000;
-  const liveDate = '2026-12-25';
+  const liveDate = '2026-12-26';
   const liveStatus = document.getElementById('live-status');
   const liveLegs = new Map([
     ["Game total — Under 37.5 points",{"game":"PIT-JAC","team":"PIT","opponent":"JAC","stat":"totalPoints"}],
@@ -2821,6 +2906,12 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
   liveLegs.set("James Cook — Anytime touchdown", {"game":"BUF-DEN","name":"James Cook","team":"BUF","opponent":"DEN","stat":"anytimeTD"});
   liveLegs.set("Jaxon Smith-Njigba — Anytime touchdown", {"game":"SEA-LA","name":"Jaxon Smith-Njigba","team":"SEA","opponent":"LA","stat":"anytimeTD"});
   liveLegs.set("Blake Corum — Anytime touchdown", {"game":"LA-SEA","name":"Blake Corum","team":"LA","opponent":"SEA","stat":"anytimeTD"});
+  liveLegs.set("Jonathan Taylor — Anytime touchdown", {"game":"IND-CIN","name":"Jonathan Taylor","team":"IND","opponent":"CIN","stat":"anytimeTD"});
+  liveLegs.set("Tee Higgins — Anytime touchdown", {"game":"CIN-IND","name":"Tee Higgins","team":"CIN","opponent":"IND","stat":"anytimeTD"});
+  liveLegs.set("Joe Burrow — 225+ passing yards", {"game":"CIN-IND","name":"Joe Burrow","team":"CIN","opponent":"IND","stat":"passingYards"});
+  liveLegs.set("Joe Burrow — 2+ passing touchdowns", {"game":"CIN-IND","name":"Joe Burrow","team":"CIN","opponent":"IND","stat":"passingTouchdowns"});
+  liveLegs.set("Kirk Cousins — 200+ passing yards", {"game":"MIN-WAS","name":"Kirk Cousins","team":"MIN","opponent":"WAS","stat":"passingYards"});
+  liveLegs.set("Justin Jefferson — 50+ receiving yards", {"game":"MIN-WAS","name":"Justin Jefferson","team":"MIN","opponent":"WAS","stat":"receivingYards"});
   async function checkLive() {
     if (liveCheckInProgress || document.hidden) return;
     liveCheckInProgress = true;
