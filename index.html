@@ -114,10 +114,15 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 </main>
 <script type="application/json" id="dashboard-data">
 {
-  "balanceCents": 90791,
-  "balanceNote": "December 26 — Saturday NFL eight-leg ticket charged $103 including protection.",
+  "balanceCents": 85641,
+  "balanceNote": "December 27 — Sunday NFL five-leg ticket charged $51.50 including protection.",
   "snapshotDate": "2026-12-25",
   "transactions": [
+    {
+      "date": "2026-12-27",
+      "description": "Sunday NFL — five-leg SGP+ including protection fee",
+      "amountCents": -5150
+    },
     {
       "date": "2026-12-26",
       "description": "Saturday NFL — eight-leg SGP+ including protection fee",
@@ -365,6 +370,53 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
     }
   ],
   "parlays": [
+    {
+      "title": "Sunday NFL — five-leg SGP+ (approx. +1035)",
+      "date": "2026-12-27",
+      "status": "Active · Bet Protect+",
+      "wagerCents": 5000,
+      "feeCents": 150,
+      "potentialPayoutCents": 56725,
+      "odds": 1035,
+      "legs": [
+        {
+          "selection": "Chuba Hubbard — Anytime touchdown",
+          "target": 1,
+          "current": null,
+          "status": "Live · awaiting verified box score",
+          "gameClock": "Scheduled 1:00 PM ET"
+        },
+        {
+          "selection": "Chuba Hubbard — 60+ rushing yards",
+          "target": 60,
+          "current": 5,
+          "status": "Live · awaiting verified box score",
+          "gameClock": "Q1 — 13:18 (FOX play-by-play)"
+        },
+        {
+          "selection": "Bryce Young — 2+ passing touchdowns",
+          "target": 2,
+          "current": null,
+          "status": "Live · awaiting verified box score",
+          "gameClock": "Scheduled 1:00 PM ET"
+        },
+        {
+          "selection": "Derrick Henry — Anytime touchdown",
+          "target": 1,
+          "current": null,
+          "status": "Live · awaiting verified box score",
+          "gameClock": "Scheduled 1:00 PM ET"
+        },
+        {
+          "selection": "Justin Herbert — 2+ passing touchdowns",
+          "target": 2,
+          "current": null,
+          "status": "Live · awaiting verified box score",
+          "gameClock": "Scheduled 1:00 PM ET"
+        }
+      ],
+      "actualPayoutCents": null
+    },
     {
       "title": "Saturday NFL — eight-leg SGP+ (approx. +710)",
       "date": "2026-12-26",
@@ -2680,7 +2732,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 
   const espnBase = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl';
   const liveInterval = 60 * 1000;
-  const liveDate = '2026-12-26';
+  const liveDate = '2026-12-27';
   const liveStatus = document.getElementById('live-status');
   const liveLegs = new Map([
     ["Game total — Under 37.5 points",{"game":"PIT-JAC","team":"PIT","opponent":"JAC","stat":"totalPoints"}],
@@ -2920,6 +2972,11 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
   liveLegs.set("Joe Burrow — 2+ passing touchdowns", {"game":"CIN-IND","name":"Joe Burrow","team":"CIN","opponent":"IND","stat":"passingTouchdowns"});
   liveLegs.set("Kirk Cousins — 200+ passing yards", {"game":"MIN-WAS","name":"Kirk Cousins","team":"MIN","opponent":"WAS","stat":"passingYards"});
   liveLegs.set("Justin Jefferson — 50+ receiving yards", {"game":"MIN-WAS","name":"Justin Jefferson","team":"MIN","opponent":"WAS","stat":"receivingYards"});
+  liveLegs.set("Chuba Hubbard — Anytime touchdown", {"game":"CAR-PIT","name":"Chuba Hubbard","team":"CAR","opponent":"PIT","stat":"anytimeTD"});
+  liveLegs.set("Chuba Hubbard — 60+ rushing yards", {"game":"CAR-PIT","name":"Chuba Hubbard","team":"CAR","opponent":"PIT","stat":"rushingYards"});
+  liveLegs.set("Bryce Young — 2+ passing touchdowns", {"game":"CAR-PIT","name":"Bryce Young","team":"CAR","opponent":"PIT","stat":"passingTouchdowns"});
+  liveLegs.set("Derrick Henry — Anytime touchdown", {"game":"BAL-CLE","name":"Derrick Henry","team":"BAL","opponent":"CLE","stat":"anytimeTD"});
+  liveLegs.set("Justin Herbert — 2+ passing touchdowns", {"game":"LAC-MIA","name":"Justin Herbert","team":"LAC","opponent":"MIA","stat":"passingTouchdowns"});
   async function checkLive() {
     if (liveCheckInProgress || document.hidden) return;
     liveCheckInProgress = true;
