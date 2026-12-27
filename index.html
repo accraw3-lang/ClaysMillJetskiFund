@@ -114,10 +114,15 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 </main>
 <script type="application/json" id="dashboard-data">
 {
-  "balanceCents": 85641,
-  "balanceNote": "December 27 — Sunday NFL five-leg ticket charged $51.50 including protection.",
+  "balanceCents": 80491,
+  "balanceNote": "December 27 — early ticket closed as loss per user instruction; afternoon ticket charged $51.50 including protection.",
   "snapshotDate": "2026-12-25",
   "transactions": [
+    {
+      "date": "2026-12-27",
+      "description": "Sunday afternoon NFL — seven-leg SGP+ including protection fee",
+      "amountCents": -5150
+    },
     {
       "date": "2026-12-27",
       "description": "Sunday NFL — five-leg SGP+ including protection fee",
@@ -371,9 +376,82 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
   ],
   "parlays": [
     {
-      "title": "Sunday NFL — five-leg SGP+ (approx. +1035)",
+      "title": "Sunday afternoon NFL — seven-leg SGP+ (approx. +1921)",
       "date": "2026-12-27",
       "status": "Active · Bet Protect+",
+      "wagerCents": 5000,
+      "feeCents": 150,
+      "potentialPayoutCents": 101060,
+      "odds": 1921,
+      "legs": [
+        {
+          "selection": "Tony Pollard — Anytime touchdown",
+          "target": 1,
+          "current": null,
+          "status": "Pregame",
+          "gameClock": "Scheduled 4:05 PM ET"
+        },
+        {
+          "selection": "Ashton Jeanty — Anytime touchdown",
+          "target": 1,
+          "current": null,
+          "status": "Pregame",
+          "gameClock": "Scheduled 4:05 PM ET"
+        },
+        {
+          "selection": "Las Vegas Raiders — Spread -2.5",
+          "target": null,
+          "current": null,
+          "status": "Pregame",
+          "gameClock": "Scheduled 4:05 PM ET",
+          "nflSpread": {
+            "team": "LV",
+            "opp": "TEN",
+            "spread": -2.5
+          },
+          "scoreText": null
+        },
+        {
+          "selection": "Fernando Mendoza — 175+ passing yards",
+          "target": 175,
+          "current": null,
+          "status": "Pregame",
+          "gameClock": "Scheduled 4:05 PM ET"
+        },
+        {
+          "selection": "Cam Ward — 175+ passing yards",
+          "target": 175,
+          "current": null,
+          "status": "Pregame",
+          "gameClock": "Scheduled 4:05 PM ET"
+        },
+        {
+          "selection": "George Kittle — Anytime touchdown",
+          "target": 1,
+          "current": null,
+          "status": "Pregame",
+          "gameClock": "Scheduled 4:25 PM ET"
+        },
+        {
+          "selection": "San Francisco 49ers — Moneyline",
+          "target": null,
+          "current": null,
+          "status": "Pregame",
+          "gameClock": "Scheduled 4:25 PM ET",
+          "nflSpread": {
+            "team": "SF",
+            "opp": "KC",
+            "spread": 0
+          },
+          "scoreText": null
+        }
+      ],
+      "actualPayoutCents": null
+    },
+    {
+      "title": "Sunday NFL — five-leg SGP+ (approx. +1035)",
+      "date": "2026-12-27",
+      "status": "Settled · Lost",
       "wagerCents": 5000,
       "feeCents": 150,
       "potentialPayoutCents": 56725,
@@ -420,7 +498,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
           "lastVerifiedAt": "2026-12-27 3:56 PM ET · Score Chronicle Week 16 box score"
         }
       ],
-      "actualPayoutCents": null
+      "actualPayoutCents": 0
     },
     {
       "title": "Saturday NFL — eight-leg SGP+ (approx. +710)",
@@ -2982,6 +3060,11 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
   liveLegs.set("Bryce Young — 2+ passing touchdowns", {"game":"CAR-PIT","name":"Bryce Young","team":"CAR","opponent":"PIT","stat":"passingTouchdowns"});
   liveLegs.set("Derrick Henry — Anytime touchdown", {"game":"BAL-CLE","name":"Derrick Henry","team":"BAL","opponent":"CLE","stat":"anytimeTD"});
   liveLegs.set("Justin Herbert — 2+ passing touchdowns", {"game":"LAC-MIA","name":"Justin Herbert","team":"LAC","opponent":"MIA","stat":"passingTouchdowns"});
+  liveLegs.set("Tony Pollard — Anytime touchdown", {"game":"TEN-LV","name":"Tony Pollard","team":"TEN","opponent":"LV","stat":"anytimeTD"});
+  liveLegs.set("Ashton Jeanty — Anytime touchdown", {"game":"LV-TEN","name":"Ashton Jeanty","team":"LV","opponent":"TEN","stat":"anytimeTD"});
+  liveLegs.set("Fernando Mendoza — 175+ passing yards", {"game":"LV-TEN","name":"Fernando Mendoza","team":"LV","opponent":"TEN","stat":"passingYards"});
+  liveLegs.set("Cam Ward — 175+ passing yards", {"game":"TEN-LV","name":"Cam Ward","team":"TEN","opponent":"LV","stat":"passingYards"});
+  liveLegs.set("George Kittle — Anytime touchdown", {"game":"SF-KC","name":"George Kittle","team":"SF","opponent":"KC","stat":"anytimeTD"});
   async function checkLive() {
     if (liveCheckInProgress || document.hidden) return;
     liveCheckInProgress = true;
