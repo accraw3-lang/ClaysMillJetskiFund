@@ -114,10 +114,15 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 </main>
 <script type="application/json" id="dashboard-data">
 {
-  "balanceCents": 80491,
-  "balanceNote": "December 27 — early ticket closed as loss per user instruction; afternoon ticket charged $51.50 including protection.",
+  "balanceCents": 75341,
+  "balanceNote": "December 28 — Monday Night Football ticket charged $51.50 including protection.",
   "snapshotDate": "2026-12-25",
   "transactions": [
+    {
+      "date": "2026-12-28",
+      "description": "Monday Night Football — six-leg SGP including protection fee",
+      "amountCents": -5150
+    },
     {
       "date": "2026-12-27",
       "description": "Sunday afternoon NFL — seven-leg SGP+ including protection fee",
@@ -376,9 +381,70 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
   ],
   "parlays": [
     {
+      "title": "Monday Night Football — six-leg SGP (+2621 boosted)",
+      "date": "2026-12-28",
+      "status": "Active · Bet Protect+ · 50% profit boost",
+      "wagerCents": 5000,
+      "feeCents": 150,
+      "potentialPayoutCents": 136087,
+      "odds": 2621,
+      "legs": [
+        {
+          "selection": "Jahmyr Gibbs — Anytime touchdown",
+          "target": 1,
+          "current": null,
+          "status": "Pregame",
+          "gameClock": "Scheduled 8:15 PM ET"
+        },
+        {
+          "selection": "Cam Skattebo — Anytime touchdown",
+          "target": 1,
+          "current": null,
+          "status": "Pregame",
+          "gameClock": "Scheduled 8:15 PM ET"
+        },
+        {
+          "selection": "New York Giants — Spread +7.0",
+          "target": null,
+          "current": null,
+          "status": "Pregame",
+          "gameClock": "Scheduled 8:15 PM ET",
+          "nflSpread": {
+            "team": "NYG",
+            "opp": "DET",
+            "spread": 7
+          },
+          "scoreText": null
+        },
+        {
+          "selection": "Jared Goff — Over 2.5 passing touchdowns",
+          "target": 3,
+          "current": null,
+          "status": "Pregame",
+          "gameClock": "Scheduled 8:15 PM ET"
+        },
+        {
+          "selection": "Jahmyr Gibbs — Under 103.5 rushing yards",
+          "target": 103.5,
+          "current": null,
+          "status": "Pregame",
+          "gameClock": "Scheduled 8:15 PM ET",
+          "under": true
+        },
+        {
+          "selection": "Game total — Over 50.5 points",
+          "target": 51,
+          "current": null,
+          "status": "Pregame",
+          "gameClock": "Scheduled 8:15 PM ET"
+        }
+      ],
+      "actualPayoutCents": null
+    },
+    {
       "title": "Sunday afternoon NFL — seven-leg SGP+ (approx. +1921)",
       "date": "2026-12-27",
-      "status": "Active · Bet Protect+",
+      "status": "Settled · Lost",
       "wagerCents": 5000,
       "feeCents": 150,
       "potentialPayoutCents": 101060,
@@ -453,7 +519,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
           "lastVerifiedAt": "2026-12-27 8:02 PM ET · Score Chronicle Week 16 final box scores / NFL gamebooks"
         }
       ],
-      "actualPayoutCents": null
+      "actualPayoutCents": 0
     },
     {
       "title": "Sunday NFL — five-leg SGP+ (approx. +1035)",
@@ -2822,7 +2888,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 
   const espnBase = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl';
   const liveInterval = 60 * 1000;
-  const liveDate = '2026-12-27';
+  const liveDate = '2026-12-28';
   const liveStatus = document.getElementById('live-status');
   const liveLegs = new Map([
     ["Game total — Under 37.5 points",{"game":"PIT-JAC","team":"PIT","opponent":"JAC","stat":"totalPoints"}],
@@ -3072,6 +3138,11 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
   liveLegs.set("Fernando Mendoza — 175+ passing yards", {"game":"LV-TEN","name":"Fernando Mendoza","team":"LV","opponent":"TEN","stat":"passingYards"});
   liveLegs.set("Cam Ward — 175+ passing yards", {"game":"TEN-LV","name":"Cam Ward","team":"TEN","opponent":"LV","stat":"passingYards"});
   liveLegs.set("George Kittle — Anytime touchdown", {"game":"SF-KC","name":"George Kittle","team":"SF","opponent":"KC","stat":"anytimeTD"});
+  liveLegs.set("Jahmyr Gibbs — Anytime touchdown", {"game":"DET-NYG","name":"Jahmyr Gibbs","team":"DET","opponent":"NYG","stat":"anytimeTD"});
+  liveLegs.set("Cam Skattebo — Anytime touchdown", {"game":"NYG-DET","name":"Cam Skattebo","team":"NYG","opponent":"DET","stat":"anytimeTD"});
+  liveLegs.set("Jared Goff — Over 2.5 passing touchdowns", {"game":"DET-NYG","name":"Jared Goff","team":"DET","opponent":"NYG","stat":"passingTouchdowns"});
+  liveLegs.set("Jahmyr Gibbs — Under 103.5 rushing yards", {"game":"DET-NYG","name":"Jahmyr Gibbs","team":"DET","opponent":"NYG","stat":"rushingYards"});
+  liveLegs.set("Game total — Over 50.5 points", {"game":"DET-NYG","name":null,"team":"DET","opponent":"NYG","stat":"totalPoints"});
   async function checkLive() {
     if (liveCheckInProgress || document.hidden) return;
     liveCheckInProgress = true;
@@ -3139,7 +3210,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
           if(!['in','post'].includes(state)||!/^\d+$/.test(String(a.score))||!/^\d+$/.test(String(b.score)))continue;
           const margin=Number(a.score)-Number(b.score), covering=margin+spread>0;
           const moneyline=l.selection.endsWith('— Moneyline');
-          const label=moneyline?(state==='post'?(margin===0?'Final · Tied · Settlement pending':covering?'Final · Won':'Final · Lost'):(margin===0?'Live · Tied':covering?'Live · Leading':'Live · Trailing')):(state==='post'?(covering?'Final · Won':'Final · Lost'):(covering?'Live · Covering':'Live · Not covering'));
+          const label=moneyline?(state==='post'?(margin===0?'Final · Tied · Settlement pending':covering?'Final · Won':'Final · Lost'):(margin===0?'Live · Tied':covering?'Live · Leading':'Live · Trailing')):(state==='post'?(margin+spread===0?'Final · Push · Settlement pending':covering?'Final · Won':'Final · Lost'):(margin+spread===0?'Live · On spread':covering?'Live · Covering':'Live · Not covering'));
           liveValues.set(l.selection,{scoreText:team+' '+a.score+' – '+opp+' '+b.score,status:label,basketballWon:state==='post'&&covering,gameClock:event.status.type.detail,lastVerifiedAt:new Date().toISOString()});
         }
         render(JSON.parse(snapshot));
