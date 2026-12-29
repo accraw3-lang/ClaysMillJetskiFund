@@ -114,10 +114,15 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 </main>
 <script type="application/json" id="dashboard-data">
 {
-  "balanceCents": 75341,
-  "balanceNote": "December 28 — Monday Night Football ticket charged $51.50 including protection.",
+  "balanceCents": 73841,
+  "balanceNote": "December 28 — added $15 first-quarter ticket; no protection fee.",
   "snapshotDate": "2026-12-25",
   "transactions": [
+    {
+      "date": "2026-12-28",
+      "description": "Monday Night Football — first-quarter six-leg SGP",
+      "amountCents": -1500
+    },
     {
       "date": "2026-12-28",
       "description": "Monday Night Football — six-leg SGP including protection fee",
@@ -380,6 +385,60 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
     }
   ],
   "parlays": [
+    {
+      "title": "Monday Night Football — first-quarter six-leg SGP (+1672 boosted)",
+      "date": "2026-12-28",
+      "status": "Active · 20% profit boost · Q1 only",
+      "wagerCents": 1500,
+      "feeCents": 0,
+      "potentialPayoutCents": 26593,
+      "odds": 1672,
+      "legs": [
+        {
+          "selection": "Jahmyr Gibbs — Q1 rushing yards 10+",
+          "target": 10,
+          "current": null,
+          "status": "Pregame · Q1 only",
+          "gameClock": "Awaiting verified first-quarter stats"
+        },
+        {
+          "selection": "Cam Skattebo — Q1 rushing yards 10+",
+          "target": 10,
+          "current": null,
+          "status": "Pregame · Q1 only",
+          "gameClock": "Awaiting verified first-quarter stats"
+        },
+        {
+          "selection": "Malik Nabers — Q1 receiving yards 10+",
+          "target": 10,
+          "current": null,
+          "status": "Pregame · Q1 only",
+          "gameClock": "Awaiting verified first-quarter stats"
+        },
+        {
+          "selection": "Isaiah Likely — Q1 receiving yards 10+",
+          "target": 10,
+          "current": null,
+          "status": "Pregame · Q1 only",
+          "gameClock": "Awaiting verified first-quarter stats"
+        },
+        {
+          "selection": "J.J. McCarthy — Q1 passing yards over 40.5",
+          "target": 41,
+          "current": null,
+          "status": "Pregame · Q1 only",
+          "gameClock": "Awaiting verified first-quarter stats"
+        },
+        {
+          "selection": "Jared Goff — Q1 passing yards over 60.5",
+          "target": 61,
+          "current": null,
+          "status": "Pregame · Q1 only",
+          "gameClock": "Awaiting verified first-quarter stats"
+        }
+      ],
+      "actualPayoutCents": null
+    },
     {
       "title": "Monday Night Football — six-leg SGP (+2621 boosted)",
       "date": "2026-12-28",
