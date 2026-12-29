@@ -116,7 +116,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 {
   "balanceCents": 71266,
   "balanceNote": "December 28 — added $25 touchdown ticket plus $0.75 protection.",
-  "snapshotDate": "2026-12-25",
+  "snapshotDate": "2026-12-28",
   "transactions": [
     {
       "date": "2026-12-28",
@@ -402,30 +402,31 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
         {
           "selection": "Jahmyr Gibbs — Anytime touchdown",
           "target": 1,
-          "current": null,
-          "status": "Pregame",
-          "gameClock": "Awaiting verified stats"
+          "current": 1,
+          "status": "Live · verified game feed",
+          "gameClock": "Q2 — 9:31",
+          "completedAtGameClock": "Q2 — 11:23"
         },
         {
           "selection": "Cam Skattebo — Anytime touchdown",
           "target": 1,
-          "current": null,
-          "status": "Pregame",
-          "gameClock": "Awaiting verified stats"
+          "current": 0,
+          "status": "Live · verified game feed",
+          "gameClock": "Q2 — 9:31"
         },
         {
           "selection": "Malik Nabers — Anytime touchdown",
           "target": 1,
-          "current": null,
-          "status": "Pregame",
-          "gameClock": "Awaiting verified stats"
+          "current": 0,
+          "status": "Live · verified game feed",
+          "gameClock": "Q2 — 9:31"
         },
         {
           "selection": "Jameson Williams — Anytime touchdown",
           "target": 1,
-          "current": null,
-          "status": "Pregame",
-          "gameClock": "Awaiting verified stats"
+          "current": 0,
+          "status": "Live · verified game feed",
+          "gameClock": "Q2 — 9:31"
         }
       ],
       "actualPayoutCents": null
@@ -433,7 +434,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
     {
       "title": "Monday Night Football — first-quarter six-leg SGP (+1672 boosted)",
       "date": "2026-12-28",
-      "status": "Active · 20% profit boost · Q1 only",
+      "status": "Active · Q1 complete · 2/6 hit · settlement pending",
       "wagerCents": 1500,
       "feeCents": 0,
       "potentialPayoutCents": 26593,
@@ -442,44 +443,50 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
         {
           "selection": "Jahmyr Gibbs — Q1 rushing yards 10+",
           "target": 10,
-          "current": null,
-          "status": "Pregame · Q1 only",
-          "gameClock": "Awaiting verified first-quarter stats"
+          "current": 24,
+          "status": "Final · Won · Q1 play-by-play",
+          "gameClock": "Q1 complete",
+          "statPeriod": 1
         },
         {
           "selection": "Cam Skattebo — Q1 rushing yards 10+",
           "target": 10,
-          "current": null,
-          "status": "Pregame · Q1 only",
-          "gameClock": "Awaiting verified first-quarter stats"
+          "current": 9,
+          "status": "Final · Lost · Q1 play-by-play",
+          "gameClock": "Q1 complete",
+          "statPeriod": 1
         },
         {
           "selection": "Malik Nabers — Q1 receiving yards 10+",
           "target": 10,
-          "current": null,
-          "status": "Pregame · Q1 only",
-          "gameClock": "Awaiting verified first-quarter stats"
+          "current": 10,
+          "status": "Final · Won · Q1 play-by-play",
+          "gameClock": "Q1 complete",
+          "statPeriod": 1
         },
         {
           "selection": "Isaiah Likely — Q1 receiving yards 10+",
           "target": 10,
-          "current": null,
-          "status": "Pregame · Q1 only",
-          "gameClock": "Awaiting verified first-quarter stats"
+          "current": 0,
+          "status": "Final · Lost · Q1 play-by-play",
+          "gameClock": "Q1 complete",
+          "statPeriod": 1
         },
         {
           "selection": "J.J. McCarthy — Q1 passing yards over 40.5",
           "target": 41,
-          "current": null,
-          "status": "Pregame · Q1 only",
-          "gameClock": "Awaiting verified first-quarter stats"
+          "current": 26,
+          "status": "Final · Lost · Q1 play-by-play",
+          "gameClock": "Q1 complete",
+          "statPeriod": 1
         },
         {
           "selection": "Jared Goff — Q1 passing yards over 60.5",
           "target": 61,
-          "current": null,
-          "status": "Pregame · Q1 only",
-          "gameClock": "Awaiting verified first-quarter stats"
+          "current": 37,
+          "status": "Final · Lost · Q1 play-by-play",
+          "gameClock": "Q1 complete",
+          "statPeriod": 1
         }
       ],
       "actualPayoutCents": null
@@ -496,51 +503,53 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
         {
           "selection": "Jahmyr Gibbs — Anytime touchdown",
           "target": 1,
-          "current": null,
-          "status": "Pregame",
-          "gameClock": "Scheduled 8:15 PM ET"
+          "current": 1,
+          "status": "Live · verified game feed",
+          "gameClock": "Q2 — 9:31",
+          "completedAtGameClock": "Q2 — 11:23"
         },
         {
           "selection": "Cam Skattebo — Anytime touchdown",
           "target": 1,
-          "current": null,
-          "status": "Pregame",
-          "gameClock": "Scheduled 8:15 PM ET"
+          "current": 0,
+          "status": "Live · verified game feed",
+          "gameClock": "Q2 — 9:31"
         },
         {
           "selection": "New York Giants — Spread +7.0",
           "target": null,
           "current": null,
-          "status": "Pregame",
-          "gameClock": "Scheduled 8:15 PM ET",
+          "status": "Live · On spread · game feed",
+          "gameClock": "Q2 — 9:31",
           "nflSpread": {
             "team": "NYG",
             "opp": "DET",
             "spread": 7
           },
-          "scoreText": null
+          "scoreText": "NYG 0 – DET 7",
+          "basketballWon": false
         },
         {
           "selection": "Jared Goff — Over 2.5 passing touchdowns",
           "target": 3,
-          "current": null,
-          "status": "Pregame",
-          "gameClock": "Scheduled 8:15 PM ET"
+          "current": 1,
+          "status": "Live · verified game feed",
+          "gameClock": "Q2 — 9:31"
         },
         {
           "selection": "Jahmyr Gibbs — Under 103.5 rushing yards",
           "target": 103.5,
-          "current": null,
-          "status": "Pregame",
-          "gameClock": "Scheduled 8:15 PM ET",
+          "current": 27,
+          "status": "Live · verified game feed",
+          "gameClock": "Q2 — 9:31",
           "under": true
         },
         {
           "selection": "Game total — Over 50.5 points",
           "target": 51,
-          "current": null,
-          "status": "Pregame",
-          "gameClock": "Scheduled 8:15 PM ET"
+          "current": 7,
+          "status": "Live · verified game feed",
+          "gameClock": "Q2 — 9:31"
         }
       ],
       "actualPayoutCents": null
@@ -3098,7 +3107,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
       return {current: null, status: 'Pregame · ESPN', gameClock, lastVerifiedAt};
     }
 
-    if (config.stat !== 'totalPoints' && String(summary?.header?.id) !== config.game) return null;
+    if (config.stat !== 'totalPoints' && String(summary?.header?.id ?? summary?.header?.competitions?.[0]?.id) !== String(config.game)) return null;
     if (config.stat === 'totalPoints') {
       const competitors = event?.competitions?.[0]?.competitors;
       if (!Array.isArray(competitors) || competitors.length !== 2 || !competitors.every(c => /^\d+$/.test(String(c.score)))) return null;
@@ -3545,7 +3554,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
       for (const savedLeg of bet.legs) {
         const live = bet.date === liveDate && !Number.isInteger(bet.actualPayoutCents)
           ? liveValues.get(savedLeg.selection) : null;
-        const leg = {...savedLeg, ...live}; if (live && !Number.isFinite(live.current) && Number.isFinite(savedLeg.current)) leg.current = savedLeg.current;
+        const leg = {...savedLeg, ...(savedLeg.statPeriod || (live?.status?.startsWith('Pregame') && savedLeg.status?.startsWith('Live')) ? null : live)}; if (!Number.isFinite(leg.current) && Number.isFinite(savedLeg.current)) leg.current = savedLeg.current;
         const row = add(list, 'li', '');
         add(row, 'strong', leg.selection ?? 'Selection pending');
         const complete = leg.basketballWon === true || (Number.isFinite(leg.current) && Number.isFinite(leg.target) && leg.target > 0 && (leg.under ? leg.status.startsWith('Final') && leg.current < leg.target : leg.current >= leg.target));
