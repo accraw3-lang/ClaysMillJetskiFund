@@ -61,7 +61,7 @@ progress{display:block;width:100%;margin-top:.4rem;accent-color:#8dc7ff}.muted{c
 (function(){
  const baseline=Date.parse('2026-12-06T00:00:00-05:00');
  function updateSvedka(){document.getElementById('svedka-days').textContent=String(37+Math.max(0,Math.floor((Date.now()-baseline)/86400000)));}
- const chillyBaseline=Date.parse("2026-12-15T00:00:00-05:00");
+ const chillyBaseline=Date.parse("2026-12-30T00:00:00-05:00");
  function updateChilly(){document.getElementById("chilly-milly-days").textContent=String(Math.max(0,Math.floor((Date.now()-chillyBaseline)/86400000)));}
  updateChilly();setInterval(updateChilly,1000);
  document.addEventListener("visibilitychange",updateChilly);
@@ -115,8 +115,8 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
 <script type="application/json" id="dashboard-data">
 {
   "balanceCents": 71266,
-  "balanceNote": "December 28 — added $25 touchdown ticket plus $0.75 protection.",
-  "snapshotDate": "2026-12-28",
+  "balanceNote": "December 30 — all remaining open parlays settled as losses; wagers and fees already charged.",
+  "snapshotDate": "2026-12-30",
   "transactions": [
     {
       "date": "2026-12-28",
@@ -393,7 +393,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
     {
       "title": "Monday Night Football — four-leg touchdown SGP (+1950 boosted)",
       "date": "2026-12-28",
-      "status": "Active · Bet Protect+ · 10% profit boost",
+      "status": "Settled · Lost (administrator confirmed)",
       "wagerCents": 2500,
       "feeCents": 75,
       "potentialPayoutCents": 51273,
@@ -429,12 +429,12 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
           "gameClock": "Q2 — 9:31"
         }
       ],
-      "actualPayoutCents": null
+      "actualPayoutCents": 0
     },
     {
       "title": "Monday Night Football — first-quarter six-leg SGP (+1672 boosted)",
       "date": "2026-12-28",
-      "status": "Active · Q1 complete · 2/6 hit · settlement pending",
+      "status": "Settled · Lost (administrator confirmed)",
       "wagerCents": 1500,
       "feeCents": 0,
       "potentialPayoutCents": 26593,
@@ -489,12 +489,12 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
           "statPeriod": 1
         }
       ],
-      "actualPayoutCents": null
+      "actualPayoutCents": 0
     },
     {
       "title": "Monday Night Football — six-leg SGP (+2621 boosted)",
       "date": "2026-12-28",
-      "status": "Active · Bet Protect+ · 50% profit boost",
+      "status": "Settled · Lost (administrator confirmed)",
       "wagerCents": 5000,
       "feeCents": 150,
       "potentialPayoutCents": 136087,
@@ -552,7 +552,7 @@ document.getElementById('cdn-tip-form').addEventListener('submit',async function
           "gameClock": "Q2 — 9:31"
         }
       ],
-      "actualPayoutCents": null
+      "actualPayoutCents": 0
     },
     {
       "title": "Sunday afternoon NFL — seven-leg SGP+ (approx. +1921)",
